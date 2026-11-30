@@ -86,6 +86,6 @@ practical-ai/
 
 **שי אמר** הוא מהנדס תוכנה עם יותר מ-20 שנות ניסיון, שמתמקד ב-AI.
 
-[LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN/) · [rockncoder.com](https://rockncoder.com)
+[LinkedIn](https://www.linkedin.com/in/shaiamar/) 
 
 </div>

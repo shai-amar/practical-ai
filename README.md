@@ -84,4 +84,4 @@ This is an independent, unofficial project. It isn't affiliated with or endorsed
 
 **Shai Amar** is a software engineer with more than 20 years of experience, focused on AI.
 
-[LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN/) · [rockncoder.com](https://rockncoder.com)
+[LinkedIn](https://www.linkedin.com/in/shaiamar/) 
