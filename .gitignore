@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local AI-tool settings (personal, not for the repo)
+.claude/settings.local.json
+
+# Secrets, just in case
+.env
+.env.*
+
+# Node, if you ever add tooling (or copy cc-lab in by mistake)
+node_modules/
+npm-debug.log*
+
+# Drafts and scratch work
+drafts/
+*.tmp
