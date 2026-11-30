@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="שי אמר">
+<title>שיטה אחת, ארבעה כלים: Claude, ChatGPT, Copilot ו-Perplexity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, confident, hands-on; a field manual you practise in
+   IDEA one method, four tools: a shared core, a track per tool, and an arena where the same task meets all four
+   PICTURE the ascending route map in the clay band: five core stations, four track stations, the arena at the top
+   COLOUR Claude's own clay as the dominant band, near-black ink, warm sand panels, green only for "passed" and "natural fit"
+   TYPE Rubik for titles, Heebo for Hebrew text, JetBrains Mono for code
+   LAYOUT sticky header; full-width clay band with title + XP card above the route; content column up to 1040px; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#1d1915,#f2ece6);--mute:light-dark(#6a6058,#aa9f95);--clay:light-dark(#b0502c,#e5895f);--band:light-dark(#a34b2a,#5a2713);--band2:light-dark(#8d3f22,#481f0f);--panel:light-dark(#f6f1ec,#211b16);--panel2:light-dark(#efe7df,#2a221c);--line:light-dark(#e3d9cf,#3b3029);--ok:light-dark(#2b7648,#62c48d);--okbg:light-dark(#e6f3ea,#183324);--bad:light-dark(#b0281f,#f08c82);--badbg:light-dark(#fbe9e7,#3a1b18);--term:#13100d;--termink:#e9e2da}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px);margin:44px 0 14px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+a{color:var(--clay)}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.88em;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:.85em;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-family:Rubik,Heebo,Arial,sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.top nav a:hover,.top nav a.on{background:var(--panel)}
+.xpchip{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:99px;padding:5px 12px 5px 6px;font-size:14px;font-weight:500;white-space:nowrap}
+.xpchip b{background:var(--clay);color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
+.band{background:var(--band);color:#fff;padding:clamp(24px,3.5vw,48px) max(5vw,16px) 18px}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05}
+.hero p{margin:10px 0 0;max-width:62ch;font-size:17px;color:#fbe9df}
+.kicker{font-size:15px;color:#f6d3c2;font-weight:500;margin-bottom:8px}
+.xpcard{background:var(--band2);border-radius:14px;padding:14px 18px;min-width:230px}
+.xpcard .rk{font-family:Rubik,Heebo,Arial,sans-serif;font-size:22px;font-weight:700}
+.xpcard .meter{height:8px;background:rgba(255,255,255,.18);border-radius:9px;margin:10px 0 6px;overflow:hidden}
+.xpcard .meter i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s}
+.xpcard small{color:#f6d3c2;font-size:13px}
+.routewrap{max-width:1240px;margin:14px auto 0;overflow-x:auto}
+.route{position:relative;height:250px;min-width:720px}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;width:96px}
+.st .c{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:Rubik,Heebo,Arial,sans-serif;font-weight:700;background:var(--band);border:3px solid rgba(255,255,255,.75);transition:transform .2s}
+.st:hover .c{transform:scale(1.1)}
+.st.done .c{background:#fff;color:var(--band);border-color:#fff}
+.st.cur .c{box-shadow:0 0 0 6px rgba(255,255,255,.28);border-color:#fff}
+.st .l{margin-top:6px;font-size:13px;font-weight:500;white-space:nowrap;text-align:center}
+.st svg{width:20px;height:20px}
+main{max-width:1040px;margin:0 auto;padding:8px max(4vw,16px) 64px}
+.lvhead{padding:28px 0 4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lvhead .meta{color:var(--mute);font-size:15px;display:flex;gap:16px;flex-wrap:wrap}
+.lead{font-size:18.5px;max-width:70ch}
+.note{background:var(--panel);border-inline-start:4px solid var(--clay);border-radius:8px;padding:14px 18px;margin:18px 0}
+.note b:first-child{display:block;font-family:Rubik,Heebo,Arial,sans-serif;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;margin:16px 0}
+.card{background:var(--panel);border-radius:12px;padding:16px 18px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card p+p{margin-top:8px}
+.card .tag{font-size:13px;color:var(--clay);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:start;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Rubik,Heebo,Arial,sans-serif;font-weight:500;color:var(--mute);font-size:14px}
+.code{position:relative;margin:12px 0}
+.code pre{direction:ltr;text-align:left;background:var(--term);color:var(--termink);padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0;white-space:pre}
+.code pre code{background:none;padding:0;font-size:inherit}
+.copy{position:absolute;top:8px;inset-inline-end:8px;background:#2b241e;color:#e9e2da;border:1px solid #4a3d33;border-radius:7px;font-size:13px;padding:4px 10px;min-height:32px}
+.copy:hover{background:#3a3028}
+.btn{background:var(--clay);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--panel)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.w{margin:18px 0}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.opt{display:block;width:100%;text-align:start;background:var(--panel);border:1.5px solid transparent;border-radius:10px;padding:11px 14px;margin:7px 0;min-height:44px;line-height:1.45}
+.opt:hover{border-color:var(--line)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.qq{padding:16px 0;border-bottom:1px solid var(--line)}
+.qq:last-of-type{border-bottom:0}
+.qt{font-weight:500;margin-bottom:6px}
+.qscore{font-family:Rubik,Heebo,Arial,sans-serif;font-size:18px;margin-top:10px}
+.m-top{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px}
+.m-q{font-size:18px;font-weight:500;margin-bottom:10px}
+.m-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px}
+.m-opts .opt{margin:0;text-align:center}
+.t-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.term{background:var(--term);color:var(--termink);border-radius:12px;overflow:hidden;font-family:"JetBrains Mono",monospace;font-size:13.5px;direction:ltr;text-align:left}
+.t-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#221c17;color:#9d9086;font-size:12.5px}
+.t-bar i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#4a3d33;margin-right:5px}
+.t-out{height:340px;overflow-y:auto;padding:12px 14px;white-space:pre-wrap;word-break:break-word}
+.tl{min-height:1.4em;line-height:1.5;text-align:start}
+.tl.u{color:#fff;margin-top:8px}
+.tl.u::before{content:"> ";color:#e5895f}
+.tl.dim{color:#8f837a}
+.tl.ok{color:#7fd4a0}
+.tl.bad{color:#f39b8f}
+.tl.warn{color:#f2c37a}
+.tl.add{color:#7fd4a0;background:#16291d}
+.tl.del{color:#f39b8f;background:#331816}
+.tl.he{font-family:Heebo,sans-serif;color:#d8c9bd}
+.dot{color:#e5895f}
+.fn{color:#f2c37a}
+.t-stat{display:flex;gap:10px;flex-wrap:wrap;padding:4px 14px;color:#9d9086;font-size:12px;border-top:1px solid #2b241e}
+.t-stat .ctx{margin-inline-start:auto}
+.m-plan{color:#7fb6f2}.m-acceptEdits{color:#c79cf2}.m-auto{color:#f2c37a}
+.t-in{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #2b241e}
+.t-in span{color:#e5895f}
+.t-in input[type=text]{flex:1;background:transparent;border:0;padding:0;border-radius:0;color:#fff;font:15px "JetBrains Mono",monospace;outline:none;direction:ltr;unicode-bidi:plaintext;min-height:32px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.chip:hover,.chip.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.chip code{background:none;padding:0}
+.missions{background:var(--panel);border-radius:12px;padding:16px}
+.missions ol{list-style:none;margin:8px 0 0;padding:0}
+.missions li{display:flex;gap:10px;padding:7px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.missions li:last-child{border:0}
+.missions li .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;margin-top:2px}
+.missions li.done{color:var(--mute)}
+.missions li.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:var(--panel2);margin:10px 0}
+.bar i{display:block;height:100%;transition:width .4s}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;background:var(--c)}
+.big{font-family:Rubik,Heebo,Arial,sans-serif;font-size:clamp(34px,5vw,46px);font-weight:700;line-height:1}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-weight:500;font-size:15px}
+.field small{color:var(--mute);font-size:13.5px}
+input[type=text],textarea,select{font:16px Heebo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;width:100%}
+textarea{min-height:66px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px}
+.chk input{width:18px;height:18px;accent-color:var(--clay)}
+.b-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.b-out{position:sticky;top:76px}
+.b-out pre.pp{text-align:start;unicode-bidi:plaintext;white-space:pre-wrap;font-family:Heebo,sans-serif;font-size:15px;background:var(--panel);color:var(--ink);padding:14px;border-radius:10px;max-height:420px;overflow:auto;margin:10px 0 0}
+.meterline{height:12px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.meterline i{display:block;height:100%;background:var(--clay);transition:width .3s}
+.miss{font-size:14.5px;color:var(--mute);margin-top:8px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ba div{border-radius:10px;padding:12px 14px;font-size:15.5px}
+.ba .b{background:var(--badbg)}
+.ba .a{background:var(--okbg)}
+.ba small{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative;margin-bottom:14px}
+.wf button{background:var(--panel);border:2px solid transparent;border-radius:12px;padding:14px 8px;font-family:Rubik,Heebo,Arial,sans-serif;font-weight:500;font-size:16px;min-height:64px}
+.wf button.on{border-color:var(--clay);background:var(--bg)}
+.wf button.seen::after{content:" ✓";color:var(--ok)}
+.flip{background:var(--panel);border:0;border-radius:12px;padding:16px;text-align:start;min-height:130px;display:flex;flex-direction:column;gap:6px}
+.flip b{font-family:Rubik,Heebo,Arial,sans-serif;font-size:17px}
+.flip span{color:var(--mute);font-size:15px}
+.flip.open{background:var(--okbg)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px;margin-top:12px}
+.gal .card{display:flex;flex-direction:column;gap:8px}
+.gal .p{font-size:14.5px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:9px 11px;color:var(--ink)}
+.gal .row{margin-top:auto}
+.habits label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
+.habits input{width:20px;height:20px;margin-top:4px;accent-color:var(--clay);flex:none}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.weeks .card h3{color:var(--clay)}
+.weeks ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;margin:14px 0}
+.lv{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);border:1.5px solid transparent}
+.lv:hover{border-color:var(--clay)}
+.lv .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:Rubik,Heebo,Arial,sans-serif;font-weight:700;color:var(--clay);border:2px solid var(--clay)}
+.lv.done .n{background:var(--clay);color:#fff}
+.lv b{font-family:Rubik,Heebo,Arial,sans-serif;font-weight:500;font-size:17px}
+.lv span{display:block;color:var(--mute);font-size:14.5px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.finish{background:var(--panel);border-radius:14px;padding:20px;margin-top:36px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cert{border:3px double var(--clay);border-radius:16px;padding:28px;text-align:center;margin-top:20px;background:var(--panel)}
+.cert .big{color:var(--clay)}
+.search{max-width:420px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0;font-weight:500}
+.loop span{background:var(--panel);border-radius:99px;padding:8px 16px}
+.loop i{font-style:normal;color:var(--clay);font-weight:700}
+footer{border-top:1px solid var(--line);padding:24px max(4vw,16px);color:var(--mute);font-size:14.5px;text-align:center}
+ul.clean{padding-inline-start:20px}
+ul.clean li{margin-bottom:8px}
+
+/* ---------- hands-on lab ---------- */
+.lab{border:1.5px solid var(--clay);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.lab-h h3{font-size:21px;margin:4px 0 8px}
+.lab-h p{margin:0 0 6px}
+.lab-tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--clay);border-radius:99px;padding:3px 12px}
+.lab-sub{font-family:Rubik,Heebo,Arial,sans-serif;font-weight:700;margin:18px 0 6px}
+.lab-sub small{font-family:Heebo,sans-serif;font-weight:500;color:var(--mute)}
+.lab-steps{margin:0;padding-inline-start:0;list-style:none;counter-reset:st}
+.lab-steps li{counter-increment:st;border-bottom:1px solid var(--line)}
+.lab-steps li:last-child{border:0}
+.lab-steps label{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;cursor:pointer}
+.lab-steps label::before{content:counter(st);flex:none;width:24px;height:24px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.lab-steps input{width:19px;height:19px;margin-top:4px;accent-color:var(--ok);flex:none}
+.lab-steps input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.lab-done{margin:0;padding-inline-start:20px}
+.lab-done li{margin-bottom:6px}
+.lab-done li::marker{content:"✓  ";color:var(--ok)}
+.lab-sol{margin-top:16px;background:var(--panel);border-radius:10px;padding:2px 16px}
+.lab-sol summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:inside}
+.lab-sol summary:focus-visible{outline:3px solid var(--clay);outline-offset:2px;border-radius:6px}
+.lab-sol pre{white-space:pre-wrap;font-family:Heebo,sans-serif;font-size:15px;line-height:1.7;margin:0 0 14px;unicode-bidi:plaintext}
+
+/* ---------- top 1% ---------- */
+.ladder td:last-child{background:var(--okbg)}
+.ladder th:last-child{color:var(--ok)}
+.duel-t{font-size:17px;margin-bottom:6px}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.duel h3{padding-bottom:6px;border-bottom:2px solid var(--line);margin-bottom:8px}
+.duel>div:last-child h3{border-color:var(--ok);color:var(--ok)}
+.duel ol{list-style:none;margin:0;padding:0}
+.duel li{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:10px;margin-bottom:8px;background:var(--panel);font-size:15px;animation:pop .35s ease}
+.duel li.da{border-inline-start:4px solid var(--bad)}
+.duel li.db{border-inline-start:4px solid var(--ok)}
+.duel code.dp{direction:ltr;text-align:left;unicode-bidi:plaintext;display:block;white-space:pre-wrap;font-size:13px;padding:6px 8px;background:var(--bg)}
+.duel span{color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gal .p,.grid .p{font-size:14.5px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:9px 11px;color:var(--ink);margin-top:8px}
+.grid .p[dir=ltr]{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:13px}
+.weeks .card p{margin-top:10px;color:var(--ink)}
+.self{display:grid;gap:12px}
+.sq{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
+.sq legend{font-weight:700;padding:0 6px}
+.so{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer;border-radius:8px;font-size:15.5px}
+.so:hover{background:var(--panel)}
+.so input{width:18px;height:18px;margin-top:4px;accent-color:var(--clay);flex:none}
+.so b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--panel2);font-size:12px;margin-inline-end:6px}
+.so input:checked+span b{background:var(--clay);color:#fff}
+.self-res{margin-top:14px;background:var(--panel)}
+.rub{display:grid;gap:2px}
+.rub-i{justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.rub-i span{flex:1}
+.rub-i b{color:var(--clay);font-family:Rubik,Heebo,sans-serif;flex:none}
+@media(max-width:700px){.duel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.t-wrap,.b-wrap{grid-template-columns:minmax(0,1fr)}.b-out{position:static}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.xpcard{display:none}.top nav{order:3;width:100%;margin:0}.top nav a{padding:6px 10px}.ba{grid-template-columns:minmax(0,1fr)}.wf{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.t-out{height:300px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.lab-pre{margin-top:12px;background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15.5px}
+
+/* ---------- multi-tool edition ---------- */
+.st.trk .c{width:34px;height:34px;font-size:13px;border-style:dashed}
+.st.trk .l{font-size:12.5px}
+.st.trk.done .c{border-style:solid}
+.grp{font-family:Rubik,Heebo,sans-serif;font-size:15px;font-weight:500;color:var(--mute);margin:26px 0 0}
+.lv .k{font-size:12.5px;color:var(--clay);font-weight:700}
+.draft{background:var(--panel);border:1.5px dashed var(--clay);border-radius:12px;padding:12px 16px;margin:20px 0}
+.draft b{font-family:Rubik,Heebo,sans-serif}
+.field .lrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pin{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--mute);font-weight:400;cursor:pointer}
+.pin input{width:16px;height:16px;accent-color:var(--clay)}
+.b-out h4{font-family:Rubik,Heebo,sans-serif;font-size:15px;margin:14px 0 0}
+.b-out h4 small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--clay);font-size:12.5px;text-align:start;unicode-bidi:plaintext}
+.b-out pre.pp.fix{border:1.5px dashed var(--clay)}
+.tip{font-size:14.5px;background:var(--panel);border-radius:10px;padding:8px 12px;margin-top:10px}
+.ros td{font-size:14.5px}
+.ros td:first-child{font-weight:700;min-width:9em}
+.ros tr.hit td{background:var(--panel)}
+.ros .na{color:var(--mute)}
+.ros th.on,.ros td.on{background:var(--okbg)}
+.fit{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap;font-family:Heebo,sans-serif}
+.fit.f3{background:var(--okbg);color:var(--ok)}
+.fit.f2{background:var(--panel2);color:var(--ink)}
+.fit.f1{background:var(--badbg);color:var(--bad)}
+.acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:14px}
+.acard{background:var(--panel);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.acard h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.acard .how{color:var(--mute);font-size:14.5px;margin:0}
+.acard dl{margin:0}
+.acard dt{font-weight:700;font-size:14px;margin-top:8px}
+.acard dd{margin:0;font-size:15px}
+.acard .code pre{font-size:12.5px;white-space:pre-wrap}
+.brief{font-size:17px;background:var(--panel);border-radius:12px;padding:12px 16px}
+.pred{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.pred .opt{margin:0;text-align:center}
+.sc input[type=number],.sc select,.sc input[type=text]{padding:6px 8px;font-size:15px}
+.sc input[type=number]{width:5.5em}
+input[type=number]{font:16px Heebo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:9px 12px}
+.sumt td,.sumt th{text-align:center}
+.sumt td:first-child,.sumt th:first-child{text-align:start}
+.notes{margin-top:32px;border:1.5px dashed var(--line);border-radius:12px;padding:2px 16px 4px;background:var(--bg)}
+.notes summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.notes textarea{min-height:120px;margin-bottom:8px}
+.notes small{color:var(--mute)}
+.wfp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.wfp .card h3{font-size:16px}
+.wfp .card p{color:var(--ink)}
+@media(max-width:820px){.wfp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pred{grid-template-columns:repeat(2,minmax(0,1fr))}.wfp{grid-template-columns:minmax(0,1fr)}}
+.acard .code pre{padding-top:40px}
+
+/* ---------- v2: prompt boxes, prompt doctor, journal, charts ---------- */
+.code.pb pre{text-align:start;unicode-bidi:plaintext;white-space:pre-wrap;font-family:Heebo,sans-serif;font-size:15.5px;line-height:1.65;background:var(--panel);color:var(--ink);border:1.5px dashed var(--line);padding:42px 16px 14px}
+.code.pb .copy{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.tmpl p{color:var(--ink)!important;font-size:15px}
+.tmpl .eg{color:var(--mute)!important;margin-top:8px}
+.tmpl .code{margin:10px 0 0}
+.dr{margin-bottom:14px}
+.sit{margin:0 0 10px;font-size:15.5px}
+.ba1{background:var(--badbg);border-radius:10px;padding:10px 14px;font-size:16px}
+.ba1 small{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+.chk-list{list-style:none;margin:0;padding:0}
+.chk-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.chk-list li:last-child{border:0}
+.chk-list .eg{display:block;color:var(--mute);margin-top:3px}
+.mk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:14px;padding:0}
+.chk-list li.y .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.segs{display:flex;flex-direction:column;gap:6px;background:var(--okbg);border-radius:10px;padding:12px 14px}
+.seg{font-size:15.5px}
+.seg i{font-style:normal;display:inline-block;font-size:12.5px;font-weight:700;color:var(--ok);background:var(--bg);border-radius:99px;padding:1px 9px;margin-inline-end:8px}
+.sl-row{border-bottom:1px solid var(--line);padding:10px 0}
+.sl-row p{margin:0 0 6px;font-size:16px}
+.sl-row .btn{min-height:38px;padding:6px 16px}
+.sl-row .btn.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.sl-row .fb{margin-top:8px}
+.h4{font-family:Rubik,Heebo,sans-serif;font-size:15px;margin:6px 0}
+.h4 small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--clay);font-size:12.5px;unicode-bidi:plaintext}
+.flabel{font-weight:500;font-size:15px}
+.jform{background:var(--panel);border-radius:12px;padding:14px 16px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 14px}
+.jform input[type=number]{width:100%}
+.jt td,.mx td{font-size:14.5px}
+.jt .md{color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:12px}
+.jt tr.smp td{color:var(--mute)}
+.mx .na{color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0 4px}
+.tile{background:var(--panel);border-radius:12px;padding:12px 14px}
+.tile small{display:block;color:var(--mute);font-size:13px;line-height:1.35;min-height:2.7em}
+.tile b{font-family:Rubik,Heebo,sans-serif;font-size:30px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.chart{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.chart figcaption{font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.chart figcaption small{font-weight:400;color:var(--mute)}
+.chart svg{width:100%;height:auto;direction:ltr;display:block;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--mute);font:11px Heebo,sans-serif}
+.chart .ln{fill:none;stroke:var(--clay);stroke-width:2;stroke-linejoin:round}
+.chart .dot{fill:var(--clay);stroke:var(--bg);stroke-width:2}
+.chart .bar{fill:var(--clay)}
+.chart .vl{fill:var(--ink);font:600 12px Heebo,sans-serif}
+.ctip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 10px;border-radius:7px;z-index:60;opacity:0;transition:opacity .12s;white-space:nowrap}
+.ctip.on{opacity:1}
+.duel .dp{display:block;font-size:14.5px;padding:6px 9px;background:var(--bg);border-radius:6px;color:var(--ink)}
+.tl-t td{vertical-align:middle}
+.tl-t input[type=text],.tl-t select{padding:6px 8px;font-size:15px}
+.dt{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.h4 small.loc,.b-out h4 small{direction:inherit;text-align:start;unicode-bidi:normal;font-family:Heebo,sans-serif;font-size:13.5px;color:var(--clay)}
+.duel bdi{white-space:nowrap}
+
+/* ---------- byline & direction-aware bits (shared by the Hebrew and English editions) ---------- */
+.byline{margin:12px 0 0;font-size:14.5px;color:#f6d3c2}
+.byline b{color:#fff;font-weight:500}
+.fpath{color:var(--clay);margin:0;text-align:start}
+[dir=ltr] .code pre{text-align:left}
+[dir=ltr] .lab-sol pre,[dir=ltr] .code.pb pre,[dir=ltr] .b-out pre.pp{font-family:Heebo,"Segoe UI",Arial,sans-serif}
+.route .st .c svg{position:static;inset:auto;width:20px;height:20px}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22 L10 11 L14 16 L18 8 L23 22 Z" fill="var(--clay)"/><path d="M18 8 V3 L22 4.5 L18 6" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>שיטה אחת, ארבעה כלים</a>
+  <nav>
+    <a href="#home" data-nav="home">מפת הקורס</a>
+    <a href="#rosetta" data-nav="rosetta">מילון בין הכלים</a>
+    <a href="#arena" data-nav="arena">הזירה</a>
+  </nav>
+  <span class="xpchip"><b id="xpn">0 XP</b><span id="rkn">מתחיל</span></span>
+</header>
+
+<section class="band">
+  <div class="hero">
+    <div>
+      <div class="kicker" id="hk">קורס אינטראקטיבי · ליבה משותפת · 4 מסלולים · זירה</div>
+      <h1 id="ht">שיטה אחת, ארבעה כלים</h1>
+      <p id="hp">רוב מה שהופך מישהו למשתמש מצוין ב-AI לא תלוי בכלי. לומדים את השיטה פעם אחת, ואחר כך רואים איך היא עובדת ב-Claude, ב-ChatGPT, ב-GitHub Copilot וב-Perplexity, ומה קורה כשנותנים לכולם את אותה משימה.</p>
+      <p class="byline">מאת <b>שי אמר</b> · עודכן לאחרונה בנובמבר 2026 · <a href="index.en.html" lang="en" style="color:#fff">English</a></p>
+    </div>
+    <div class="xpcard" aria-live="polite">
+      <small>הדרגה שלך</small>
+      <div class="rk" id="xrk">מתחיל</div>
+      <div class="meter"><i id="xbar" style="width:0%"></i></div>
+      <small id="xnext">0 XP · עוד 80 לדרגה הבאה</small>
+    </div>
+  </div>
+  <div class="routewrap"><div class="route" id="route" role="navigation" aria-label="תחנות הקורס"></div></div>
+</section>
+
+<main id="main"></main>
+
+<footer>
+  נכתב על ידי שי אמר. מדריך עצמאי ולא רשמי. אין קשר ל-Anthropic, ל-OpenAI, ל-GitHub, ל-Microsoft או ל-Perplexity. שמות המוצרים שייכים לבעליהם.<br>
+  התוכן מעודכן לנובמבר 2026. הכלים מתעדכנים כל כמה שבועות, ולכן הדוקומנטציה הרשמית קובעת:
+  <a href="https://support.claude.com">Claude</a> ·
+  <a href="https://help.openai.com">ChatGPT</a> ·
+  <a href="https://docs.github.com/copilot">GitHub Copilot</a> ·
+  <a href="https://www.perplexity.ai/help-center">Perplexity</a><br>
+  ההתקדמות נשמרת רק בדפדפן הזה.
+</footer>
+<div class="toast" id="toast"></div>
+
+<!-- ============ HOME ============ -->
+<template id="v-home">
+  <h2>למה ליבה משותפת</h2>
+  <p class="lead">מדריך נפרד לכל כלי חוזר על אותם דברים ארבע פעמים: איך כותבים בקשה, איך מנהלים הקשר, איך מאמתים. אלה לא תכונות של Claude או של ChatGPT. אלה הרגלי עבודה. לכן הקורס בנוי בשלוש שכבות.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">שכבה 1</span><h3>הליבה</h3><p>חמש תחנות שמלמדות את השיטה: בחירת כלי, בקשה, הקשר, אימות וזרימת עבודה. כל דוגמה מראה איך העיקרון נראה בארבעת הכלים.</p></div>
+    <div class="card"><span class="tag">שכבה 2</span><h3>המסלולים</h3><p>תחנה לכל כלי: מה הוא בעצם, מתי לבחור בו, איפה כל עיקרון מהליבה "יושב" בו, ותרגיל מעשי. קצר, כי השיטה כבר נלמדה.</p></div>
+    <div class="card"><span class="tag">שכבה 3</span><h3>הזירה</h3><p>אותה משימה, ארבעה כלים. ארבע משימות של מהנדס, הפרומפט המותאם לכל כלי, ויומן הרצות שבו אתה מריץ ומודד בעצמך.</p></div>
+    <div class="card"><span class="tag">שכבה 4</span><h3>הפסגה: טופ 1%</h3><p>מה באמת מבדיל את המשתמשים הטובים ביותר, ואיך מודדים את זה: יומן שימוש עם גרפים, סולם של ארבע רמות, הערכה עצמית ופרויקט גמר.</p></div>
+    <div class="card"><span class="tag">כלי עזר</span><h3>מילון בין הכלים</h3><p>אותו מושג בארבעה שמות: איפה שמים הוראות קבועות, איך מגדירים תהליך חוזר, איך מפעילים סוכן. טבלה אחת עם חיפוש.</p></div>
+  </div>
+  <div class="note"><b>העיקרון שמחזיק את הכל</b>הכלים מתכנסים. כולם מחפשים ברשת, לכולם יש סוכנים, כולם קוראים קבצים. ההבדל ביניהם הוא במה שכל אחד נבנה סביבו מההתחלה: איפה הוא חי, ומה הוא מציג כראיה. מי שמבין את זה בוחר כלי לפי המשימה, ולא לפי הרגל.</div>
+
+  <h2>התחנות</h2>
+  <p class="grp">הליבה: מומלץ לפי הסדר</p>
+  <div class="lvls" id="lvls-core"></div>
+  <p class="grp">המסלולים: בכל סדר, אחרי הליבה</p>
+  <div class="lvls" id="lvls-tracks"></div>
+  <p class="grp">הזירה והפסגה</p>
+  <div class="lvls" id="lvls-arena"></div>
+  <div class="lvls" id="lvls-summit" style="margin-top:0"></div>
+
+  <h2>מה תדע לעשות בסוף</h2>
+  <ul class="clean">
+    <li>לבחור כלי לפי איפה העבודה חיה ומה ייחשב ראיה, ולהסביר את הבחירה.</li>
+    <li>לפצל כל בקשה לחלק קבוע (שנכנס להוראות של הכלי) ולחלק של המשימה.</li>
+    <li>לכתוב הוראות קבועות פעם אחת ולהעביר אותן בין כלים, כולל קובץ אחד שכמה כלים קוראים.</li>
+    <li>לאמת קוד, מחקר ונתונים, ולזהות מקור שקיים אבל לא תומך בטענה.</li>
+    <li>לעבוד בזרימה של חקירה, תכנון, ביצוע ואימות, ולבקר עבודה בכלי אחר מזה שכתב אותה.</li>
+    <li>להריץ השוואה הוגנת בין כלים ולפרסם את התוצאות.</li>
+    <li>למדוד את השימוש שלך לאורך זמן, ולראות בגרפים אם אתה באמת משתפר.</li>
+  </ul>
+
+  <div class="row" style="margin-top:20px"><a class="btn" href="#core-0" style="text-decoration:none">מתחילים בליבה</a><a class="btn ghost" href="#arena" style="text-decoration:none">ישר לזירה</a></div>
+</template>
+
+<!-- ============ CORE 0 ============ -->
+<template id="v-core-0">
+  <h2>המודל המנטלי: עובד מבריק ביום הראשון</h2>
+  <p>כל ארבעת הכלים חכמים מאוד ויודעים המון, ולא יודעים כלום על הפרויקט שלך, על הטעם שלך או על מה שקרה אתמול. המודל המנטלי הזה עובד בכולם: כל מה שתסביר יחזור אליך בתוצאה טובה יותר, וכל מה שתשאיר פתוח ימולא בממוצע.</p>
+  <div class="note"><b>כלל אחד למהנדס, בכל כלי</b>הכלי יכול לכתוב מהר ממך, אבל אתה אחראי למה שנכנס. <a href="https://www.anthropic.com/research/AI-assistance-coding-skills">מחקר של Anthropic</a> על מפתחים שלמדו ספרייה חדשה מצא שמי שהעביר ל-AI את הכתיבה הבין פחות בסוף, ומי שהשתמש בו כדי לשאול ולהבין שמר על הלמידה. זה לא תלוי בכלי.</div>
+
+  <h2>ארבעה כלים, שלושה סוגים</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">עוזר כללי</span><h3>Claude</h3><p>שותף עבודה לכתיבה, ניתוח, מחקר ותוצרים, עם Claude Code לעבודה בתוך ריפו ו-Claude in Chrome לפעולות באתרים.</p></div>
+    <div class="card"><span class="tag">עוזר כללי</span><h3>ChatGPT</h3><p>שני מצבים: Chat לשיחה וחיפוש, ו-Work לעבודה סוכנית שמגיעה לתוצר. לקוד יש את Codex.</p></div>
+    <div class="card"><span class="tag">חי בתוך הקוד</span><h3>GitHub Copilot</h3><p>השלמות בעורך, צ'אט ו-agent mode ב-IDE, סוכן בטרמינל, וסוכן ענן שמקבל issue ומחזיר PR. (לא Microsoft 365 Copilot, שהוא מוצר אחר.)</p></div>
+    <div class="card"><span class="tag">מנוע תשובות</span><h3>Perplexity</h3><p>כל תשובה נבנית מחיפוש ומגיעה עם ציטוטים. שלושה מצבים: Search, Research ו-Labs לתוצרים מוגמרים.</p></div>
+  </div>
+
+  <h2>שתי שאלות שבוחרות כלי</h2>
+  <p class="lead">לא "איזה כלי הכי טוב", אלא: <b>איפה העבודה חיה?</b> ו<b>מה ייחשב ראיה שהתוצאה נכונה?</b></p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>העבודה חיה ב...</th><th>הראיה היא...</th><th>התחלה טבעית</th></tr></thead>
+    <tbody>
+      <tr><td>ריפו של קוד</td><td>טסטים שרצים, diff שנקרא</td><td>Copilot, Claude Code, או Codex של OpenAI</td></tr>
+      <tr><td>הרשת, ומידע שמשתנה</td><td>מקור עדכני שאפשר לפתוח</td><td>Perplexity. גם המחקר של Claude ו-ChatGPT מתאים לדוחות ארוכים</td></tr>
+      <tr><td>מסמכים וקבצים שלך</td><td>ציטוט מהקובץ, הפניה לעמוד</td><td>Claude או ChatGPT, בתוך Project</td></tr>
+      <tr><td>נתונים (CSV, גיליון)</td><td>קוד שרץ על הנתונים ומוצג</td><td>Claude או ChatGPT, שמריצים קוד על הקובץ</td></tr>
+      <tr><td>אתרים ואפליקציות</td><td>הפעולה שבוצעה, צילום מסך</td><td>ב-Claude: ‏Claude in Chrome.<br>ב-ChatGPT: מצב agent או מצב Work.<br>ב-Perplexity: הדפדפן Comet.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>בתוך הכלי: מודל ורמת חשיבה</h2>
+  <p>בכל ארבעת הכלים יש בורר מודלים או מצבים, והשמות מתחלפים כל כמה חודשים. העיקרון נשאר:</p>
+  <div class="grid">
+    <div class="card"><h3>מהיר לשגרה</h3><p>שאלה קצרה, תיקון ממוקד, סיווג. אין סיבה לחכות או לשלם על יותר.</p></div>
+    <div class="card"><h3>חשיבה לפני החלפה</h3><p>לפני שמחליפים מודל או כלי, מעלים את רמת החשיבה או המאמץ. אותו מודל עם יותר זמן חשיבה פותר הרבה.</p></div>
+    <div class="card"><h3>אות לשדרג</h3><p>שני ניסיונות כושלים עם פרומפט טוב והקשר מלא. אז שיחה חדשה ומודל חזק יותר. אם הפרומפט גרוע, מודל חזק לא יציל אותו.</p></div>
+    <div class="card"><h3>אות להחליף כלי</h3><p>כשהמשימה צריכה משהו שהכלי לא בנוי לו: גישה לריפו, מקורות עדכניים, הרצת קוד על נתונים. לא כי "אולי השני חכם יותר".</p></div>
+  </div>
+
+  <h2>תרגול: איזה כלי?</h2>
+  <p>בחלק מהתרחישים יש יותר מתשובה נכונה אחת. המשוב יגיד לך מתי.</p>
+  <div class="w box" data-w="whichtool"></div>
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="core-0"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="core-0"></div>
+</template>
+
+<!-- ============ CORE 1 ============ -->
+<template id="v-core-1">
+  <h2>שישה רכיבים, בכל כלי</h2>
+  <div class="grid">
+    <div class="card"><h3>נקודת מבט</h3><p>מי הכלי צריך להיות כאן. "אתה עורך תוכן ותיק בתחום התזונה" משנה את אוצר המילים, הרמה והשיפוט.</p></div>
+    <div class="card"><h3>משימה ברורה</h3><p>פועל ותוצר. "כתוב פוסט של 400 מילה", לא "משהו על סלטים".</p></div>
+    <div class="card"><h3>הקשר</h3><p>למי זה, למה, מה כבר ניסית, מה ההגדרה של "טוב". זה הרכיב שהכי חסר אצל מתחילים, בכל כלי.</p></div>
+    <div class="card"><h3>דוגמאות</h3><p>הכלי הכי חזק. דוגמה אחת טובה מלמדת טון יותר מפסקה של תיאורים. הכלים מחקים דוגמאות מקרוב, אז תן מגוון.</p></div>
+    <div class="card"><h3>פורמט</h3><p>אורך, מבנה, טבלה או פרוזה, שפה. "שורת מסקנה ואז 3 נקודות".</p></div>
+    <div class="card"><h3>אילוצים והסיבה</h3><p>"עד 150 מילה, כי זה נכנס לסטורי". הסיבה עוזרת לכלי להחליט נכון גם במקרים שלא כיסית.</p></div>
+  </div>
+
+  <h2>העקרונות שמאחורי הנוסחה</h2>
+  <ul class="clean">
+    <li><b>היה מפורש.</b> הכלי מבצע את מה שביקשת, לא את מה שהתכוונת. "תציע שינויים" ו"תבצע שינויים" הן שתי בקשות שונות.</li>
+    <li><b>הסבר למה.</b> במקום "בלי נקודות", כתוב "הטקסט יוקרא בקול, לכן כתוב בפרוזה רציפה בלי רשימות".</li>
+    <li><b>אמור מה כן, לא רק מה לא.</b> "כתוב בפסקאות קצרות" עובד טוב יותר מ"אל תכתוב גוש טקסט".</li>
+    <li><b>הפרד חלקים.</b> כשמדביקים מסמך והוראות יחד, סמן מה זה מה: "המסמך:" ו"ההוראות:", או תגיות כמו <code>&lt;document&gt;</code>.</li>
+    <li><b>בקש שישאל אותך.</b> "לפני שאתה מתחיל, שאל אותי עד 5 שאלות" חוסך שלושה סבבי תיקונים.</li>
+    <li><b>עבוד באיטרציות.</b> התשובה הראשונה היא טיוטה. משוב ספציפי ("הפסקה השנייה רשמית מדי") עובד הרבה יותר טוב מ"נסה שוב".</li>
+  </ul>
+
+  <h2>התובנה החשובה בתחנה הזו: קבוע או רגעי?</h2>
+  <p class="lead">חלק מהרכיבים חוזרים בכל משימה: מי אתה, הסטאק, מוסכמות, אילוצים קבועים. חלק שייכים רק למשימה הזו. מה שחוזר לא כותבים כל פעם. מעבירים אותו להוראות הקבועות של הכלי, וכל כלי קורא לזה בשם אחר.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>כלי</th><th>לאן נכנס החלק הקבוע</th></tr></thead>
+    <tbody>
+      <tr><td><b>Claude</b></td><td>הוראות ה-Project, הוראות אישיות בהגדרות, או <code>CLAUDE.md</code> ב-Claude Code</td></tr>
+      <tr><td><b>ChatGPT</b></td><td>הוראות ה-Project (גוברות על ההוראות האישיות בתוך הפרויקט), או Custom instructions לכל השיחות</td></tr>
+      <tr><td><b>Copilot</b></td><td><code>.github/copilot-instructions.md</code>, קבצי <code>*.instructions.md</code> לנתיבים מסוימים, או <code>AGENTS.md</code></td></tr>
+      <tr><td><b>Perplexity</b></td><td>הוראות ה-Project (Spaces נקראים היום Projects)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>בונה הפרומפטים, עם פיצול</h2>
+  <p>מלא את השדות, סמן מה קבוע, ובחר כלי. הבונה יפצל את הבקשה לשני חלקים: מה נכנס להוראות של הכלי, ומה נשאר לפרומפט של המשימה.</p>
+  <div class="w box" data-w="builder"></div>
+
+  <h2>רופא הפרומפטים: לפני ואחרי</h2>
+  <p>כאן מתרגלים את ששת הרכיבים על בקשות אמיתיות. בכל כרטיס, נסה לשפר את הבקשה בעצמך, ואז קבל פירוט של מה כבר טוב בגרסה שלך ומה חסר.</p>
+  <div class="w" data-w="doctor"></div>
+
+  <h2>תבניות שעובדות בכל ארבעת הכלים</h2>
+  <p class="lead">תבנית היא משפט קבוע שמוסיפים לבקשה כדי לשנות <b>איך</b> הכלי עובד, ולא <b>מה</b> הוא עושה. היא עובדת בכל כלי, כי היא הוראה בשפה רגילה ולא פיצ'ר. כותבים את הבקשה הרגילה, ומוסיפים לפניה או אחריה את התבנית שמתאימה למצב.</p>
+  <div class="grid">
+    <div class="card tmpl"><h3>ראיין אותי</h3><p><b>מתי:</b> כשאתה יודע בערך מה אתה רוצה, אבל לא את כל הפרטים: פיצ'ר חדש, מסמך, תוכנית.</p><p><b>למה זה עובד:</b> במקום שהכלי ינחש את מה שחסר, הוא שואל. כל תשובה שלך היא הקשר שלא היית חושב לכתוב מראש.</p><div class="code pb"><button class="copy">העתק</button><pre>אני רוצה [המטרה]. ראיין אותי, שאלה אחת בכל פעם,
+עד שיש לך את כל מה שצריך. רק אז תכתוב.</pre></div><p class="eg"><b>לדוגמה:</b> "אני רוצה להוסיף קופונים לחנות. ראיין אותי..." והכלי ישאל על תוקף, על הנחה קבועה מול אחוזים, ועל שילוב עם מבצעים.</p></div>
+    <div class="card tmpl"><h3>שלושה כיוונים</h3><p><b>מתי:</b> לפני החלטה: ארכיטקטורה, מבנה של מסמך, שם לפרויקט.</p><p><b>למה זה עובד:</b> התשובה הראשונה היא הכיוון הכי צפוי, לא בהכרח הכי טוב. שלוש גישות שונות באמת מראות לך את המרחב, ואתה בוחר.</p><div class="code pb"><button class="copy">העתק</button><pre>לפני שאתה כותב משהו, תן לי 3 גישות שונות באמת,
+עם יתרונות וחסרונות לכל אחת. אני אבחר.</pre></div><p class="eg"><b>לדוגמה:</b> "איך לבנות את מערכת ההתראות? לפני שאתה כותב..." ומקבלים תור, webhooks ו-polling, כל אחד עם המחיר שלו.</p></div>
+    <div class="card tmpl"><h3>סמן מה לא בטוח</h3><p><b>מתי:</b> שאלות עובדתיות: גרסאות, מספרים, תאריכים, "האם X תומך ב-Y".</p><p><b>למה זה עובד:</b> הכלים כותבים טענה שהם בטוחים בה וטענה שהם מנחשים באותו טון בדיוק. הסימון מראה לך איפה לבדוק.</p><div class="code pb"><button class="copy">העתק</button><pre>סמן כל טענה שאתה לא בטוח בה ב-[?],
+וכתוב איך אפשר לבדוק אותה.</pre></div><p class="eg"><b>לדוגמה:</b> "אילו גרסאות של Postgres תומכות בזה? סמן..." והכלי מסמן את הגרסה שהוא לא בטוח בה.</p></div>
+    <div class="card tmpl"><h3>העורך הקשוח</h3><p><b>מתי:</b> אחרי טיוטה ראשונה של טקסט, קוד או תוכנית.</p><p><b>למה זה עובד:</b> כשמבקשים מהכלי לחפש חולשות, הוא מוצא דברים שלא היה מעיר עליהם מעצמו. (לביקורת אמיתית יותר: שיחה נקייה, בתחנה 5.)</p><div class="code pb"><button class="copy">העתק</button><pre>עכשיו קרא את מה שכתבת כמו עורך קשוח.
+כתוב את 3 החולשות הכי גדולות, ואז תקן אותן.</pre></div><p class="eg"><b>לדוגמה:</b> אחרי טיוטה של פוסט: הכלי מוצא פתיחה חלשה, טענה בלי דוגמה, וסיום שחוזר על עצמו.</p></div>
+    <div class="card tmpl"><h3>פרומפט לפרומפט</h3><p><b>מתי:</b> כשבקשה מורכבת ואתה לא יודע איך לנסח אותה.</p><p><b>למה זה עובד:</b> הכלי יודע אילו פרטים יעזרו לו. תן לו לשאול מה חסר, ולנסח בשבילך את הבקשה המלאה.</p><div class="code pb"><button class="copy">העתק</button><pre>עזור לי לכתוב פרומפט טוב למשימה הזו: [המשימה].
+שאל אותי מה חסר, ואז כתוב את הפרומפט המלא.</pre></div><p class="eg"><b>לדוגמה:</b> "עזור לי לכתוב פרומפט לסקירת חוזה..." ומקבלים פרומפט עם קהל, קריטריונים ופורמט.</p></div>
+    <div class="card tmpl"><h3>תבחן אותי</h3><p><b>מתי:</b> אחרי שהכלי הסביר משהו, או כתב קוד שאתה אמור להבין.</p><p><b>למה זה עובד:</b> הסבר שקראת מרגיש מובן. שאלה שאתה צריך לענות עליה מראה אם באמת הבנת.</p><div class="code pb"><button class="copy">העתק</button><pre>תבחן אותי על מה שהסברת: 5 שאלות, אחת בכל פעם,
+הקשה בסוף. אל תיתן לי את התשובות.</pre></div><p class="eg"><b>לדוגמה:</b> אחרי הסבר על זרימת התחברות: "מה קורה לבקשה שמגיעה בדיוק כשהטוקן פג?"</p></div>
+  </div>
+
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="splitlab"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="core-1"></div>
+</template>
+
+<!-- ============ CORE 2 ============ -->
+<template id="v-core-2">
+  <h2>חלון ההקשר הוא המשאב הכי יקר, בכל כלי</h2>
+  <p class="lead">כל הודעה, כל קובץ וכל פלט נכנסים לחלון ההקשר. ככל שהוא מלא יותר ורועש יותר, הכלי שוכח הוראות מוקדמות ונמשך אחרי ניסיונות כושלים. זה נכון ב-Claude, ב-ChatGPT, ב-Copilot וב-Perplexity באותה מידה.</p>
+
+  <h2>שלוש שכבות של הקשר</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">שכבה 1</span><h3>הוראות קבועות</h3><p>נטענות בכל שיחה: מי אתה, איך לענות, כללי הפרויקט. קצרות, כי הן משלמות מקום בכל בקשה.</p></div>
+    <div class="card"><span class="tag">שכבה 2</span><h3>ידע</h3><p>קבצים בפרויקט, הריפו, מקורות שהגדרת. הכלי שולף מהם לפי הצורך.</p></div>
+    <div class="card"><span class="tag">שכבה 3</span><h3>השיחה</h3><p>הפרומפט, התשובות, הקבצים שהדבקת, הניסיונות הכושלים. כאן מצטבר הרעש.</p></div>
+  </div>
+  <p>לכל כלי יש את שלוש השכבות, בשמות אחרים. הטבלה המלאה נמצאת ב<a href="#rosetta">מילון בין הכלים</a>.</p>
+
+  <h3 style="margin-top:22px">סימולטור: מלא ונקה את החלון</h3>
+  <div class="w box" data-w="ctxsim"></div>
+
+  <h2>חמישה כללים שעובדים בכל כלי</h2>
+  <ul class="clean">
+    <li><b>שיחה חדשה לכל נושא.</b> הקשר מהמשימה הקודמת הוא רעש עבור החדשה. בכלי טרמינל זה <code>/clear</code>.</li>
+    <li><b>ערוך במקום לתקן.</b> עריכת ההודעה המקורית מוציאה את הניסיון הכושל מההקשר. תיקון אחרי תיקון מצטבר.</li>
+    <li><b>כלל שתי הטעויות.</b> תיקנת פעמיים על אותו דבר? שיחה חדשה, ופרומפט שכולל את מה שלמדת.</li>
+    <li><b>חקירה בנפרד.</b> חקירה שתקרא הרבה חומר עושים בשיחה נפרדת או בסוכן-משנה, ומעבירים לשיחה הראשית רק סיכום.</li>
+    <li><b>הוראות קבועות קצרות.</b> לכל שורה שואלים: "אם אמחק אותה, הכלי יטעה?" אם לא, מוחקים.</li>
+  </ul>
+
+  <h2>קובץ אחד, כמה כלים</h2>
+  <p>בעולם הקוד ההוראות הקבועות הן קבצים בריפו, ויש ביניהם חפיפה גדולה. Copilot קורא את <code>.github/copilot-instructions.md</code>, וגם <code>AGENTS.md</code> ו-<code>CLAUDE.md</code>. Codex של OpenAI קורא <code>AGENTS.md</code>. Claude Code קורא <code>CLAUDE.md</code>. כלומר, אפשר לכתוב את הכללים פעם אחת ולתחזק קובץ אחד.</p>
+  <div class="note"><b>בדוק לפני שאתה סומך על זה</b>התמיכה בקבצים משותפים משתנה לפי כלי, גרסה והגדרות (ב-VS Code, למשל, יש הגדרה שמפעילה קריאה של <code>AGENTS.md</code>). אחרי שיצרת קובץ, שאל כל כלי שאלה שהתשובה עליה נמצאת רק בו.</div>
+
+  <h3 style="margin-top:22px">משחק: להשאיר או לחתוך?</h3>
+  <p>שורות מקבצי הוראות אמיתיים. החלט מה שווה את המקום שלו בכל בקשה.</p>
+  <div class="w box" data-w="keepcut"></div>
+
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="core-2"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="core-2"></div>
+</template>
+
+<!-- ============ CORE 3 ============ -->
+<template id="v-core-3">
+  <h2>ראיות, לא הצהרות</h2>
+  <p class="lead">"סיימתי, הכל עובד" הוא לא ראיה. גם לא תשובה עם שישה ציטוטים. ראיה היא משהו שאפשר לבדוק: פלט של טסט, משפט במקור, קוד שרץ על הנתונים. הכלל זהה בארבעת הכלים. מה שמשתנה הוא סוג הראיה.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>סוג משימה</th><th>הראיה</th><th>מה מבקשים</th></tr></thead>
+    <tbody>
+      <tr><td><b>קוד</b></td><td>טסטים שנכשלו ואז עברו, diff שקראת</td><td>"הרץ את הטסטים והראה לי את הפלט המלא. אל תשנה טסטים קיימים."</td></tr>
+      <tr><td><b>מחקר</b></td><td>המשפט עצמו במקור עדכני וסמכותי</td><td>"לכל טענה מרכזית, צטט את המשפט המדויק מהמקור, עם התאריך שלו."</td></tr>
+      <tr><td><b>נתונים</b></td><td>קוד גלוי שרץ על הקובץ</td><td>"חשב את זה בקוד, הראה את הקוד, ופרט אילו שורות הוצאו."</td></tr>
+      <tr><td><b>מסמכים</b></td><td>הפניה לקובץ ולמקום בו</td><td>"לכל עובדה ציין קובץ וסעיף. סמן כל דבר שהקבצים לא תומכים בו."</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>מקור שקיים הוא לא מקור שתומך</h2>
+  <p>ציטוט נותן לך משהו לבדוק, לא תשובה בדוקה. ב-Perplexity, במחקר של Claude וב-Deep research של ChatGPT, הבעיות החוזרות הן ארבע: המקור ישן מדי, המקור לא אומר את מה שנטען, המקור שיווקי או משני, או שהטענה נשענת על מקור אחד בלבד.</p>
+  <h3 style="margin-top:22px">משחק: מה הבעיה במקור?</h3>
+  <div class="w box" data-w="srccheck"></div>
+
+  <h2>לפני ואחרי: לבקש ראיה מראש</h2>
+  <p>ההרגל שמתרגלים כאן: לבקש את הראיה <b>כבר בבקשה הראשונה</b>, ולא אחרי שהכלי אמר "סיימתי". בכל כרטיס יש מצב, והבקשה שרוב האנשים היו כותבים. שכתב אותה כך שהכלי יחזיר גם משהו שאפשר לבדוק: פלט, ציטוט, קוד, או הפניה למקור.</p>
+  <div class="w" data-w="verify"></div>
+
+  <h2>סולם האימות</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">דרגה 1</span><h3>בקשה בפרומפט</h3><p>"הראה לי את הפלט". עובד בכל כלי, תלוי בכך שתזכור.</p></div>
+    <div class="card"><span class="tag">דרגה 2</span><h3>בהוראות הקבועות</h3><p>"כל טענה עם מקור", "כל תיקון עם פלט טסטים". קורה בלי שתזכור.</p></div>
+    <div class="card"><span class="tag">דרגה 3</span><h3>אכיפה</h3><p>בכלי קוד: בדיקה שרצה אוטומטית (hook ב-Claude Code, CI על ה-PR של Copilot). לא תלויה ברצון של אף אחד.</p></div>
+    <div class="card"><span class="tag">דרגה 4</span><h3>מבקר נקי</h3><p>שיחה חדשה, סוכן-משנה או כלי אחר שבודק את התוצאה מול הקריטריונים. על זה בתחנה הבאה.</p></div>
+  </div>
+
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="core-3"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="core-3"></div>
+</template>
+
+<!-- ============ CORE 4 ============ -->
+<template id="v-core-4">
+  <h2>חקור, תכנן, בצע, אמת</h2>
+  <p class="lead">אותה זרימה לכל משימה לא-טריוויאלית, בכל כלי. בחר כלי וראה איך כל שלב נראה בו.</p>
+  <div class="w" data-w="workflow"></div>
+  <p>מתי לדלג על תכנון? כשאפשר לתאר את השינוי במשפט אחד: שינוי שם, תיקון הקלדה, שורת לוג.</p>
+
+  <h2>כותב בכלי אחד, מבקר בכלי אחר</h2>
+  <p>מבקר שראה את כל הדרך נוטה להסכים איתה. לכן מבקרים בהקשר נקי: שיחה חדשה, סוכן-משנה, או כלי אחר לגמרי. לכלי אחר יש יתרון נוסף: הוא אומן אחרת, ויש לו נקודות עיוורון אחרות.</p>
+  <div class="code pb"><button class="copy">העתק</button><pre>אתה בודק שינוי שכתב מהנדס אחר.
+המפרט: [SPEC]
+השינוי: [DIFF]
+דווח רק על פערים שפוגעים בנכונות או באבטחה, מהחמור לקל.
+לכל פער: קובץ ושורה, מה הבעיה, ואיזה טסט היה תופס אותה.
+אם לא מצאת כלום, אמור את זה ופרט מה בדקת.</pre></div>
+  <p>מבקר ימצא כמעט תמיד משהו, אז מבקשים רק פערים שפוגעים בנכונות. וההחלטה מה לתקן ומה לדחות נשארת שלך.</p>
+
+  <h2>מבקר במודל אחר, גם של אותו יצרן</h2>
+  <p>לא חייבים כלי אחר כדי לקבל עין שנייה. אפשר להריץ את הביקורת במודל אחר של אותו יצרן, למשל Opus כותב ו-Sonnet מבקר, או להפך. מחקרים על מודלים בתפקיד שופט מצאו שהם נוטים להעדיף טקסט שהם עצמם כתבו, ושמודלים שונים מפספסים באגים שונים. לכן מבקר שהוא גם בהקשר נקי וגם מודל אחר נותן שתי שכבות של נקודת מבט חדשה.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>כלי</th><th>איך מריצים מבקר במודל אחר</th></tr></thead>
+    <tbody>
+      <tr><td><b>Claude</b></td><td>ב-Claude Code, סוכן-משנה עם שדה <code>model</code> בקובץ ההגדרה שלו (<code>sonnet</code>, <code>opus</code>, <code>haiku</code>, או <code>inherit</code> כדי להשתמש במודל של השיחה). באפליקציה: שיחה חדשה עם מודל אחר מהבורר.</td></tr>
+      <tr><td><b>ChatGPT</b></td><td>שיחה חדשה עם מודל אחר מהבורר, והדבקה של התוכנית והשינוי.</td></tr>
+      <tr><td><b>Copilot</b></td><td>custom agent לביקורת עם המאפיין <code>model</code> בקובץ ההגדרה, או בחירת מודל אחר בבורר של הצ'אט.</td></tr>
+      <tr><td><b>Perplexity</b></td><td>בתוכניות בתשלום אפשר לבחור מודל. שימושי בעיקר לבדיקה של מחקר, פחות של קוד.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>אבל: ביקורת היא משימה קשה</b>מבקר חלש מהכותב יכול לפספס בדיוק את מה שחשוב. לביקורת של נכונות ואבטחה, בחר מבקר חזק לפחות כמו הכותב. מודל מהיר וזול מתאים לבדיקות מכניות: רשימת בדיקה, עקביות, כיסוי טסטים.</div>
+
+  <h2>אחריות: מה לא עושים, בשום כלי</h2>
+  <ul class="clean">
+    <li><b>לא מכניסים קוד שאתה לא יכול להסביר.</b> גם אם הטסטים עוברים. "תבחן אותי על השינוי הזה" עובד בכל ארבעת הכלים.</li>
+    <li><b>לא נותנים לכלי לשנות טסט כדי שיעבור.</b> טסט שנכשל הוא מידע. אם הטסט שגוי, זו החלטה שלך.</li>
+    <li><b>לא מפרסמים טענה ממקור שלא פתחת.</b> במיוחד מספרים ומחירים.</li>
+    <li><b>לא מעלים קוד או מסמכים של החברה</b> לפני שבדקת את המדיניות ווידאת שאין בהם סיסמאות, מפתחות או מידע של לקוחות.</li>
+    <li><b>לא ממשיכים שיחה שהשתבשה.</b> שיחה חדשה עם פרומפט טוב מנצחת כמעט תמיד.</li>
+  </ul>
+
+  <h2>חמש מלכודות, בכל כלי</h2>
+  <p>לחץ על כרטיס כדי לראות את התיקון.</p>
+  <div class="w" data-w="fails"></div>
+
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="core-4"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="core-4"></div>
+</template>
+
+<!-- ============ TRACK: CLAUDE ============ -->
+<template id="v-t-claude">
+  <h2>מה הוא בעצם</h2>
+  <p>Claude הוא עוזר כללי של Anthropic, והוא חי בכמה מקומות: האפליקציה (web, desktop, mobile) לכתיבה, ניתוח, מחקר ותוצרים; Claude Code לעבודה בתוך ריפו, בטרמינל או ב-IDE; Claude in Chrome לפעולות באתרים; ו-API לבניית מוצרים משלך.</p>
+  <div class="grid">
+    <div class="card"><h3>מתי לבחור בו</h3><p>כתיבה ועריכה ארוכה, ניתוח מסמכים, עבודה סוכנית ארוכה בקוד (Claude Code), תוצרים כמו מסמכים, מצגות ודשבורדים, ועבודה עם האפליקציות שלך דרך Connectors.</p></div>
+    <div class="card"><h3>מתי לא להתחיל בו</h3><p>שאלה עדכנית שכל הערך שלה הוא המקורות (Perplexity בנוי לזה), או השלמה תוך כדי הקלדה בעורך (Copilot).</p></div>
+  </div>
+
+  <h2>הליבה, בשפה של Claude</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>עיקרון מהליבה</th><th>איך זה נראה ב-Claude</th></tr></thead>
+    <tbody>
+      <tr><td>בחירת מודל</td><td>Haiku למהיר וזול, Sonnet ליומיום, Opus לעבודה מורכבת, Fable לבעיות הקשות ביותר. ב-Claude Code: <code>/model</code> ו-<code>/effort</code></td></tr>
+      <tr><td>הוראות קבועות</td><td>הוראות אישיות, הוראות Project, ו-<code>CLAUDE.md</code> ב-Claude Code</td></tr>
+      <tr><td>ניהול הקשר</td><td>שיחה חדשה לכל נושא באפליקציה; <code>/clear</code>, <code>/compact</code> וסוכני-משנה ב-Claude Code</td></tr>
+      <tr><td>אימות</td><td>Claude Code מריץ טסטים בעצמו; Research מחזיר דוח עם מקורות; ניתוח נתונים מריץ קוד</td></tr>
+      <tr><td>זרימה</td><td>plan mode (<kbd>Shift+Tab</kbd>), ביקורת בסוכן-משנה או ב-<code>/code-review</code></td></tr>
+      <tr><td>תהליך חוזר</td><td>Skills, באפליקציה וב-Claude Code</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>הפיצ'רים שכדאי להכיר</h2>
+  <div class="grid">
+    <div class="card"><h3>Projects</h3><p>ידע והוראות שחלים על כל השיחות בפרויקט. שיחות לא רואות זו את זו; משותפים רק הידע וההוראות.</p></div>
+    <div class="card"><h3>זיכרון</h3><p>עובדות והעדפות בין שיחות. אפשר לראות, לערוך ולמחוק, ולפתוח שיחה בלי זיכרון.</p></div>
+    <div class="card"><h3>Research</h3><p>חקירה של עשרות מקורות ודוח עם ציטוטים.</p></div>
+    <div class="card"><h3>Artifacts</h3><p>תוצרים חיים: מסמכים, מצגות, גיליונות ועמודים אינטראקטיביים.</p></div>
+    <div class="card"><h3>Connectors</h3><p>Gmail, Drive, Slack, Notion ועוד, מבוסס MCP.</p></div>
+    <div class="card"><h3>Skills</h3><p>חבילות הוראות שנטענות כשהמשימה מתאימה. אפשר לבנות משלך.</p></div>
+    <div class="card"><h3>Claude Code</h3><p>סוכן בתוך הפרויקט: קורא, עורך, מריץ טסטים. עם <code>CLAUDE.md</code>, skills, hooks וסוכני-משנה.</p></div>
+    <div class="card"><h3>Claude in Chrome</h3><p>גולש, לוחץ וממלא טפסים בדפדפן שלך, עם ההתחברויות שלך.</p></div>
+  </div>
+
+  <h2>הוראות Project לדוגמה</h2>
+  <div class="code pb"><button class="copy">העתק</button><pre>אתה עוזר לי, מהנדס backend, ללמוד ולעבוד על שירות התשלומים שלנו.
+- ענה מתוך קבצי הפרויקט, וציין על איזה קובץ אתה מסתמך.
+- אם התשובה לא בקבצים, כתוב "לא בקבצים" במקום לנחש.
+- ענה בעברית, ומונחים טכניים באנגלית.
+- אחרי הסבר, שאל אותי שאלה קצרה אחת כדי לבדוק שהבנתי.</pre></div>
+
+  <h2>תרגול: איזה פיצ'ר?</h2>
+  <div class="w box" data-w="clmatch"></div>
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="t-claude"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="t-claude"></div>
+</template>
+
+<!-- ============ TRACK: CHATGPT ============ -->
+<template id="v-t-chatgpt">
+  <h2>מה הוא בעצם</h2>
+  <p>העוזר הכללי של OpenAI. נכון לנובמבר 2026 יש בו שני מצבים: <b>Chat</b> לשיחה, חשיבה וחיפוש, ו-<b>Work</b>, מצב סוכני למשימות רב-שלביות שמגיעות לתוצר מוגמר. לעבודה על קוד יש את <b>Codex</b>. חלק מהמודלים החדשים זמינים רק ב-Work וב-Codex, ולא בבורר של Chat, אז אם מודל "חסר" לך, בדוק את המצב.</p>
+  <div class="grid">
+    <div class="card"><h3>מתי לבחור בו</h3><p>שיחה וחשיבה יומיומית, ניתוח נתונים עם קוד, Deep research לדוחות, משימות סוכניות דרך Work או agent mode, ועבודה בריפו דרך Codex.</p></div>
+    <div class="card"><h3>מתי לא להתחיל בו</h3><p>השלמה תוך כדי הקלדה בעורך (Copilot), או שאלה מהירה שכל הערך שלה הוא מקורות עדכניים (Perplexity).</p></div>
+  </div>
+
+  <h2>הליבה, בשפה של ChatGPT</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>עיקרון מהליבה</th><th>איך זה נראה ב-ChatGPT</th></tr></thead>
+    <tbody>
+      <tr><td>בחירת מודל ומצב</td><td>בורר המודלים ב-Chat; Work למשימות רב-שלביות; Codex לקוד</td></tr>
+      <tr><td>הוראות קבועות</td><td>Custom instructions לכל השיחות; הוראות Project, שגוברות עליהן בתוך הפרויקט</td></tr>
+      <tr><td>ניהול הקשר</td><td>Project לכל נושא מתמשך; זיכרון של הפרויקט בלבד כשלא רוצים שנושאים אחרים ישפיעו; שיחה זמנית בלי זיכרון</td></tr>
+      <tr><td>אימות</td><td>מקורות בתשובות עם חיפוש; ניתוח נתונים שמריץ קוד; כשהזיכרון השפיע על תשובה, אפשר לראות מאיפה</td></tr>
+      <tr><td>זרימה</td><td>לבקש תוכנית לפני ביצוע; Work ו-agent עוצרים לאישור בפעולות משמעותיות</td></tr>
+      <tr><td>תהליך חוזר</td><td>GPTs מותאמים, Project קבוע, ומשימות חוזרות לפי לוח זמנים</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>הפיצ'רים שכדאי להכיר</h2>
+  <div class="grid">
+    <div class="card"><h3>Projects</h3><p>שיחות, קבצים והוראות במקום אחד. אפשר להוסיף כמקור קישורים מ-Google Drive ו-Slack, לשמור תשובה טובה כמקור, ולשתף פרויקט.</p></div>
+    <div class="card"><h3>Custom instructions וזיכרון</h3><p>הוראות קבועות, וזיכרון שנבנה משמירות ומהיסטוריית השיחות. אפשר לערוך, למחוק או לכבות.</p></div>
+    <div class="card"><h3>Deep research</h3><p>מתכנן, חוקר ומסכם שאלה מורכבת לדוח מתועד.</p></div>
+    <div class="card"><h3>Agent mode</h3><p>מבצע משימות באתרים ובאפליקציות, עוצר לאישור לפני פעולות משמעותיות. מפעילים מתפריט הכלים או עם <code>/agent</code>, ואפשר לתזמן חזרה.</p></div>
+    <div class="card"><h3>Work</h3><p>מצב סוכני למשימות שנמשכות זמן ומגיעות לתוצר: מצגת, דוח, ניתוח. יש לו רמות הרשאה; כדאי להתחיל מהשמרנית.</p></div>
+    <div class="card"><h3>Codex</h3><p>סוכן הקוד של OpenAI: קורא ריפו, עורך ומריץ. קורא הוראות מ-<code>AGENTS.md</code>.</p></div>
+    <div class="card"><h3>ניתוח נתונים</h3><p>מריץ קוד על קבצים שהעלית ובונה טבלאות וגרפים. בקש לראות את הקוד.</p></div>
+    <div class="card"><h3>Apps</h3><p>חיבור לשירותים כמו Gmail ו-Drive, כמקור מידע וכמקום לפעולה.</p></div>
+  </div>
+  <div class="note"><b>שים לב לזיכרון</b>זיכרון שימושי, אבל הוא גם יכול לסחוב הנחה ישנה לשיחה חדשה. לנושא שצריך להישאר נקי: Project עם זיכרון של הפרויקט בלבד, או שיחה זמנית.</div>
+
+  <h2>Custom instructions לדוגמה</h2>
+  <div class="code pb"><button class="copy">העתק</button><pre>עליי: מהנדס backend ‏(Python, Node), יותר מ-20 שנה בתוכנה, חדש ב-ML.
+איך לענות: בעברית, ומונחים טכניים באנגלית. קודם תשובה קצרה, ופרטים אם אבקש.
+כשאתה לא בטוח, אמור את זה, וכתוב איך אפשר לבדוק.
+מספרים מתוך נתונים: חשב בקוד והראה את הקוד.</pre></div>
+
+  <h2>תרגול: איזה פיצ'ר?</h2>
+  <div class="w box" data-w="cgmatch"></div>
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="t-chatgpt"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="t-chatgpt"></div>
+</template>
+
+<!-- ============ TRACK: COPILOT ============ -->
+<template id="v-t-copilot">
+  <h2>מה הוא בעצם</h2>
+  <p>GitHub Copilot חי איפה שהקוד חי: השלמות בזמן הקלדה, צ'אט ו-agent mode ב-VS Code, ב-JetBrains ובעורכים נוספים; <b>Copilot CLI</b> בטרמינל; ו<b>סוכן ענן</b> שמקבל issue, עובד ברקע ומחזיר draft PR. ההוראות הקבועות שלו הן קבצים בריפו, וזה הופך אותו לכלי הכי "קוד-כמו-תשתית" מבין הארבעה.</p>
+  <div class="note"><b>לא להתבלבל</b>Microsoft 365 Copilot (ב-Word, Outlook, Teams) הוא מוצר אחר לגמרי. התחנה הזו עוסקת ב-GitHub Copilot.</div>
+  <div class="grid">
+    <div class="card"><h3>מתי לבחור בו</h3><p>עבודה יומיומית בעורך, הבנת קוד בריפו, משימות שמוגדרות היטב ויכולות להגיע כ-PR, וצוות שכבר חי ב-GitHub.</p></div>
+    <div class="card"><h3>מתי לא להתחיל בו</h3><p>מחקר רחב ברשת (Perplexity, או המחקר של Claude ו-ChatGPT), ועבודה על מסמכים שלא נמצאים בריפו.</p></div>
+  </div>
+
+  <h2>הליבה, בשפה של Copilot</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>עיקרון מהליבה</th><th>איך זה נראה ב-Copilot</th></tr></thead>
+    <tbody>
+      <tr><td>בחירת מודל ומצב</td><td>בורר מודלים בצ'אט ובסוכן הענן; Ask לשאלות, Agent לשינויים</td></tr>
+      <tr><td>הוראות קבועות</td><td><code>.github/copilot-instructions.md</code> לכל הריפו; <code>.github/instructions/*.instructions.md</code> לנתיבים; <code>AGENTS.md</code>; הוראות אישיות</td></tr>
+      <tr><td>ניהול הקשר</td><td>הפניה מפורשת לקבצים בצ'אט (למשל <code>#file</code> ב-VS Code); שיחה חדשה לכל משימה</td></tr>
+      <tr><td>אימות</td><td>agent mode מריץ טסטים בטרמינל; סוכן הענן מריץ בדיקות אבטחה ומבקר את עצמו לפני שהוא מבקש ממך review</td></tr>
+      <tr><td>זרימה</td><td><code>/plan</code> ו-<code>/review</code> ב-Copilot CLI; Copilot code review על PR</td></tr>
+      <tr><td>תהליך חוזר</td><td>prompt files, custom agents ו-agent skills, כולם קבצים בריפו</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>הפיצ'רים שכדאי להכיר</h2>
+  <div class="grid">
+    <div class="card"><h3>הוראות קבועות</h3><p>קובץ לכל הריפו, קבצים לנתיבים עם <code>applyTo</code>, ו-<code>AGENTS.md</code>. Copilot קורא גם <code>CLAUDE.md</code>.</p></div>
+    <div class="card"><h3>Prompt files</h3><p>תבנית פרומפט עם משתנים ב-<code>.github/prompts/*.prompt.md</code>. מפעילים ידנית, כשצריך.</p></div>
+    <div class="card"><h3>Custom agents</h3><p>"פרסונה" עם הוראות והגבלת כלים משלה, ב-<code>.github/agents/</code>. אפשר לשתף ברמת הארגון.</p></div>
+    <div class="card"><h3>Agent skills</h3><p>תיקייה עם <code>SKILL.md</code> שנטענת כשרלוונטי, ב-<code>.github/skills/</code>. Copilot מזהה גם skills תחת <code>.claude/skills/</code>.</p></div>
+    <div class="card"><h3>Copilot CLI</h3><p>סוכן בטרמינל: <code>/plan</code> לתכנון, <code>/review</code> לביקורת, <code>&amp;</code> בתחילת פרומפט כדי לשלוח משימה לסוכן הענן, ו-<code>copilot --continue</code> כדי לחזור לסשן.</p></div>
+    <div class="card"><h3>סוכן הענן</h3><p>מקצים לו issue, והוא פותח draft PR, עובד ברקע ומבקש ממך review כשסיים לעבור על העבודה של עצמו.</p></div>
+    <div class="card"><h3>MCP</h3><p>חיבור לשירותים חיצוניים. ב-CLI שרת ה-MCP של GitHub מגיע מובנה.</p></div>
+    <div class="card"><h3>השלמות בעורך</h3><p>הפיצ'ר הוותיק, ועדיין החיסכון היומיומי הגדול ביותר בהקלדה.</p></div>
+  </div>
+
+  <h2>קבצי ההגדרה לדוגמה</h2>
+  <p>קבצים בריפו נהוג לכתוב באנגלית, כי כל הצוות וכל הכלים קוראים אותם. אם הצוות שלך עובד בעברית, אפשר לכתוב אותם גם בעברית.</p>
+  <p class="kicker fpath" dir="ltr">.github/copilot-instructions.md</p>
+  <div class="code"><button class="copy">העתק</button><pre><code># Project
+Node 18+ service. Money is integer cents, never floats.
+
+# Commands
+- Test all: npm test
+- Test one file: node --test price.test.js
+
+# Rules
+- Never change a test to make it pass. Fix the code, or ask.
+- Invalid input throws RangeError, never returns null.</code></pre></div>
+  <p class="kicker fpath" dir="ltr" style="margin-top:14px">.github/instructions/tests.instructions.md</p>
+  <div class="code"><button class="copy">העתק</button><pre><code>---
+applyTo: "**/*.test.js"
+---
+- Use node:test and node:assert, no other test framework
+- One behaviour per test, named as a sentence</code></pre></div>
+  <p class="kicker fpath" dir="ltr" style="margin-top:14px">.github/prompts/add-tests.prompt.md</p>
+  <div class="code"><button class="copy">העתק</button><pre><code>---
+description: Add edge-case tests for a function
+---
+Add tests for ${input:functionName} covering boundaries, invalid input and empty input.
+Run npm test and show the output. Don't change existing tests.</code></pre></div>
+
+  <h2>תרגול: איזה פיצ'ר?</h2>
+  <div class="w box" data-w="copmatch"></div>
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="t-copilot"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="t-copilot"></div>
+</template>
+
+<!-- ============ TRACK: PERPLEXITY ============ -->
+<template id="v-t-perplexity">
+  <h2>מה הוא בעצם</h2>
+  <p>Perplexity הוא מנוע תשובות: כל תשובה נבנית מחיפוש ומגיעה עם ציטוטים. יש לו שלושה מצבים: <b>Search</b> לתשובה מהירה, <b>Research</b> (שנקרא קודם Deep Research) לדוח מעמיק מהרבה מקורות, ו-<b>Labs</b> לתוצרים מוגמרים כמו טבלאות, דשבורדים ואפליקציות קטנות. מרחבי העבודה שנקראו Spaces נקראים היום <b>Projects</b>.</p>
+  <div class="grid">
+    <div class="card"><h3>מתי לבחור בו</h3><p>שאלות על מידע שמשתנה: גרסאות, מחירים, שינויים ב-API, issues ידועים. סקירות עם מקורות, וכשצריך לראות מאיפה כל טענה הגיעה.</p></div>
+    <div class="card"><h3>מתי לא להתחיל בו</h3><p>עבודה בתוך הריפו שלך (הוא לא רואה אותו ולא מריץ טסטים), כתיבה ארוכה ועריכה, ניתוח של קובץ נתונים פרטי.</p></div>
+  </div>
+
+  <h2>הליבה, בשפה של Perplexity</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>עיקרון מהליבה</th><th>איך זה נראה ב-Perplexity</th></tr></thead>
+    <tbody>
+      <tr><td>בחירת מצב</td><td>Search לתשובה מהירה, Research לדוח, Labs לתוצר. בתוכניות בתשלום אפשר גם לבחור מודל</td></tr>
+      <tr><td>הוראות קבועות</td><td>הוראות ה-Project, שחלות על כל שרשור חדש בו</td></tr>
+      <tr><td>ניהול הקשר</td><td>שרשור חדש לכל שאלה לא קשורה; בורר מקורות (Web, Academic, Social, הקבצים שלך) מצמצם רעש</td></tr>
+      <tr><td>אימות</td><td>ציטוט לכל טענה. ואז פותחים את המקורות החשובים ומוצאים את המשפט</td></tr>
+      <tr><td>זרימה</td><td>Search כדי להבין את השטח, Research לשאלה המוגדרת, Labs לתוצר, ובדיקה ידנית של המקורות בסוף</td></tr>
+      <tr><td>תהליך חוזר</td><td>Project עם הוראות וקבצים קבועים לנושא מתמשך</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>הפיצ'רים שכדאי להכיר</h2>
+  <div class="grid">
+    <div class="card"><h3>Search</h3><p>תשובה קצרה עם ציטוטים, ושאלות המשך באותו שרשור.</p></div>
+    <div class="card"><h3>Research</h3><p>חוקר באיטרציות: מחפש, קורא, מעדכן את התוכנית, ומחזיר דוח.</p></div>
+    <div class="card"><h3>Labs</h3><p>עבודה ארוכה יותר שמסתיימת בתוצר: דוח, גיליון, דשבורד או אפליקציה קטנה.</p></div>
+    <div class="card"><h3>בורר מקורות</h3><p>Web, Academic, Social, והקבצים שלך. אפשר לשלב, ואפשר לכבות את הרשת ולעבוד רק מהקבצים.</p></div>
+    <div class="card"><h3>Projects</h3><p>הוראות, קבצים, כלים מחוברים והיסטוריה של נושא אחד במקום אחד. לשעבר Spaces.</p></div>
+    <div class="card"><h3>Connectors</h3><p>Google Drive, Dropbox, OneDrive ועוד, כמקורות לתשובות.</p></div>
+    <div class="card"><h3>Comet</h3><p>הדפדפן של Perplexity, שבו ה-AI עובד על הדף שאתה רואה.</p></div>
+  </div>
+  <div class="note"><b>האשליה של הציטוט</b>מספר קטן ליד משפט נראה כמו הוכחה. זו הזמנה לבדוק. הבעיות החוזרות: מקור ישן לשאלה על "הגרסה הנוכחית", דף שיווקי שמוצג כמקור בלתי תלוי, ומקור שאומר משהו דומה אבל לא את מה שנטען.</div>
+
+  <h2>הוראות Project לדוגמה</h2>
+  <div class="code pb"><button class="copy">העתק</button><pre>הפרויקט הזה חוקר כלי פיתוח לצוות שעובד ב-Node וב-Python.
+- עדיפות לדוקומנטציה רשמית, release notes ופוסטים של המתחזקים.
+- מקורות מ-12 החודשים האחרונים, אלא אם ביקשתי אחרת.
+- ציטוט לכל טענה. סמן טענה שנשענת על מקור אחד בלבד.
+- בסוף: מה עדיין לא ודאי, ומה היה משנה את המסקנה.</pre></div>
+
+  <h2>תרגול: איזה פיצ'ר?</h2>
+  <div class="w box" data-w="ppmatch"></div>
+  <h2>תרגיל מעשי</h2>
+  <div class="w" data-w="lab" data-lab="t-perplexity"></div>
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="t-perplexity"></div>
+</template>
+
+<!-- ============ ARENA ============ -->
+<template id="v-arena">
+  <h2>אותה משימה, ארבעה כלים</h2>
+  <p class="lead">ארבע משימות אמיתיות של מהנדס. לכל אחת: נחש באיזה כלי היית מתחיל, ראה איך כל כלי ניגש אליה ואיזה פרומפט מתאים לו, ואז הרץ בעצמך ורשום תוצאות.</p>
+  <div class="note"><b>השערה, לא תוצאה</b>"ההתאמה הצפויה" בכרטיסים מבוססת על מה שכל כלי נבנה סביבו, לא על מבחן שהורץ. התוצאות האמיתיות הן אלה שתרשום ביומן ההרצות למטה. זה גם מה שהופך את הזירה לתוכן שאפשר לפרסם: נתונים שלך, לא דעה.</div>
+
+  <h2>כללי השוואה הוגנת</h2>
+  <ul class="clean">
+    <li><b>אותה משימה, פרומפט מותאם.</b> מתחילים מאותו תיאור, ומתאימים רק את מה שהכלי דורש (למשל הפניה לקבצים ב-Copilot, טווח זמן ב-Perplexity). פרומפט זהה מעניש כלים שבנויים אחרת.</li>
+    <li><b>שיחה חדשה בכל ריצה,</b> בלי זיכרון שמשפיע על התשובה.</li>
+    <li><b>רושמים תאריך, מודל ומצב.</b> בעוד חודשיים התוצאה תהיה אחרת, וזה בסדר.</li>
+    <li><b>מודדים את הזמן שלך, לא של הכלי:</b> כתיבה, המתנה, תיקונים ובדיקה.</li>
+    <li><b>מעריכים מול קריטריונים שנקבעו מראש.</b> אם אפשר, שמישהו אחר יעריך בלי לדעת איזה כלי כתב מה.</li>
+  </ul>
+
+  <details class="lab-sol" style="margin:18px 0"><summary>הקמת פרויקט התרגול cc-lab (נדרש למשימה 1, ולכמה מהתרגילים)</summary>
+  <p>פרויקט Node קטן עם טסט אחד שנכשל. צריך Node 18 ומעלה (<code>node -v</code>) ו-git. הרץ בטרמינל, בתיקייה שבה אתה שומר פרויקטים, ואל תמחק את התיקייה בסוף: היא משמשת גם בתרגילים אחרים.</p>
+  <div class="code"><button class="copy">העתק</button><pre><code># Creates ./cc-lab with one failing test
+mkdir cc-lab && cd cc-lab && git init -q && npm init -y >/dev/null
+git config user.name "cc-lab" && git config user.email "lab@example.com"
+cat > price.js <<'EOF'
+// total in cents, after a percentage discount
+function total(items, discountPct = 0) {
+  const sum = items.reduce((s, i) => s + i.price * i.qty, 0);
+  return Math.round(sum - (sum * discountPct) / 100);
+}
+module.exports = { total };
+EOF
+cat > price.test.js <<'EOF'
+const test = require('node:test');
+const assert = require('node:assert');
+const { total } = require('./price');
+test('sums items', () => assert.strictEqual(total([{ price: 100, qty: 2 }]), 200));
+test('applies discount', () => assert.strictEqual(total([{ price: 1000, qty: 1 }], 10), 900));
+test('rejects discount above 100', () =>
+  assert.throws(() => total([{ price: 100, qty: 1 }], 150), RangeError));
+EOF
+npm pkg set scripts.test="node --test"
+git add -A && git commit -qm "initial"
+npm test   # expected: 2 pass, 1 fail</code></pre></div>
+  <p class="miss" style="margin-bottom:12px">אחרי ההקמה, פותחים את התיקייה בכלי: <code>claude</code> בטרמינל, VS Code עם Copilot, או Codex. לכל ריצה בכלי אחר, חזור למצב ההתחלתי עם <code>git checkout .</code>.</p>
+  </details>
+  <div class="w box" data-w="arena"></div>
+
+  <h2>יומן ההרצות של הזירה</h2>
+  <p>זה <b>יומן</b>: בכל פעם שאתה מריץ משימה מהזירה באחד הכלים, מוסיפים רשומה אחת. התאריך והשעה נרשמים לבד. כך ממלאים רשומה:</p>
+  <ul class="clean">
+    <li><b>המשימה והכלי:</b> איזו משימה מהזירה הרצת, ובאיזה כלי.</li>
+    <li><b>הודעות תיקון:</b> כמה פעמים היית צריך לכתוב "לא, תתקן..." אחרי הבקשה הראשונה. 0 זה הכי טוב.</li>
+    <li><b>הדקות שלך:</b> הזמן שאתה השקעת (כתיבה, המתנה, תיקונים ובדיקה), לא הזמן שהכלי עבד.</li>
+    <li><b>איכות התוצאה:</b> מ-1 (לא שמיש) עד 5 (מוכן כמו שהוא). 3 פירושו שמיש אחרי תיקונים שלך.</li>
+    <li><b>מסביר?:</b> האם אתה יכול להסביר כל שורה וכל טענה בתוצאה.</li>
+  </ul>
+  <p>אחרי שתריץ משימה בכמה כלים, טבלת ההשוואה תתמלא. אותו יומן משמש גם ב<a href="#summit">תחנת הטופ 1%</a> למשימות היומיומיות שלך, ושם תראה גם גרפים של ההתקדמות לאורך זמן.</p>
+  <div class="w box" data-w="journal" data-mode="arena"></div>
+
+  <h2>מה עושים עם התוצאות</h2>
+  <ul class="clean">
+    <li>טבלת הסיכום נכנסת ל-README של הריפו, עם תאריך ומודלים.</li>
+    <li>כל משימה בזירה היא פוסט: המשימה, מה כל כלי עשה, מה הפתיע אותך, ומה למדת על השיטה (לא רק על הכלים).</li>
+    <li>חוזרים על הזירה כל רבעון. השינוי לאורך זמן הוא תוכן בפני עצמו.</li>
+  </ul>
+</template>
+
+<!-- ============ SUMMIT ============ -->
+<template id="v-summit">
+  <h2>קודם כל: מה זה "טופ 1%"?</h2>
+  <p class="lead">טופ 1% זה לא מי שמכיר הכי הרבה כלים, ולא מי שכותב את הפרומפטים הארוכים ביותר. זה מי שמקבל הכי הרבה <b>תוצאה מאומתת</b> לכל שעה של תשומת הלב שלו, בלי לוותר על הבנה ועל איכות. ובעולם של ארבעה כלים: מי שיודע איזה כלי לפתוח, ולמה.</p>
+  <p>את זה אפשר למדוד. שלושה מדדים שאפשר לבדוק על עצמך כבר השבוע:</p>
+  <div class="grid">
+    <div class="card"><span class="tag">מדד 1</span><h3>הצלחה בסבב הראשון</h3><p>כמה מהמשימות שלך נגמרות עם תיקון אחד לכל היותר? בלי הקשר, הוראות קבועות ובדיקה מוגדרת, תיקון אחרי תיקון הוא המצב הרגיל. המטרה: רוב המשימות נגמרות בסבב אחד.</p></div>
+    <div class="card"><span class="tag">מדד 2</span><h3>זמן אנושי לכל משימה</h3><p>לא כמה זמן הכלי עבד, אלא כמה דקות <i>אתה</i> השקעת: לכתוב, לחכות, לתקן, לבדוק. הטופ משקיעים יותר בהתחלה (הקשר, תוכנית, בחירת כלי) ופחות בסוף.</p></div>
+    <div class="card"><span class="tag">מדד 3</span><h3>תוצר שאתה יכול להגן עליו</h3><p>כמה מהשורות ומהטענות שיצאו ממך השבוע אתה יכול להסביר בלי להציץ? אם התשובה נמוכה, אתה לא מהיר יותר. אתה צובר חוב.</p></div>
+  </div>
+
+  <h2>יומן השימוש שלך</h2>
+  <p>אחרי כל משימה עם אחד הכלים, הוסף רשומה. זה לוקח חצי דקה, והתאריך והשעה נרשמים לבד. אחרי שבוע יש לך נקודת בסיס, ואחרי שבועיים מתחילים לראות מגמה: האם המשימות נגמרות מהר יותר, בפחות תיקונים, ועם יותר הבנה. רוצה לראות איך זה נראה לפני שיש לך נתונים? לחץ על "הצג נתוני דוגמה".</p>
+  <p>יעדי התחלה (לא תקן): <b>מדד 1</b>: לפחות 7 מתוך 10 משימות עם תיקון אחד לכל היותר. <b>מדד 2</b>: השבוע הראשון הוא נקודת הבסיס, והממוצע אמור לרדת. <b>מדד 3</b>: ‏10 מתוך 10. משימה שבה ענית "לא" היא משימה לחזור אליה עם "הסבר לי".</p>
+  <div class="w box" data-w="journal" data-mode="summit"></div>
+
+  <h2>הסולם: ארבע רמות, שמונה תחומים</h2>
+  <p>כל שורה היא התנהגות שאפשר לראות. מצא איפה אתה נמצא היום בכל שורה. רוב האנשים נמצאים ברמות שונות בתחומים שונים, וזה בסדר.</p>
+  <div class="scroll"><table class="stack ladder">
+    <thead><tr><th>תחום</th><th>מתחיל</th><th>מתרגל</th><th>מתקדם</th><th>טופ 1%</th></tr></thead>
+    <tbody>
+      <tr><td><b>בחירת כלי</b></td><td>תמיד אותו כלי</td><td>עובר לכלי אחר כשהראשון נכשל</td><td>בוחר לפי איפה העבודה חיה</td><td>בוחר לפי עבודה וראיה, ומבקר בכלי אחר או במודל אחר</td></tr>
+      <tr><td><b>פתיחת משימה</b></td><td>"תעשה X"</td><td>מוסיף הקשר ודוגמה</td><td>מבקש תוכנית בשינויים גדולים</td><td>חוקר קודם, ראיון ל-SPEC בפיצ'רים, ומאשר תוכנית לפני ביצוע</td></tr>
+      <tr><td><b>הוראות קבועות</b></td><td>אין</td><td>בכלי אחד</td><td>בכל כלי, אבל ארוכות</td><td>קצרות, כל שורה משנה התנהגות, ועוברות בין כלים</td></tr>
+      <tr><td><b>אימות</b></td><td>מאמין ל"סיימתי"</td><td>בודק בעצמו אחר כך</td><td>מבקש מהכלי להריץ טסטים או להביא מקורות</td><td>הבדיקה מוגדרת מראש, ודורש ראיות: פלט, ציטוט, קוד</td></tr>
+      <tr><td><b>הקשר</b></td><td>שיחה אחת לכל היום</td><td>שיחה חדשה כשנזכר</td><td>שיחה חדשה לכל נושא</td><td>חקירות בנפרד, מתחיל נקי אחרי שני תיקונים, ידע ב-Project</td></tr>
+      <tr><td><b>כשמשהו משתבש</b></td><td>מתקן ומתקן</td><td>מנסח מחדש</td><td>עוצר מוקדם וחוזר אחורה</td><td>שואל "מה היה חסר בבקשה?", מתקן את הסיבה, ומוסיף כלל להוראות</td></tr>
+      <tr><td><b>מדידה</b></td><td>לא מודד</td><td>שם לב לפעמים</td><td>יומן מדי פעם</td><td>יומן קבוע, ומשנה הרגלים לפי מה שהוא מראה</td></tr>
+      <tr><td><b>למידה</b></td><td>מעתיק תשובות</td><td>קורא את התוצר</td><td>שואל "למה"</td><td>לא מכניס שורה שלא הבין, ומשתמש בכלים כמורים: "תבחן אותי", דיאגרמות, הסברים</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>אותו כרטיס, שני מפתחים</h2>
+  <p>הדרך הכי ברורה לראות את ההבדל: אותה משימה, אותם כלים, שתי דרכי עבודה. לחץ צעד אחרי צעד.</p>
+  <div class="w box" data-w="duel"></div>
+  <div class="note"><b>מה בדיוק עשה את ההבדל</b>לא פרומפט חכם יותר, ולא כלי אחר. חמישה עקרונות מהליבה: לבחור כלי לפי המשימה (תחנה 1), לחקור לפני שכותבים (תחנה 5), להגדיר "גמור" כטסטים לפני המימוש (תחנה 4), לבקר בהקשר נקי ובכלי אחר (תחנה 5), ולוודא שאתה מבין את מה שאתה מכניס. הטופ 1% פשוט עושים את כולם, כל פעם.</div>
+
+  <h2>שבעה הבדלים, עם המילים שהם באמת כותבים</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">1 · הגדרה לפני ביצוע</span><h3>הם מגדירים "גמור" לפני שמתחילים</h3><p>לא "תוסיף ולידציה", אלא תנאי שאפשר לבדוק.</p><div class="p">גמור זה: 4 הטסטים האלה עוברים, אף טסט קיים לא השתנה, וה-lint נקי. הראה לי את הפלט.</div></div>
+    <div class="card"><span class="tag">2 · בחירת כלי</span><h3>הם שואלים איפה העבודה חיה, לפני שהם פותחים כלי</h3><p>שאלה על העולם הולכת לכלי עם מקורות. שינוי בריפו הולך לכלי שרואה את הריפו.</p><div class="p">מה השתנה בגרסה 5 של הספרייה? רק release notes רשמיים, עם ציטוט לכל שינוי.</div></div>
+    <div class="card"><span class="tag">3 · חקירה</span><h3>הם שואלים על המערכת לפני הקוד</h3><p>ההחלטה הכי יקרה היא לפתור את הבעיה הלא נכונה.</p><div class="p">לפני שמתכננים: איך זה רץ בפרודקשן, ומי עוד קורא לפונקציה הזו? אל תשנה כלום עדיין.</div></div>
+    <div class="card"><span class="tag">4 · ראיות</span><h3>הם לא מקבלים הצהרות</h3><p>"עובד" זה לא ראיה. פלט, ציטוט, קוד גלוי הם ראיה.</p><div class="p">הראה לי את הפקודה המדויקת שהרצת ואת הפלט המלא.</div></div>
+    <div class="card"><span class="tag">5 · ביקורת נקייה</span><h3>הם לא נותנים לכלי לבדוק את עצמו באותו הקשר</h3><p>מבקר שראה את כל הדרך נוטה להסכים איתה. מבקר בכלי אחר, או במודל אחר, רואה דברים אחרים.</p><div class="p">בדוק את השינוי מול ה-SPEC. רק פערים בנכונות.</div></div>
+    <div class="card"><span class="tag">6 · מערכת שלומדת</span><h3>כל טעות חוזרת הופכת לחלק מההוראות</h3><p>כלל בהוראות הקבועות, ובכלי קוד גם בדיקה אוטומטית. כך השבוע הבא טוב יותר מהשבוע הזה.</p><div class="p">הוסף להוראות הקבועות כלל אחד, כדי שהטעות הזו לא תחזור. שורה אחת.</div></div>
+    <div class="card"><span class="tag">7 · למידה</span><h3>הם משתמשים בכלים כדי להשתפר, לא רק כדי לסיים</h3><p>המטרה היא גם המשימה וגם אתה.</p><div class="p">תבחן אותי על השינוי: 5 שאלות, אחת בכל פעם, הקשה בסוף. אל תיתן לי את התשובות.</div></div>
+  </div>
+
+  <h2>מה הטופ 1% לא עושים</h2>
+  <ul class="clean">
+    <li><b>לא נאמנים לכלי אחד.</b> הם בוחרים לפי המשימה, גם כשזה אומר לפתוח כלי שהם פחות רגילים אליו.</li>
+    <li><b>לא מכניסים קוד או טענה שהם לא יכולים להסביר.</b> גם אם הטסטים עוברים, וגם אם יש ציטוט.</li>
+    <li><b>לא נותנים לכלי לשנות טסט כדי שיעבור.</b> טסט שנכשל הוא מידע. אם הטסט שגוי, זו החלטה שלהם.</li>
+    <li><b>לא משתמשים במודל החזק ביותר לכל דבר.</b> הם בוחרים מודל ומאמץ לפי הקושי.</li>
+    <li><b>לא ממשיכים שיחה שהשתבשה.</b> שיחה חדשה עם בקשה טובה כמעט תמיד מנצחת.</li>
+    <li><b>לא מוותרים על שיקול הדעת.</b> הכלים מציעים, אבל מי שמחליט, ומי שאחראי לתוצאה, הוא האדם שמשתמש בהם.</li>
+  </ul>
+
+  <h2>הערכה עצמית: איפה אתה היום?</h2>
+  <p>שמונה שאלות על מה שאתה <i>עושה בפועל</i>, לא על מה שאתה יודע. בסוף תקבל את הרמה שלך, ואת שלוש התחנות שהכי יקדמו אותך.</p>
+  <div class="w" data-w="selfcheck"></div>
+
+  <h2>מבחן הטופ 1%: פרויקט גמר</h2>
+  <p>החידונים בודקים ידע. הפרויקט הזה בודק עבודה. בנה משהו אמיתי מקצה לקצה, בפרויקט שלך או בפרויקט התרגול cc-lab מהזירה, ותשתמש בו בלפחות שלושה מהכלים, כל אחד במה שהוא בנוי לו. הצעה ל-cc-lab: שרת קטן עם <code>node:http</code> שחושף <code>POST /price</code> עם מערכת קופונים, כשאת הספרייה לבדיקת קלט בוחרים אחרי מחקר עם מקורות. סמן כל רכיב רק כשיש לך ראיה שהוא קרה. 80 נקודות ומעלה: עברת, והדרגה בכותרת תתעדכן ל"טופ 1%".</p>
+  <p class="miss">הדרגה שצברת עד עכשיו בכותרת מודדת התקדמות בקורס. טופ 1% נמדד רק כאן, בעבודה.</p>
+  <div class="w box" data-w="rubric"></div>
+  <div class="note"><b>שלוש שאלות לסיום, לכתוב לעצמך</b>1. כמה זמן לקח, וכמה מזה היה תיקונים? (היומן יודע.) 2. איזו טעות של אחד הכלים הפכה לכלל חדש בהוראות שלך? 3. איזה חלק בתוצר היה לך הכי קשה להסביר ב"תבחן אותי", ומה למדת ממנו?</div>
+
+  <h2>תוכנית 30 יום, עם תוצר לכל שבוע</h2>
+  <div class="weeks">
+    <div class="card"><h3>שבוע 1: הליבה</h3><ul><li>תחנות 1 עד 3, והתרגילים שלהן</li><li>הוראות קבועות בכלי הראשי שלך</li><li>מתחילים את היומן</li></ul><p><b>תוצר:</b> מפת כלים אישית, והוראות קבועות קצרות.</p></div>
+    <div class="card"><h3>שבוע 2: אימות וזרימה</h3><ul><li>תחנות 4 ו-5</li><li>המסלולים של שני הכלים שאתה הכי משתמש בהם</li><li>ביקורת בכלי אחר על משימה אחת</li></ul><p><b>תוצר:</b> משימה אחת עם ראיה מלאה וביקורת נקייה.</p></div>
+    <div class="card"><h3>שבוע 3: הזירה</h3><ul><li>שתי משימות מהזירה, בכל ארבעת הכלים</li><li>יומן מלא לכל השבוע</li><li>מדוד: כמה משימות נגמרו בסבב אחד?</li></ul><p><b>תוצר:</b> טבלת השוואה משלך, ושבוע ראשון של מגמה.</p></div>
+    <div class="card"><h3>שבוע 4: פרויקט גמר</h3><ul><li>הפרויקט, עם המחוון</li><li>עדכון ההוראות בעקבות הטעויות שהיומן הראה</li><li>פוסט עם התוצאות</li></ul><p><b>תוצר:</b> ‏80+ במחוון, והשוואה בין השבוע הראשון לרביעי.</p></div>
+  </div>
+
+  <p style="margin-top:22px">והטיפ האחרון: הדרך הכי טובה להשתפר עם כלי AI היא להשתמש בהם כל יום, ולשים לב. כשמשהו יוצא מצוין, שאל מה עשית אחרת. כשמשהו נכשל, שאל: האם בחרתי את הכלי הנכון? האם ההקשר היה רועש, הבקשה עמומה, הבדיקה חסרה, או המשימה גדולה מדי? ואז הכנס את התשובה להוראות הקבועות. היומן יראה לך אם זה עבד.</p>
+
+  <h2>חידון</h2>
+  <div class="w" data-w="quiz" data-q="summit"></div>
+</template>
+
+<!-- ============ ROSETTA ============ -->
+<template id="v-rosetta">
+  <div class="lvhead"><h1 style="font-size:clamp(28px,4vw,40px)">מילון בין הכלים</h1><p class="meta">אותו מושג, ארבעה שמות. נכון לנובמבר 2026; שמות ותפריטים זזים, אז הדוקומנטציה הרשמית קובעת.</p></div>
+  <div class="w" data-w="rosetta"></div>
+  <div class="note"><b>לסיום</b>המילון אומר איפה כל דבר נמצא. מה שהופך את זה לתוצאות טובות יותר הוא ההרגלים והמדידה: <a href="#summit">מה מבדיל את הטופ 1%</a>.</div>
+</template>
+
+<script>
+'use strict';
+/* labels for stacked tables on mobile */
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MIXRX=/((?:[@!\/A-Za-z.#~]|"(?=[A-Za-z@#\/!.]))(?:[\x21-\x7E]|\x20(?<![.,;:!?]\x20))*[\x21-\x27\x2A\x2B\x2D\x2F-\x39\x3C-\x5A\x5C\x5E-\x7E]|[@!\/A-Za-z])/;
+const mix=s=>{const p=String(s).split(MIXRX);for(let i=1;i<p.length;i+=2){const o=(p[i].match(/\(/g)||[]).length,c=(p[i].match(/\)/g)||[]).length;if(o>c&&p[i+1]?.startsWith(')')){p[i]+=')';p[i+1]=p[i+1].slice(1)}}return p.map((x,i)=>i%2?`<bdi dir="ltr">${esc(x)}</bdi>`:esc(x)).join('')};
+
+/* ---------- state ---------- */
+const KEY='multitool_course_he_v1';
+const FRESH=()=>({xp:0,done:{},quiz:{},labs:{},notes:{},pred:{},log:[],self:{},rubric:{},split:{},tally:{}});
+const load=()=>{try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}};
+let S=FRESH();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const RANKS=[[0,'מתחיל'],[80,'סקרן'],[200,'מתרגל'],[350,'רב-כלי'],[550,'מהנדס'],[750,'ארכיטקט'],[1000,'בוגר הקורס']];
+const rankOf=x=>{let r=RANKS[0],n=null;for(let i=0;i<RANKS.length;i++){if(x>=RANKS[i][0]){r=RANKS[i];n=RANKS[i+1]||null}}return{r,n}};
+const toastEl=$('#toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1600)};
+function updateXP(){const {r,n}=rankOf(S.xp);const nm=S.done.capstone?'טופ 1%':S.done.arenaAll?'שופט הזירה':r[1];$('#xpn').textContent=S.xp+' XP';$('#rkn').textContent=nm;$('#xrk').textContent=nm;
+  const pct=n?Math.round((S.xp-r[0])/(n[0]-r[0])*100):100;$('#xbar').style.width=pct+'%';
+  $('#xnext').textContent=n?`${S.xp} XP · עוד ${n[0]-S.xp} לדרגת ${n[1]}`:`${S.xp} XP · הגעת לפסגה`}
+function award(key,pts){if(S.done[key])return false;S.done[key]=1;S.xp+=pts;save();updateXP();toast(`+${pts} XP`);return true}
+
+/* ---------- units ---------- */
+const TOOLS=[['claude','Claude'],['chatgpt','ChatGPT'],['copilot','Copilot'],['perplexity','Perplexity']];
+const U=[
+ {id:'core-0',s:'בחירת כלי',t:'מודל מנטלי ובחירת כלי',d:'איך חושבים על עוזר AI, שלושה סוגי כלים, ושתי שאלות שבוחרות כלי ומודל לפי המשימה.',m:20,k:'core'},
+ {id:'core-1',s:'בקשה',t:'אמנות הבקשה, בכל כלי',d:'שישה רכיבים, ומה מהם נכנס להוראות הקבועות של הכלי ומה לפרומפט של המשימה.',m:30,k:'core'},
+ {id:'core-2',s:'הקשר',t:'ניהול הקשר',d:'שלוש שכבות הקשר שקיימות בכל כלי, איך מנקים רעש, וקובץ הוראות אחד שכמה כלים קוראים.',m:25,k:'core'},
+ {id:'core-3',s:'אימות',t:'ראיות, לא הצהרות',d:'אימות קוד, מחקר ונתונים, ולמה מקור שקיים הוא לא בהכרח מקור שתומך.',m:25,k:'core'},
+ {id:'core-4',s:'זרימה',t:'זרימת עבודה ואחריות',d:'חקור, תכנן, בצע, אמת, בכל כלי. ביקורת בכלי אחר או במודל אחר, ומה לא עושים אף פעם.',m:25,k:'core'},
+ {id:'t-claude',s:'Claude',t:'מסלול Claude',d:'עוזר כללי, Projects ו-Skills, ‏Claude Code לעבודה בריפו ו-Claude in Chrome לאתרים.',m:15,k:'track'},
+ {id:'t-chatgpt',s:'ChatGPT',t:'מסלול ChatGPT',d:'Chat ו-Work, Projects וזיכרון, Deep research, agent ו-Codex.',m:20,k:'track'},
+ {id:'t-copilot',s:'Copilot',t:'מסלול GitHub Copilot',d:'העורך, הטרמינל וסוכן הענן. הוראות, prompt files ו-agents כקבצים בריפו.',m:20,k:'track'},
+ {id:'t-perplexity',s:'Perplexity',t:'מסלול Perplexity',d:'Search, Research ו-Labs, בורר מקורות ו-Projects, ואיך לא ליפול באשליית הציטוט.',m:20,k:'track'},
+ {id:'arena',s:'הזירה',t:'אותה משימה, ארבעה כלים',d:'ארבע משימות, פרומפט מותאם לכל כלי, ויומן הרצות שבו אתה מודד בעצמך.',m:60,k:'arena'},
+ {id:'summit',s:'טופ 1%',t:'מה מבדיל את הטופ 1%',d:'הגדרה מדידה, יומן שימוש עם גרפים, סולם של ארבע רמות, אותו כרטיס אצל שני מפתחים, הערכה עצמית ופרויקט גמר.',m:40,k:'summit'}
+];
+const UI=id=>U.findIndex(u=>u.id===id);
+
+/* ---------- route map ---------- */
+const routeEl=$('#route');
+const pos=i=>({x:95-i*(90/(U.length-1)),y:80-i*(66/(U.length-1))});
+const TRK_LABEL={'t-claude':'C','t-chatgpt':'G','t-copilot':'Co','t-perplexity':'P'};
+const unitBadge=(u,i)=>u.k==='arena'?'ז':u.k==='summit'?'★':u.k==='track'?TRK_LABEL[u.id]:(i+1);
+function drawRoute(cur){
+  const pts=U.map((_,i)=>pos(i));
+  const line=pts.map(p=>`${p.x},${p.y}`).join(' ');
+  const area=`${pts[0].x},100 ${line} ${pts[pts.length-1].x},100`;
+  const flag='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 18V3" stroke="currentColor" stroke-width="2"/><path d="M6 3h10l-3 4 3 4H6z" fill="currentColor"/></svg>';
+  const wrap=routeEl.parentElement;
+  routeEl.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${area}" fill="rgba(255,255,255,.07)"/><polyline points="${line}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg>`+
+  U.map((u,i)=>{const p=pts[i];const c=(u.k==='track'?' trk':'')+(S.done['u-'+u.id]?' done':'')+(cur===i?' cur':'');
+    const inner=u.k==='summit'?flag:unitBadge(u,i);
+    return `<a class="st${c}" href="#${u.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(u.t)}"><span class="c">${inner}</span><span class="l">${esc(u.s)}</span></a>`}).join('');
+  const cs=$('.st.cur',routeEl);if(cs&&wrap.scrollWidth>wrap.clientWidth){const r=cs.getBoundingClientRect(),w=wrap.getBoundingClientRect();wrap.scrollLeft+=r.left+r.width/2-(w.left+w.width/2)}
+}
+
+/* ---------- quizzes ---------- */
+const Q={
+'core-0':[
+ {q:'צריך תשובה עדכנית, עם מקורות, על שינוי מחירים של שירות ענן מהשבוע. מאיפה הכי טבעי להתחיל?',o:['Perplexity','Copilot','שיחה בלי חיפוש בכל כלי','אף כלי, רק חיפוש ידני'],a:0,e:'מנוע תשובות שבנוי סביב חיפוש וציטוטים. Claude ו-ChatGPT עם חיפוש יעשו את זה גם. ובכל מקרה, פותחים את המקור לפני שמצטטים מחיר.'},
+ {q:'מה קובע בעיקר באיזה כלי להתחיל?',o:['איזה כלי הכי פופולרי החודש','איפה העבודה חיה, ומה ייחשב ראיה שהתוצאה נכונה','איזה כלי הכי זול','תמיד אותו כלי, כדי לא להתבלבל'],a:1,e:'ריפו, רשת, מסמכים או נתונים: כל אחד מושך לכלי שבנוי סביבו, ולראיה שהכלי יודע להציג.'},
+ {q:'באג בריפו, עם טסט שנכשל. מה עדיף?',o:['כלי שרואה את הריפו ומריץ טסטים (Copilot agent, Claude Code, Codex)','להדביק את הקוד לצ\'אט','אין הבדל','Perplexity'],a:0,e:'כלי שמריץ את הטסטים סוגר את לולאת האימות. בצ\'אט, אתה הופך להיות הלולאה.'},
+ {q:'המודל המנטלי הנכון לכל אחד מארבעת הכלים:',o:['מנוע חיפוש משוכלל','עובד מבריק ביום הראשון, שצריך הקשר','קורא מחשבות','מאגר תשובות קבוע'],a:1,e:'חכם מאוד, ולא יודע כלום על העולם שלך עד שתספר לו. זה נכון גם ל-Perplexity, למרות שהוא מחפש.'},
+ {q:'שני ניסיונות נכשלו, עם פרומפט טוב והקשר מלא. מה קודם?',o:['להחליף כלי מיד','שיחה חדשה עם יותר חשיבה או מודל חזק יותר, באותו כלי','לנסות שוב אותו דבר','לוותר'],a:1,e:'בדרך כלל חסר כוח חשיבה, לא כלי אחר. מחליפים כלי כשהמשימה צריכה משהו שהכלי לא בנוי לו.'}],
+'core-1':[
+ {q:'איזה חלק של הבקשה כדאי להעביר להוראות הקבועות של הכלי?',o:['המשימה הספציפית של היום','מה שחוזר בכל משימה: מי אתה, הסטאק, מוסכמות, אילוצים קבועים','הדוגמה של המשימה הזו','שום דבר, הכל בפרומפט'],a:1,e:'מה שחוזר נכתב פעם אחת. הפרומפט נשאר קצר וממוקד במשימה.'},
+ {q:'למה להוסיף "למה" לאילוץ?',o:['זה מנומס','הכלי מכליל מהסיבה ופועל נכון גם במקרים שלא כיסית','זה מקצר תשובות','אין סיבה אמיתית'],a:1,e:'"בלי רשימות כי זה יוקרא בקול" מלמד גם להימנע מכותרות וטבלאות, בלי שביקשת.'},
+ {q:'שאלת מחקר ב-Perplexity בלי טווח זמן ובלי סוג מקורות. מה סביר שיקרה?',o:['בדיוק מה שרצית','תשובה שנשענת על מה שהכי קל למצוא, כולל מקורות ישנים או שיווקיים','הכלי יסרב','רק מאמרים אקדמיים'],a:1,e:'מנוע חיפוש מחזיר את מה שמדורג גבוה. טווח זמן וסוג מקורות הם ההקשר של שאלת מחקר.'},
+ {q:'התשובה הראשונה לא מספיק טובה. מה הכי יעיל?',o:['"לא טוב, שוב"','משוב ספציפי: מה לשנות, ולמה','לעבור מיד לכלי אחר','לוותר'],a:1,e:'"הפסקה השנייה רשמית מדי, הקהל צעיר" נותן כיוון. "שוב" נותן לנחש.'}],
+'core-2':[
+ {q:'מה שלוש שכבות ההקשר שקיימות בכל ארבעת הכלים?',o:['הוראות קבועות, ידע (קבצים, ריפו, מקורות), והשיחה','מודל, מחיר ומהירות','טקסט, תמונה וקול','אין שכבות'],a:0,e:'השמות שונים בכל כלי, התפקיד זהה. מילון בין הכלים מראה את המיפוי.'},
+ {q:'עוברים לנושא לא קשור באמצע שיחה ארוכה. מה עושים?',o:['ממשיכים','שיחה חדשה (או /clear בכלי טרמינל)','כותבים "תשכח מה שהיה"','מחליפים כלי'],a:1,e:'הקשר מהנושא הקודם הוא רעש. "תשכח" לא מוחק אותו מהחלון.'},
+ {q:'איזו שורה לא שייכת להוראות קבועות?',o:['פקודת הטסטים של הפרויקט','"Be helpful, accurate and thorough"','"Hebrew answers, technical terms in English"','"Python 3.12, FastAPI"'],a:1,e:'הכלי כבר שואף לזה. שורה שלא משנה התנהגות רק תופסת מקום ומטשטשת כללים חשובים.'},
+ {q:'Copilot, Codex ו-Claude Code בריפו אחד. איך לא לתחזק שלושה קבצי כללים?',o:['אי אפשר','קובץ משותף כמו AGENTS.md (ש-Copilot ו-Codex קוראים), ולבדוק בכל כלי שהוא נקרא','להעתיק ידנית כל שבוע','לכתוב הכל ב-README'],a:1,e:'Copilot קורא גם AGENTS.md ו-CLAUDE.md. התמיכה תלויה בכלי ובהגדרות, ולכן בודקים עם שאלה שהתשובה עליה רק בקובץ.'}],
+'core-3':[
+ {q:'Perplexity ענה עם 6 ציטוטים. מה זה מוכיח?',o:['שהתשובה נכונה','שיש מקורות שאפשר לבדוק. צריך לפתוח ולוודא שהם אומרים את מה שנטען','שהמקורות עדכניים','שאין צורך לבדוק'],a:1,e:'ציטוט הוא הזמנה לבדוק. אותו דבר נכון למחקר של Claude ול-Deep research של ChatGPT.'},
+ {q:'הכלי אומר "תיקנתי, הכל עובד". מה עושה משתמש מתקדם?',o:['מאמין וממשיך','מבקש את הפקודה שרצה ואת הפלט המלא','מתחיל מחדש','מחליף כלי'],a:1,e:'לסקור ראיה מהיר יותר מלאמת לבד, ובטוח יותר מלהאמין.'},
+ {q:'ממוצע של עמודה ב-CSV של 50,000 שורות. איך לוודא?',o:['לסמוך על המספר','לבקש שהכלי יריץ קוד על הקובץ ויראה את הקוד והתוצאה','להעריך בעין','לשאול שוב ולראות אם יוצא אותו מספר'],a:1,e:'Claude ו-ChatGPT מריצים קוד על נתונים. חישוב עם קוד גלוי אפשר לבדוק; מספר בפרוזה הוא ניחוש.'},
+ {q:'מה האימות החזק ביותר לפיצ\'ר בקוד?',o:['שהכלי אומר שזה עובד','טסטים שנכתבו לפני המימוש, נכשלו, ואז עברו, עם הפלט מול העיניים','שהקוד נראה נקי','שהלינטר שקט'],a:1,e:'טסט שראית נכשל ואז עובר מוכיח שהוא בודק משהו אמיתי.'}],
+'core-4':[
+ {q:'מתי אפשר לדלג על שלב התכנון?',o:['אף פעם','כשאפשר לתאר את השינוי במשפט אחד','רק בסופי שבוע','כשהמודל חזק'],a:1,e:'לשינוי קטן וברור התכנון רק מוסיף תקורה.'},
+ {q:'למה לבקש ביקורת מכלי אחר, או משיחה נקייה?',o:['זה מהיר יותר','מבקר שלא ראה את הדרך לא מוטה לטובתה, ולכלי אחר יש נקודות עיוורון אחרות','כי אסור לבקר באותו כלי','בשביל הכיף'],a:1,e:'הקשר נקי רואה רק את התוצאה והקריטריונים, לא את ההיגיון שהוביל אליה.'},
+ {q:'הכלי כתב פיצ\'ר שעובד ושאתה לא מבין עד הסוף. מה הצעד הנכון?',o:['להכניס, כי הטסטים עוברים','לבקש הסבר, לשאול על כל שורה לא ברורה, ו-"Grill me" לפני PR','לבקש שיכתוב את ה-PR ולקוות שלא ישאלו','למחוק ולכתוב לבד מאפס'],a:1,e:'אתה אחראי לכל שורה שאתה מכניס, וכל ארבעת הכלים הם גם מורים סבלניים.'},
+ {q:'הכלי שינה טסט כדי שיעבור. מה עושים?',o:['מאשרים, העיקר שעבר','עוצרים, מחזירים את הטסט, ומוסיפים כלל להוראות הקבועות','מוחקים את הטסט','עוברים לכלי אחר'],a:1,e:'מתקנים את המקרה, ומוודאים שזה לא יחזור. כל טעות חוזרת הופכת לחלק מההוראות.'}],
+'summit':[
+ {q:'מה המדד הכי טוב לכך שמישהו בטופ 1% של משתמשי AI?',o:['כמה כלים הוא מכיר','כמה תוצאה מאומתת הוא מקבל לכל שעה של תשומת הלב שלו, בלי לוותר על הבנה ואיכות','כמה פרומפטים הוא כותב ביום','כמה ארוכים הפרומפטים שלו'],a:1,e:'כלים ופקודות הם אמצעים. ההבדל הוא בתוצאה: עבודה שעובדת, שנבדקה, ושאתה יכול להסביר, בפחות זמן אנושי.'},
+ {q:'בתרחיש של הגבלת הקצב, מה ההחלטה שהכי השפיעה על התוצאה?',o:['איזה כלי נבחר לכתיבת הקוד','החקירה בהתחלה, שגילתה ש-3 עותקים של השירות רצים במקביל ושיש Redis, לפני שנכתבה שורת קוד','אורך הפרומפטים','השפה שבה נכתבו הפרומפטים'],a:1,e:'לשני המפתחים היו אותם כלים. המפתח הממוצע פתר את הבעיה הלא נכונה (ספירה בזיכרון), כי לא חקר איך המערכת רצה.'},
+ {q:'ביומן שלך, 6 מתוך 10 משימות דרשו שני תיקונים או יותר. מה הצעד הבא הכי סביר?',o:['להחליף כלי','לבדוק מה היה חסר בבקשה הראשונה (הקשר, הגדרה של "גמור"), ולהעביר את מה שחוזר להוראות הקבועות','לכתוב פרומפטים ארוכים יותר','להפסיק למדוד'],a:1,e:'הרבה תיקונים הם כמעט תמיד סימן להקשר חסר, לא לכלי חלש. היומן מראה לך איפה.'},
+ {q:'למה למדוד "האם אני מסביר כל שורה" ולא רק מהירות?',o:['כי זה נראה טוב בדוח','כי מהירות בלי הבנה היא חוב: אתה תצטרך להגן על התוצר ולתחזק אותו','כי הכלים דורשים את זה','אין סיבה אמיתית'],a:1,e:'אתה אחראי לכל שורה ולכל טענה שיוצאות ממך, גם אם כלי כתב אותן.'}],
+'t-claude':[
+ {q:'איפה חיות הוראות קבועות לפרויקט קוד ב-Claude Code?',o:['CLAUDE.md בשורש הריפו','package.json','.github/prompts','בהגדרות הדפדפן'],a:0,e:'נטען בכל סשן. קצר, ורק מה ש-Claude לא יכול לנחש מהקוד.'},
+ {q:'תהליך שיצא מצוין ורוצים לחזור עליו באותה איכות:',o:['skill','לשמור את השיחה במועדפים','להדביק כל פעם','משימה מתוזמנת'],a:0,e:'skill אורז את ההוראות ונטען כשהמשימה חוזרת.'},
+ {q:'מה Claude in Chrome מאפשר?',o:['לפעול באתרים שאתה מחובר אליהם','להריץ טסטים בריפו','להחליף את VS Code','שום דבר מיוחד'],a:0,e:'הוא פועל בדפדפן האמיתי שלך, עם ההתחברויות שלך.'},
+ {q:'שאלה שדורשת עשרות מקורות ודוח עם ציטוטים:',o:['Research','Styles','Project בלי קבצים','משימה מתוזמנת'],a:0,e:'Research חוקר לעומק ומחזיר דוח עם מקורות. ואז בודקים את המקורות, כמו בכל כלי.'}],
+'t-chatgpt':[
+ {q:'ההוראות של Project וה-Custom instructions סותרות. מה קובע בתוך הפרויקט?',o:['הוראות ה-Project','ה-Custom instructions, תמיד','מה שנכתב אחרון','אף אחת'],a:0,e:'הוראות הפרויקט חלות רק בתוכו וגוברות על ההוראות הכלליות.'},
+ {q:'רוצים שעבודה על נושא אחד לא תושפע מזיכרון של נושאים אחרים:',o:['Project עם זיכרון של הפרויקט בלבד','לכבות את האינטרנט','GPT מותאם','Custom instructions ארוכות יותר'],a:0,e:'זיכרון של הפרויקט בלבד יוצר סביבה נקייה, בלי זליגה מעבודה אחרת.'},
+ {q:'משימה רב-שלבית: לאסוף מידע מכמה אתרים ולמלא טבלה.',o:['agent mode, או Work','שיחה רגילה בלי כלים','Custom instructions','זיכרון'],a:0,e:'מצבים סוכניים פועלים באתרים ועוצרים לאישור לפני פעולות משמעותיות.'},
+ {q:'באג בריפו שצריך לקרוא בו קוד ולהריץ טסטים, בעולם של OpenAI:',o:['Codex','Deep research','Project עם הדבקה של הקוד','זיכרון'],a:0,e:'Codex עובד על הריפו עצמו. שיחה רגילה תלויה במה שתדביק.'}],
+'t-copilot':[
+ {q:'קובץ ההוראות הקבוע לכל הריפו ב-Copilot:',o:['.github/copilot-instructions.md','.copilot.json','README.md','.vscode/settings.json'],a:0,e:'נטען אוטומטית בכל בקשה בהקשר של הריפו.'},
+ {q:'כלל שחל רק על קבצי טסט:',o:['קובץ .instructions.md תחת .github/instructions, עם applyTo מתאים','שורה ב-README','prompt file','אי אפשר'],a:0,e:'הוראות לפי נתיב נטענות רק כשעובדים על קבצים שמתאימים לתבנית.'},
+ {q:'פרומפט שחוזר (טסטים לקומפוננטה חדשה) שאתה מפעיל ידנית:',o:['prompt file ב-.github/prompts','copilot-instructions.md','AGENTS.md','issue חדש'],a:0,e:'prompt file הוא תבנית עם משתנים. הוראות קבועות חלות תמיד; prompt file רק כשאתה בוחר בו.'},
+ {q:'משימה מוגדרת היטב שיכולה לרוץ ברקע ולהגיע כ-PR:',o:['להקצות את ה-issue ל-Copilot (סוכן הענן)','השלמה אוטומטית','Ask mode','לחכות לסוף הספרינט'],a:0,e:'סוכן הענן פותח draft PR, עובד ברקע, ומבקש ממך review כשסיים.'}],
+'t-perplexity':[
+ {q:'מה ההבדל בין Search, Research ו-Labs?',o:['תשובה מהירה; דוח מעמיק מהרבה מקורות; תוצר מוגמר כמו טבלה, דשבורד או אפליקציה קטנה','אין הבדל','שלושה מודלים שונים','שלוש שפות'],a:0,e:'בוחרים מצב לפי מה שצריך בסוף: תשובה, דוח או תוצר.'},
+ {q:'רוצים רק מאמרים שעברו ביקורת עמיתים:',o:['לבחור מקור Academic בבורר המקורות','לכתוב "בבקשה, רק אקדמי"','Labs','זה לא אפשרי'],a:0,e:'בורר המקורות מצמצם את המאגר עצמו, לא רק את הניסוח.'},
+ {q:'נושא מחקר מתמשך עם הוראות וקבצים קבועים:',o:['Project (לשעבר Spaces)','שרשור אחד ארוך','Labs','Comet'],a:0,e:'הוראות ה-Project חלות על כל שרשור חדש בו.'},
+ {q:'Perplexity לבאג בריפו שלך?',o:['לא הכלי לזה: הוא לא רואה את הריפו ולא מריץ טסטים. אבל מצוין למצוא issue ידוע או שינוי בגרסה','הכלי הכי טוב לזה','רק ב-Labs','רק בתוכנית בתשלום'],a:0,e:'בחירת כלי לפי איפה העבודה חיה. הקוד שלך חי בריפו.'}]
+};
+
+/* ---------- widgets ---------- */
+const W={};
+const perm=(seed,n)=>{let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>13),1597334677)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+W.quiz=el=>{
+  const k=el.dataset.q,qs=Q[k];
+  el.innerHTML=`<div class="box">${qs.map((q,i)=>`<div class="qq" data-i="${i}"><p class="qt">${i+1}. ${mix(q.q)}</p><div>${perm(k+'-'+i,q.o.length).map(j=>`<button class="opt" data-j="${j}">${mix(q.o[j])}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}<p class="qscore"></p></div>`;
+  const show=(i,j)=>{const q=qs[i],box=$(`.qq[data-i="${i}"]`,el);
+    $$('.opt',box).forEach(b=>{const x=+b.dataset.j;b.disabled=true;if(x===q.a)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
+    const fb=$('.fb',box);fb.hidden=false;fb.className='fb '+(j===q.a?'ok':'bad');fb.innerHTML=(j===q.a?'נכון. ':'לא בדיוק. ')+mix(q.e)};
+  const score=()=>{let a=0,c=0;qs.forEach((q,i)=>{const v=S.quiz[k+'-'+i];if(v!=null){a++;if(v===q.a)c++}});
+    $('.qscore',el).textContent=a?`${c} מתוך ${qs.length} נכונות${a<qs.length?` · נותרו ${qs.length-a}`:''}`:''};
+  qs.forEach((q,i)=>{const v=S.quiz[k+'-'+i];if(v!=null)show(i,v)});score();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const i=+b.closest('.qq').dataset.i,j=+b.dataset.j;S.quiz[k+'-'+i]=j;save();show(i,j);
+    if(j===qs[i].a)award(`q-${k}-${i}`,10);score()});
+};
+
+/* matcher: a can be a number or an array of acceptable answers */
+function matcher(el,key,opts,items,pts=5){
+  let i=0,score=0,locked=false;
+  const okSet=it=>Array.isArray(it.a)?it.a:[it.a];
+  const draw=()=>{if(i>=items.length){el.innerHTML=`<div class="m-top"><span>סיום</span></div><p class="m-q">קלעת ב-${score} מתוך ${items.length}.</p><button class="btn ghost" data-again>עוד סבב</button>`;return}
+    const it=items[i];locked=false;
+    el.innerHTML=`<div class="m-top"><span>תרחיש ${i+1} מתוך ${items.length}</span><span>${score} נכונות</span></div><p class="m-q">${mix(it.s)}</p><div class="m-opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${mix(o)}</button>`).join('')}</div><div class="fb" hidden></div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){i=0;score=0;draw();return}
+    if(e.target.closest('[data-next]')){i++;draw();return}
+    const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const j=+b.dataset.j,it=items[i],set=okSet(it),ok=set.includes(j);
+    $$('.opt',el).forEach((x,n)=>{x.disabled=true;if(set.includes(n))x.classList.add('ok');else if(n===j)x.classList.add('bad')});
+    if(ok){score++;award(`${key}-${i}`,pts)}
+    const names=set.map(n=>opts[n]).join(' או ');
+    const head=ok?(set.length>1?`נכון. (נכון גם: ${set.filter(n=>n!==j).map(n=>opts[n]).join(', ')}.)`:'נכון.'):`${set.length>1?'התשובות':'התשובה'}: ${names}.`;
+    const fb=$('.fb',el);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=`${mix(head)} ${mix(it.w)} <div style="margin-top:10px"><button class="btn" data-next>${i<items.length-1?'הבא':'סיום'}</button></div>`});
+  draw();
+}
+
+W.whichtool=el=>matcher(el,'wt',['Claude','ChatGPT','Copilot','Perplexity'],[
+ {s:'מה השתנה בגרסת Node האחרונה לעומת הקודמת, עם קישורים ל-release notes הרשמיים',a:3,w:'שאלה עדכנית שכל הערך שלה הוא המקורות. Claude ו-ChatGPT עם חיפוש יעשו את זה גם; Perplexity בנוי סביב זה.'},
+ {s:'להשלים פונקציה תוך כדי הקלדה ב-VS Code, ולהריץ את הטסטים בלי לצאת מהעורך',a:2,w:'Copilot חי בתוך העורך: השלמות, צ\'אט ו-agent mode שמריץ פקודות בטרמינל.'},
+ {s:'לנתח קובץ CSV של מכירות, לחשב מגמה חודשית ולבנות גרף',a:[0,1],w:'שניהם מריצים קוד על הקובץ ומציגים אותו. זו שאלה של העדפה; העיקר שהחישוב מגיע עם קוד גלוי.'},
+ {s:'refactor שנוגע ב-12 קבצים בריפו, עם טסטים שצריכים להמשיך לעבור',a:[0,2],w:'סוכן קוד שרואה את הריפו: Claude Code או Copilot (agent mode או CLI). גם Codex של OpenAI מתאים. צ\'אט רגיל לא.'},
+ {s:'Issue מוגדר היטב ב-GitHub שאתה רוצה שיגיע כ-PR בזמן שאתה בפגישה',a:2,w:'סוכן הענן של Copilot מקבל issue, עובד ברקע ופותח draft PR.'},
+ {s:'5 מאמרים אקדמיים מהשנה האחרונה על הערכת מערכות RAG, עם קישור לכל טענה',a:3,w:'מקור Academic ב-Perplexity מצמצם את המאגר. לדוח ארוך ומעמיק יותר, גם המחקר של Claude ו-Deep research של ChatGPT מתאימים.'},
+ {s:'מסמך design מתוך שלושה מסמכים קיימים, שתמשיך לערוך במשך שבוע',a:[0,1],w:'עבודה על מסמכים שלך, בתוך Project עם הקבצים וההוראות. שניהם מצוינים לזה.'},
+ {s:'לבדוק אם הבאג שלך הוא באג ידוע בספרייה, עם issue פתוח ב-GitHub',a:3,w:'חיפוש רחב שמחזיר קישורים ישירים ל-issues ולדיונים. אחר כך חוזרים לכלי הקוד כדי לתקן.'}]);
+
+W.clmatch=el=>matcher(el,'cl',['Project','Skill','Research','Connectors','Claude Code','Claude in Chrome'],[
+ {s:'חודש של לימוד שירות בעבודה, עם מסמכי ארכיטקטורה שצריך בכל שיחה',a:0,w:'ידע והוראות משותפים לכל השיחות על השירות.'},
+ {s:'תהליך קבוע לכתיבת תיאור PR, באותה איכות כל פעם',a:1,w:'skill אורז את התהליך ונטען כשהמשימה חוזרת.'},
+ {s:'השוואה מבוססת מקורות בין שלוש ספריות לפני החלטה טכנית',a:2,w:'חקירה של עשרות מקורות, עם ציטוטים שאפשר לבדוק.'},
+ {s:'לסכם threads ב-Slack על התקלה של אתמול ולפתוח כרטיס ב-Jira',a:3,w:'Slack ו-Jira דרך Connectors.'},
+ {s:'לתקן באג בפרויקט Node ולהריץ את הטסטים',a:4,w:'קורא קוד, מריץ טסטים, מתקן ומאמת.'},
+ {s:'להשוות מחירים בשלושה אתרים שאתה מחובר אליהם ולמלא עגלה, בלי לקנות',a:5,w:'פעולות באתרים, עם ההתחברויות שלך.'}]);
+
+W.cgmatch=el=>matcher(el,'cg',['Custom instructions','Project','זיכרון','Deep research','Agent / Work','Codex'],[
+ {s:'שכל שיחה תדע שאתה מהנדס backend, ותענה בעברית עם מונחים טכניים באנגלית',a:0,w:'העדפה קבועה שחלה על כל השיחות.'},
+ {s:'חודש עבודה על מסמך ארכיטקטורה, עם קבצים והוראות שצריך בכל שיחה',a:1,w:'שיחות, קבצים והוראות של נושא אחד במקום אחד.'},
+ {s:'שהכלי יזכור שהתחלת ללמוד Rust, בלי שתגדיר את זה בהגדרות',a:2,w:'הזיכרון נבנה מהשיחות. אפשר לראות, לתקן ולמחוק.'},
+ {s:'דוח של כמה עמודים על שוק כלי ה-observability, עם מקורות',a:3,w:'מתכנן, חוקר ומסכם לדוח מתועד.'},
+ {s:'להיכנס לשלושה אתרים, לאסוף מחירים ולמלא גיליון',a:4,w:'מצב סוכני שפועל באתרים ועוצר לאישור בפעולות משמעותיות.'},
+ {s:'לתקן טסט נכשל בריפו ולהכין שינוי לביקורת',a:5,w:'סוכן הקוד של OpenAI, שעובד על הריפו עצמו.'}]);
+
+W.copmatch=el=>matcher(el,'co',['copilot-instructions.md','*.instructions.md','prompt file','custom agent','סוכן הענן','Copilot CLI'],[
+ {s:'Copilot שוב משתמש ב-npm במקום ב-pnpm, בכל הריפו',a:0,w:'כלל שחל על כל הריפו, בכל בקשה.'},
+ {s:'בתיקיית migrations יש כללים מיוחדים שחלים רק שם',a:1,w:'הוראות לפי נתיב, עם applyTo.'},
+ {s:'יצירת טסטים לקומפוננטה חדשה בפורמט של הצוות, כשאתה מחליט להפעיל',a:2,w:'תבנית פרומפט עם משתנים, שמפעילים ידנית.'},
+ {s:'בודק אבטחה עם הוראות משלו וכלים לקריאה בלבד',a:3,w:'פרסונה מוגדרת עם הגבלת כלים, ב-.github/agents.'},
+ {s:'issue מוגדר היטב שיכול לרוץ ברקע ולהגיע כ-PR',a:4,w:'מקצים, והוא חוזר עם draft PR.'},
+ {s:'לעבוד עם סוכן בטרמינל: לתכנן עם /plan ולשלוח משימה ארוכה לענן עם &',a:5,w:'הסוכן של Copilot בטרמינל.'}]);
+
+W.ppmatch=el=>matcher(el,'pp',['Search','Research','Labs','Project','מקור Academic','Comet'],[
+ {s:'מה הגרסה האחרונה של React, ומה השתנה בה',a:0,w:'תשובה מהירה עם ציטוטים.'},
+ {s:'דוח מעמיק על אסטרטגיות caching, מעשרות מקורות',a:1,w:'חקירה באיטרציות שמסתיימת בדוח.'},
+ {s:'דשבורד שמשווה מחירי GPU בענן, כתוצר מוגמר',a:2,w:'Labs מסתיים בתוצר, לא רק בטקסט.'},
+ {s:'מחקר מתמשך על כלי AI לקוד, עם הוראות וקבצים קבועים',a:3,w:'הוראות וקבצים שחלים על כל שרשור חדש בנושא.'},
+ {s:'רק מאמרים שעברו ביקורת עמיתים',a:4,w:'בורר המקורות מצמצם את המאגר עצמו.'},
+ {s:'דפדפן שבו ה-AI עוזר על הדף שאתה רואה',a:5,w:'הדפדפן של Perplexity.'}]);
+
+W.srccheck=el=>matcher(el,'src',['תקין','ישן מדי','לא אומר את מה שנטען','משני או שיווקי'],[
+ {s:'הטענה: "Node 22 היא גרסת ה-LTS הנוכחית". המקור: פוסט בלוג מ-2024.',a:1,w:'בשאלה על "הנוכחי", תאריך המקור הוא חלק מהראיה. בודקים בדף הרשמי של לוח הגרסאות.'},
+ {s:'הטענה: "ספרייה X מהירה פי 10 מהמתחרות". המקור: עמוד הנחיתה של ספרייה X.',a:3,w:'מקור עם אינטרס. מחפשים benchmark בלתי תלוי, או מריצים בעצמך.'},
+ {s:'הטענה: "ה-API חוסם אחרי 100 בקשות בדקה". המקור: הדוקומנטציה הרשמית, ובה כתוב 60.',a:2,w:'המקור קיים וסמכותי, ואומר משהו אחר. הכי קל לפספס, כי הציטוט "נראה" נכון.'},
+ {s:'הטענה: "הפרמטר הוצא משימוש בגרסה 5". המקור: ה-changelog הרשמי של גרסה 5, שבו זה כתוב במפורש.',a:0,w:'מקור ראשוני, רלוונטי, ואומר בדיוק את מה שנטען.'},
+ {s:'הטענה: "70% מהמפתחים משתמשים ב-AI כל יום". המקור: כתבה שמצטטת סקר, בלי קישור לסקר.',a:3,w:'מקור משני. מחפשים את הסקר עצמו: מי ערך, מתי, ועל כמה אנשים.'}]);
+
+/* ---------- context simulator ---------- */
+W.ctxsim=el=>{
+  const st={sys:7,mem:3,msg:4},A=[
+    ['מדביק לוג של 2,000 שורות','msg',14,'כל מה שמדביקים נכנס במלואו לחלון, כולל הרעש.'],
+    ['הכלי קורא 10 קבצים מהריפו','msg',10,'בכלי קוד, כל קובץ שנקרא נכנס להקשר.'],
+    ['עוד סבב תיקונים באותה שיחה','msg',6,'ניסיונות כושלים נשארים בחלון ומושכים את התשובות הבאות לכיוון שלהם.'],
+    ['חקירה בשיחה נפרדת, ומדביק רק סיכום','msg',2,'החקירה קרתה בהקשר אחר. אצלך נכנס רק הסיכום.'],
+    ['הוראות קבועות נפוחות, 600 שורות','memset',14,'הוראות קבועות נטענות בכל שיחה ובכל בקשה, בכל כלי.']];
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="big" data-v>14%</div><small style="color:var(--mute)">מחלון ההקשר בשימוש</small></div><div data-q style="font-weight:700;max-width:46ch"></div></div>
+  <div class="bar" role="img" aria-label="מילוי חלון ההקשר"><i data-s="sys" style="background:#8c7b6e"></i><i data-s="mem" style="background:#e0a33c"></i><i data-s="msg" style="background:var(--clay)"></i></div>
+  <div class="legend"><span style="--c:#8c7b6e">מערכת וכלים</span><span style="--c:#e0a33c">הוראות קבועות</span><span style="--c:var(--clay)">שיחה, קבצים ופלטים</span></div>
+  <p style="margin:16px 0 6px;font-weight:500">פעולות שממלאות:</p><div class="chips">${A.map((a,i)=>`<button class="chip" data-a="${i}">${a[0]}</button>`).join('')}</div>
+  <p style="margin:14px 0 6px;font-weight:500">פעולות שמנקות:</p><div class="chips"><button class="chip" data-t="compact">סיכום, והמשך בשיחה חדשה</button><button class="chip" data-t="clear">שיחה חדשה</button><button class="chip" data-t="trim">קיצוץ ההוראות לשורות שמשנות התנהגות</button></div>
+  <p data-log class="fb" style="background:var(--panel)">התחל ללחוץ על פעולות ותראה מה קורה לחלון.</p>`;
+  const used={};
+  const draw=()=>{let tot=st.sys+st.mem+st.msg;if(tot>100){st.msg=Math.max(0,100-st.sys-st.mem);tot=100}
+    ['sys','mem','msg'].forEach(k=>$(`[data-s="${k}"]`,el).style.width=st[k]+'%');$('[data-v]',el).textContent=tot+'%';
+    const q=tot<40?['איכות מצוינת. יש מקום לעבוד.','var(--ok)']:tot<70?['בסדר, אבל שים לב לכמות.','var(--ink)']:tot<90?['הכלי מתחיל לשכוח הוראות מוקדמות ולטעות יותר.','var(--bad)']:['כמעט מלא, והאיכות כבר נפגעה.','var(--bad)'];
+    const qe=$('[data-q]',el);qe.textContent=q[0];qe.style.color=q[1]};
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),t=e.target.closest('[data-t]'),log=$('[data-log]',el);
+    if(a){const x=A[+a.dataset.a];if(x[1]==='memset')st.mem=x[2];else st.msg+=x[2];log.textContent=x[3];if(+a.dataset.a===3)used.sub=1}
+    if(t){const v=t.dataset.t;if(v==='compact'){st.msg=Math.round(st.msg*.3);log.textContent='מבקשים סיכום של ההחלטות והמצב, ופותחים איתו שיחה חדשה. בכלי טרמינל: /compact עם פוקוס.';used.c=1}
+      if(v==='clear'){st.msg=0;log.textContent='שיחה חדשה: דף חלק. ההוראות הקבועות נטענות מחדש, השיחה לא.';used.c=1}
+      if(v==='trim'){st.mem=3;log.textContent='הוראות קצרות: פחות מקום, והכלי מקשיב יותר לכללים שנשארו.'}}
+    draw();if(used.sub&&used.c)award('ctxsim',20)});
+  draw();
+};
+
+/* ---------- keep / cut ---------- */
+W.keepcut=el=>{
+  const L=[['Tests: run `pnpm test:unit` (not npm test)',1,'פקודה שהכלי לא יכול לנחש. בדיוק לזה ההוראות קיימות.'],
+   ['Be helpful, accurate and thorough',0,'הכלי כבר שואף לזה. השורה לא משנה התנהגות.'],
+   ['Answer in Hebrew; keep technical terms in English',1,'העדפה קבועה שמשנה כל תשובה.'],
+   ['FastAPI is a modern Python web framework',0,'ידע כללי שהכלי כבר יודע.'],
+   ['Money is always integer cents, never floats',1,'מוסכמה של הפרויקט שאי אפשר לנחש בוודאות.'],
+   ['A description of every file in the repo',0,'הכלי יכול לקרוא את הקוד בעצמו. זה משתנה כל שבוע ומנפח כל בקשה.'],
+   ['When unsure about a library version, say so and suggest how to check',1,'משנה התנהגות בדיוק במקום שבו כל הכלים נוטים לנחש.'],
+   ['The full API reference (3,000 lines)',0,'שייך לקובץ ידע, skill או prompt file שנטען רק כשצריך.'],
+   ['Never edit files in db/migrations by hand',1,'נשאר. ובכלים שתומכים באכיפה (hook ב-Claude Code, למשל), עדיף גם לאכוף.'],
+   ['Always follow best practices',0,'לא אומר שום דבר קונקרטי.']];
+  el.innerHTML=L.map((l,i)=>`<div class="qq" data-i="${i}"><p class="qt" dir="ltr" style="text-align:left"><code>${esc(l[0])}</code></p><div class="row"><button class="btn ghost" data-v="1">להשאיר</button><button class="btn ghost" data-v="0">לחתוך</button></div><div class="fb" hidden></div></div>`).join('')+'<p class="qscore"></p>';
+  let ok=0,n=0;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const row=b.closest('.qq');if(row.dataset.a)return;row.dataset.a=1;
+    const i=+row.dataset.i,v=+b.dataset.v,good=v===L[i][1];n++;if(good){ok++;award('kc-'+i,5)}
+    $$('button',row).forEach(x=>{x.disabled=true;if(+x.dataset.v===L[i][1])x.style.borderColor='var(--ok)'});
+    const fb=$('.fb',row);fb.hidden=false;fb.className='fb '+(good?'ok':'bad');fb.innerHTML=(L[i][1]?'להשאיר. ':'לחתוך. ')+mix(L[i][2]);
+    $('.qscore',el).textContent=`${ok} מתוך ${n} נכונות`});
+};
+
+/* ---------- prompt builder with persistent/task split ---------- */
+const LOC={claude:['Claude','הוראות ה-Project, או CLAUDE.md ב-Claude Code'],chatgpt:['ChatGPT','הוראות ה-Project, או Custom instructions לכל השיחות'],copilot:['Copilot','.github/copilot-instructions.md (או AGENTS.md)'],perplexity:['Perplexity','הוראות ה-Project (לשעבר Spaces)']};
+const TIP={claude:'ב-Claude Code מפנים לקבצים עם @, והוראות קבועות נטענות מ-CLAUDE.md בכל סשן.',chatgpt:'בתוך Project, ההוראות של הפרויקט גוברות על ה-Custom instructions.',copilot:'בצ\'אט של VS Code מפנים לקבצים עם #file, ואת קובץ ההוראות Copilot טוען לבד מהריפו.',perplexity:'בשאלות מחקר הוסף טווח זמן וסוג מקורות, ובחר מקורות בבורר. בלי זה תקבל את מה שהכי קל למצוא.'};
+const PRESETS={
+ bug:{tool:'copilot',role:'אתה מהנדס backend בכיר שמכיר היטב Node.js ו-Express',task:'מצא ותקן את הסיבה שההתחברות נכשלת אחרי שה-session פג',ctx:'מאתמול משתמשים מקבלים 401 ב-/api/me. הקוד ב-src/auth, כנראה ברענון הטוקן. כבר וידאתי שזו לא בעיית שעון בשרת.',ex:'',fmt:'אבחנה בשני משפטים, התיקון כ-diff, והפקודה שמוכיחה שזה עובד',cons:'קודם טסט שנכשל ומשחזר את הבאג, ורק אז תיקון. אל תשנה API ציבורי, כי לקוחות חיצוניים תלויים בו.',ask:false,think:true,pin:{role:1,cons:1}},
+ research:{tool:'perplexity',role:'אתה חוקר טכני שממליץ לצוות פיתוח',task:'השווה שתי ספריות תורים לשירות Node, והמלץ על אחת',ctx:'3 עותקים של השירות רצים במקביל, כ-2,000 משימות בדקה, צריך ניסיונות חוזרים ומשימות מושהות. כבר יש Redis בתשתית.',ex:'',fmt:'טבלה (אמינות, תפעול, ביצועים, תחזוקה), המלצה בשני משפטים, ומה עלול לשנות אותה',cons:'מקורות מ-12 החודשים האחרונים, עדיפות לדוקומנטציה רשמית, כי הספריות משתנות מהר. סמן טענה שנשענת על מקור אחד בלבד.',ask:false,think:false,pin:{role:1,cons:1}},
+ learn:{tool:'chatgpt',role:'אתה מנטור שמלמד מהנדסי תוכנה להפוך למהנדסי AI',task:'בנה לי תוכנית לימוד של 8 שבועות ל-RAG ולסוכנים',ctx:'אני כותב backend ב-Python, בלי רקע במתמטיקה של ML. יש לי 6 שעות בשבוע.',ex:'',fmt:'טבלה: שבוע, נושא, משאב אחד, פרויקט קטן לבנות',cons:'עדיפות לפרויקטים מעשיים על פני תיאוריה, כי אני לומד הכי טוב מבנייה.',ask:true,think:false,pin:{role:1,ctx:1}},
+ empty:{tool:'claude',role:'',task:'',ctx:'',ex:'',fmt:'',cons:'',ask:false,think:false,pin:{role:1,cons:1}}};
+W.builder=el=>{
+  const F=[['role','נקודת מבט','מי הכלי צריך להיות?'],['task','משימה','פועל + תוצר'],['ctx','הקשר','למי, למה, מה כבר ידוע'],['ex','דוגמה','איך נראה "טוב"'],['fmt','פורמט','מבנה, אורך, טבלה או פרוזה'],['cons','אילוצים והסיבה','מה מגביל, ולמה']];
+  let tool='copilot';
+  el.innerHTML=`<div class="tabs">${[['bug','באג בקוד'],['research','מחקר טכני'],['learn','תוכנית לימוד'],['empty','מאפס']].map((p,i)=>`<button class="chip${i===0?' on':''}" data-p="${p[0]}">${p[1]}</button>`).join('')}</div>
+  <div class="b-wrap"><div>${F.map(f=>`<div class="field"><div class="lrow"><label for="pb-${f[0]}">${f[1]}</label>${f[0]==='task'?'':`<label class="pin"><input type="checkbox" data-pin="${f[0]}">קבוע</label>`}</div><textarea id="pb-${f[0]}" data-f="${f[0]}" rows="2" placeholder="${f[2]}"></textarea></div>`).join('')}
+  <label class="chk"><input type="checkbox" data-f="ask">בקש שיישאל שאלות לפני שמתחיל</label>
+  <label class="chk"><input type="checkbox" data-f="think">בקש לחשוב לעומק לפני התשובה</label></div>
+  <div class="b-out"><p style="margin:0 0 6px;font-weight:500">הכלי:</p><div class="chips" style="margin:0 0 12px">${TOOLS.map(t=>`<button class="chip" data-tool="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div class="row" style="justify-content:space-between"><b>איכות הבקשה</b><span class="big" style="font-size:30px" data-sc>0</span></div><div class="meterline"><i data-m></i></div><p class="miss" data-miss></p>
+  <h4>להוראות הקבועות<small data-loc></small></h4><div class="code" style="margin:6px 0 0"><button class="copy">העתק</button><pre class="pp fix" data-fix></pre></div>
+  <h4>לפרומפט של המשימה</h4><div class="code" style="margin:6px 0 0"><button class="copy">העתק</button><pre class="pp" data-out></pre></div>
+  <p class="tip" data-tip></p></div></div>`;
+  const get=k=>{const e=$(`[data-f="${k}"]`,el);return e.type==='checkbox'?e.checked:e.value.trim()};
+  const pinned=k=>{const e=$(`[data-pin="${k}"]`,el);return !!(e&&e.checked)};
+  let touched=false;
+  const setTool=t=>{tool=t;$$('[data-tool]',el).forEach(x=>x.classList.toggle('on',x.dataset.tool===t))};
+  const fill=p=>{const v=PRESETS[p];['role','task','ctx','ex','fmt','cons'].forEach(k=>$(`[data-f="${k}"]`,el).value=v[k]);$('[data-f="ask"]',el).checked=v.ask;$('[data-f="think"]',el).checked=v.think;
+    $$('[data-pin]',el).forEach(x=>x.checked=!!v.pin[x.dataset.pin]);setTool(v.tool);upd()};
+  const upd=()=>{const v={};['role','task','ctx','ex','fmt','cons','ask','think'].forEach(k=>v[k]=get(k));
+    const why=/כי|because|מכיוון|לכן/;
+    const sc=(v.role?10:0)+(v.task.length>12?25:v.task?10:0)+(v.ctx.length>20?20:v.ctx?8:0)+(v.ex?15:0)+(v.fmt?15:0)+(v.cons?(why.test(v.cons)?10:6):0)+(v.ask?3:0)+(v.think?2:0);
+    $('[data-sc]',el).textContent=sc;$('[data-m]',el).style.width=sc+'%';
+    const miss=[];if(!v.task)miss.push('חסרה משימה ברורה');if(!v.ctx)miss.push('אין הקשר: הכלי ינחש את הממוצע');if(!v.ex)miss.push('דוגמה אחת תשפר טון ומבנה');if(!v.fmt)miss.push('לא הוגדר פורמט');if(v.cons&&!why.test(v.cons))miss.push('הוסף לאילוץ את הסיבה ("כי...")');
+    $('[data-miss]',el).textContent=(miss.length?'מה חסר: '+miss.join(' · '):'כל הרכיבים קיימים. האם עובד חדש היה מבין מזה בדיוק מה לעשות?')+' (הציון בודק שהרכיבים קיימים, לא את האיכות שלהם.)';
+    const T=[['role','נקודת מבט'],['ctx','הקשר'],['task','המשימה'],['ex','דוגמה'],['fmt','פורמט'],['cons','אילוצים']];
+    const fixed=T.filter(t=>v[t[0]]&&t[0]!=='task'&&pinned(t[0])).map(t=>`${t[1]}: ${v[t[0]]}`).join('\n\n');
+    let task=T.filter(t=>v[t[0]]&&(t[0]==='task'||!pinned(t[0]))).map(t=>`${t[1]}: ${v[t[0]]}`).join('\n\n');
+    if(v.think)task+='\n\nחשוב לעומק לפני שאתה עונה.';if(v.ask)task+='\n\nלפני שאתה מתחיל, שאל אותי עד 3 שאלות הבהרה.';
+    $('[data-loc]',el).innerHTML=mix(LOC[tool][1]);
+    $('[data-fix]',el).textContent=fixed||'אין חלקים קבועים. אם משהו חוזר בכל משימה, סמן אותו כ"קבוע".';
+    $('[data-out]',el).textContent=task.trim()||'הפרומפט יופיע כאן.';
+    $('[data-tip]',el).innerHTML=`<b>${LOC[tool][0]}:</b> ${mix(TIP[tool])}`;
+    if(sc>=90&&touched)award('builder90',20);
+    if(touched&&fixed)award('builder-split',10)};
+  el.addEventListener('input',()=>{touched=true;upd()});el.addEventListener('change',e=>{if(e.target.type==='checkbox')touched=true;upd()});
+  el.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){$$('[data-p]',el).forEach(x=>x.classList.toggle('on',x===p));fill(p.dataset.p);return}
+    const t=e.target.closest('[data-tool]');if(t){setTool(t.dataset.tool);touched=true;upd()}});
+  fill('bug');
+};
+
+/* ---------- before / after, with analysis ---------- */
+/* each part: [component, example text, why it matters, detector regex] */
+const doctorW=(el,items,key)=>{
+  const st={},done=new Set();
+  el.innerHTML=`<p class="miss" style="margin-top:0">כל כרטיס מתאר מצב, ואת הבקשה שרוב האנשים היו כותבים בו. כתוב את הגרסה שלך ולחץ "בדוק". תקבל פירוט: מה כבר יש בגרסה שלך, מה חסר ולמה זה חשוב, ואת הגרסה המשופרת מחולקת לרכיבים.</p>`+
+   items.map((d,i)=>`<div class="box dr" data-i="${i}">
+    <p class="sit"><b>המצב:</b> ${mix(d.ctx)}</p>
+    <div class="ba1"><small>הבקשה שרוב האנשים כותבים</small>${mix(d.before)}</div>
+    <div class="field" style="margin:12px 0 0"><label for="dr-${key}-${i}">הגרסה שלך</label><textarea id="dr-${key}-${i}" rows="3" dir="auto" data-t placeholder="${esc(d.hint||'כתוב את הבקשה כמו שהיית שולח אותה')}"></textarea></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" data-chk>בדוק את הגרסה שלי</button></div>
+    <div data-res hidden></div></div>`).join('');
+  const show=(box,i)=>{const d=items[i],have=st[i],n=have.filter(Boolean).length,all=n===d.parts.length;
+    const res=$('[data-res]',box);res.hidden=false;
+    res.innerHTML=`<p class="lab-sub">מה יש בגרסה שלך <small>(${n} מתוך ${d.parts.length} רכיבים)</small></p>
+     <ul class="chk-list">${d.parts.map((p,j)=>`<li class="${have[j]?'y':'n'}"><button class="mk" data-tg="${j}" aria-label="${have[j]?'סמן כחסר':'סמן כקיים'}">${have[j]?'✓':'○'}</button><span><b>${have[j]?'יש':'חסר'}: ${mix(p[0])}.</b> ${mix(p[2])}.${have[j]?'':` <span class="eg">הוסף משהו כמו: ${mix('"'+p[1]+'"')}</span>`}</span></li>`).join('')}</ul>
+     <p class="miss">הבדיקה מחפשת מילים, ולכן היא לא מושלמת. אם היא טעתה, לחץ על העיגול כדי לתקן.</p>
+     <p class="lab-sub">הגרסה המשופרת, לפי רכיבים</p>
+     <div class="segs">${d.parts.map(p=>`<span class="seg"><i>${mix(p[0])}</i>${mix(p[1])}</span>`).join('')}</div>
+     <p class="fb ${all?'ok':''}"${all?'':' style="background:var(--panel)"'}>${all?'כל הרכיבים קיימים אצלך. עכשיו השווה את הניסוח: האם עובד חדש היה מבין מהגרסה שלך בדיוק מה לעשות?':'כדי לשפר: הוסף את מה שמסומן "חסר", ולחץ שוב "בדוק".'}</p>`};
+  el.addEventListener('click',e=>{const box=e.target.closest('.dr');if(!box)return;const i=+box.dataset.i;
+    if(e.target.closest('[data-chk]')){const t=$('[data-t]',box).value.trim();if(t.length<12){toast('כתוב קודם את הגרסה שלך, משפט או שניים');$('[data-t]',box).focus();return}
+      st[i]=items[i].parts.map(p=>p[3].test(t));show(box,i);done.add(i);if(done.size===items.length)award(key,15);return}
+    const tg=e.target.closest('[data-tg]');if(tg&&st[i]){const j=+tg.dataset.tg;st[i][j]=!st[i][j];show(box,i)}});
+};
+const RX={test:/טסט|test|הרץ|run|ודא|תוודא|verify|תוכיח|הוכח|pytest/i,why:/כי|because|מכיוון|לכן|בגלל|כדי ש/i};
+W.doctor=el=>doctorW(el,[
+ {ctx:'משתמשים מדווחים שהם מתנתקים באמצע עבודה. אתה פותח את Copilot או את Claude Code בתוך הפרויקט, ורוצה שימצא ויתקן.',before:'תתקן את הבאג',parts:[
+  ['סימפטום','ההתחברות נכשלת אחרי שה-session פג (שגיאת 401 ב-/api/me).','כך הכלי יודע איזה באג לחפש, ולא מנחש',/נכשל|שגיאה|error|\b40\d\b|\b50\d\b|לא עובד|קורס|crash|fail|מתנתק|נזרק/i],
+  ['מיקום','תבדוק את רענון הטוקן ב-src/auth/refresh.ts.','זה חוסך חיפוש ומונע תיקון במקום הלא נכון',/src\/|\.(?:js|ts|py)\b|קובץ|file|פונקציה|function|מודול|module|תיקי/i],
+  ['הגדרה של "תוקן"','כתוב טסט שמשחזר את הבעיה, תקן, והרץ את הטסטים.','בלי זה הכלי עוצר כשהבאג "נראה" מתוקן, ואתה הופך להיות הבודק',RX.test]]},
+ {ctx:'הצוות צריך להחליט על שכבת cache לשירות. אתה שואל את Perplexity, או את המחקר של Claude או של ChatGPT.',before:'מה הכי טוב ל-caching?',parts:[
+  ['הקשר מספרי','השווה Redis ו-Memcached לשמירת sessions בשירות Node עם 3 עותקים שרצים במקביל ו-5,000 בקשות בשנייה.','"הכי טוב" תלוי בעומס ובמבנה המערכת, וזה מה שהופך תשובה כללית לרלוונטית',/\d|instance|בקשות|עומס|request|load|משתמשים|שרתים/i],
+  ['טווח זמן וסוג מקורות','מקורות מ-2025 ואילך, עדיפות לדוקומנטציה רשמית.','מנוע חיפוש מחזיר את מה שפופולרי, גם אם הוא ישן או שיווקי',/20\d\d|עדכני|אחרונ|מקור|source|רשמי|official|docs|דוקומנטציה/i],
+  ['פורמט','טבלה: עקביות, זיכרון, תפעול, עלות.','טבלה עם קריטריונים קבועים קל להשוות ולבדוק',/טבלה|table|רשימה|השוואה לפי|קריטריונ/i],
+  ['מה לעשות עם זה','בסוף: מה היית בוחר, ומה עלול לשנות את ההמלצה.','זה הופך סקירה להחלטה, ומראה על מה ההחלטה נשענת',/המלצ|recommend|בחר|תבחר|מה היית/i]]},
+ {ctx:'אתה עובד בפרויקט FastAPI קיים, ומבקש מהכלי להוסיף endpoint חדש.',before:'תכתוב לי endpoint למשימות',parts:[
+  ['מיקום ושם','הוסף ב-app/routes/tasks.py endpoint בשם POST /tasks שיוצר משימה.','כך הקוד נכנס למקום הנכון בפרויקט, ולא לקובץ חדש שהכלי המציא',/app\/|\.py\b|POST|GET|קובץ|route|נתיב/i],
+  ['דפוס קיים לחקות','השתמש במודל הקיים ב-app/models.py, ובאותו דפוס של app/routes/users.py.','בלי דוגמה מהפרויקט הכלי ימציא מבנה משלו שלא מתאים לשאר הקוד',/דפוס|כמו ב|pattern|קיים|existing|באותו|בסגנון/i],
+  ['כללי ולידציה','title חובה, עד 200 תווים; due_date לא חובה.','אלה ההחלטות העסקיות שהכלי לא יכול לנחש',/חובה|אופציונלי|required|optional|עד \d+|תווים|ולידציה|validation/i],
+  ['בדיקה','כתוב טסטים ליצירה תקינה, ל-title חסר ול-title ארוך מדי. הרץ pytest והראה את הפלט.','כך יש הגדרה של "עובד" שאפשר לבדוק',RX.test]]},
+ {ctx:'אתה כותב טקסט שיוקרא בקול בפודקאסט, ומבקש מהכלי לנסח אותו.',before:'אל תהיה ארוך ואל תשתמש ברשימות',parts:[
+  ['מה כן לעשות','כתוב 3 פסקאות קצרות בפרוזה רציפה.','הוראה חיובית ("כתוב כך") עובדת טוב יותר מרשימת איסורים',/פסק|פרוזה|paragraph|prose|\d+ (?:משפטים|מילים)|כתוב ב/i],
+  ['הסיבה','הטקסט יוקרא בקול בפודקאסט, ולכן רשימות לא יעבדו.','מהסיבה הכלי מבין לבד שגם כותרות וטבלאות לא מתאימות',RX.why]]}],'doctor');
+W.verify=el=>doctorW(el,[
+ {ctx:'אתה מבקש מ-Copilot או מ-Claude Code לכתוב פונקציה חדשה בפרויקט.',before:'תממש פונקציה שבודקת כתובות אימייל',parts:[
+  ['מקרי בדיקה מפורשים','מקרי בדיקה: user@example.com תקין, invalid לא תקין, user@.com לא תקין.','כך הכלי יודע בדיוק מה נחשב נכון',/@|תקין|valid|מקרי|case|דוגמ/i],
+  ['פקודה להריץ','אחרי המימוש הרץ את הטסטים, ותקן עד שהם עוברים.','הכלי בודק את עצמו, במקום שאתה תבדוק אחריו',/הרץ|run|טסט|test/i],
+  ['ראיה בסוף','הראה לי את הפלט.','"עובד" זה לא ראיה. פלט של טסטים זה ראיה',/הראה|פלט|output|show|תציג/i]]},
+ {ctx:'אתה צריך את המחיר העדכני של תוכנית בשירות מסוים, ושואל כלי עם חיפוש: Perplexity, או Claude או ChatGPT עם חיפוש.',before:'כמה עולה התוכנית של X?',parts:[
+  ['מקור רשמי וציטוט','צטט את השורה המדויקת מדף המחירים הרשמי, ותן קישור.','מחירים מועתקים מאתרים משניים ומתיישנים. השורה מהדף הרשמי נבדקת בעשר שניות',/רשמי|official|דף המחירים|קישור|link|צטט|quote|ציטוט/i],
+  ['תאריך','ציין מתי הדף עודכן.','בשאלה על "עכשיו", התאריך הוא חלק מהתשובה',/תאריך|מתי|עודכן|date|updated|עדכני/i],
+  ['מה אם אין','אם אין דף רשמי, תגיד את זה במקום להעריך.','כך הכלי לא ממלא חור בניחוש שנראה כמו עובדה',/אם אין|אם לא|אל תנחש|אל תעריך|לא בטוח|תגיד ש|guess/i]]},
+ {ctx:'יש לך קובץ sales.csv, ואתה מעלה אותו ל-ChatGPT או ל-Claude כדי לקבל ממוצע חודשי לכל אזור.',before:'מה הממוצע בקובץ?',parts:[
+  ['חישוב בקוד','חשב בקוד את הממוצע החודשי לכל אזור, והראה את הקוד.','מספר שחושב בקוד גלוי אפשר לבדוק. מספר בפרוזה הוא ניחוש',/קוד|code|python|חשב|compute|נוסח/i],
+  ['תוצאה שאפשר לבדוק','הראה את 5 השורות הראשונות של התוצאה.','בדיקה מדגמית קצרה תופסת טעויות בעמודות ובקיבוץ',/שורות|rows|טבלה|הראה|show|דוגמ/i],
+  ['מה הוחרג','פרט אילו שורות הוצאו מהחישוב, ולמה.','שורות ריקות או שגויות משנות ממוצע בשקט',/הוחרג|הוצא|חסר|ריק|exclude|missing|ניקוי|דילגת/i]]},
+ {ctx:'קיבלת מאמר ארוך, ואתה מבקש סיכום שתעביר הלאה למנהלת.',before:'תסכם את המאמר',parts:[
+  ['קהל ופורמט','סכם למנהלת שיש לה 30 שניות: שורת מסקנה, 3 נקודות והמלצה אחת.','הקהל והזמן קובעים כמה לדחוס ומה להשאיר',/מנהל|קהל|שניות|נקודות|שורת|למי|audience|קצר/i],
+  ['מקור לכל נקודה','אחרי כל נקודה ציין את מספר הפסקה שממנה היא באה.','כך אפשר לבדוק כל נקודה במאמר עצמו',/פסק|paragraph|מקור|איפה|ציטוט|source/i],
+  ['סימון טענות לא נתמכות','סמן כל טענה שהמאמר לא מבסס.','כך לא מעבירים הלאה טענה חלשה כאילו היא עובדה',/לא נתמכ|לא מבסס|סמן|unsupported|לא מבוסס|חלש/i]]}],'verify');
+
+/* ---------- workflow across tools ---------- */
+const WF={
+ claude:[['חקור','ב-Claude Code, במצב plan (לוחצים Shift+Tab עד שמופיע plan mode): "קרא את התיקייה src/auth והסבר לי איך עובדים ה-sessions. אל תשנה כלום."'],['תכנן','עדיין במצב plan: "תכנן את השינוי. פרט אילו קבצים ישתנו ואילו טסטים תכתוב." עם Ctrl+G אפשר לערוך את התוכנית לפני שמאשרים.'],['בצע','"בצע את התוכנית, הרץ את הטסטים והראה לי את הפלט."'],['אמת','ביקורת בהקשר נקי: סוכן-משנה (אפשר במודל אחר), או הפקודה /code-review. ואז אתה קורא את ה-diff בעצמך.']],
+ chatgpt:[['חקור','לעבודה על ריפו: Codex. למסמכים: Project עם הקבצים. "הסבר לי איך הקבצים האלה מטפלים ב-sessions. אם חסר לך מידע, שאל לפני שאתה מניח."'],['תכנן','"לפני שאתה כותב משהו, תן לי תוכנית ושתי חלופות, עם היתרונות והחסרונות של כל אחת."'],['בצע','בקוד, Codex מבצע בריפו ומריץ טסטים. במסמך או בניתוח: מצב Work, או שיחה רגילה.'],['אמת','שיחה חדשה עם מודל אחר, או כלי אחר, בתפקיד מבקר: "בדוק את זה מול התוכנית. רק פערים שפוגעים בנכונות."']],
+ copilot:[['חקור','בצ\'אט של VS Code, במצב Ask, עם הפניה לקובץ: "איך עובדים ה-sessions ב-#file:src/auth/session.ts?"'],['תכנן','ב-Copilot CLI הפקודה /plan. ב-VS Code: לבקש תוכנית לפני שעוברים למצב agent.'],['בצע','במצב agent: "בצע את התוכנית, הרץ את הטסטים בטרמינל ותקן מה שנכשל."'],['אמת','הפקודה /review ב-CLI, או Copilot code review על ה-PR. אפשר גם custom agent של ביקורת עם מודל אחר. ואז אתה קורא את ה-diff.']],
+ perplexity:[['חקור','במצב Search: "מה השתנה ב-X בין גרסה A לגרסה B?" ולבקש מקורות רשמיים.'],['תכנן','במצב Research, עם שאלה מוגדרת: מה צריך לדעת כדי להחליט, ומאילו מקורות.'],['בצע','במצב Labs, כשצריך תוצר: טבלת השוואה או דשבורד.'],['אמת','פותחים את 3 המקורות החשובים ומחפשים בהם את המשפט. אם הוא לא שם, הטענה לא נתמכת.']]};
+W.workflow=el=>{
+  let tool='claude';const seen=new Set();
+  el.innerHTML=`<div class="tabs">${TOOLS.map((t,i)=>`<button class="chip${i?'':' on'}" data-tool="${t[0]}">${t[1]}</button>`).join('')}</div><div class="wfp" data-p></div>`;
+  const draw=()=>{$('[data-p]',el).innerHTML=WF[tool].map((s,i)=>`<div class="card"><span class="tag">שלב ${i+1}</span><h3>${s[0]}</h3><p>${mix(s[1])}</p></div>`).join('');seen.add(tool);if(seen.size===4)award('workflow',15)};
+  el.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(!t)return;tool=t.dataset.tool;$$('[data-tool]',el).forEach(x=>x.classList.toggle('on',x===t));draw()});
+  draw();
+};
+
+/* ---------- failure cards ---------- */
+W.fails=el=>{
+  const F=[['שיחת "כיור המטבח"','משימה אחת, שאלה לא קשורה, ואז חזרה למשימה. ההקשר מלא ברעש, בכל כלי.','שיחה חדשה לכל נושא.'],
+   ['תיקון אחרי תיקון','הכלי טועה, מתקנים, עדיין טועה. ההקשר מתמלא בגישות כושלות.','אחרי שני תיקונים כושלים: שיחה חדשה, ופרומפט שכולל את מה שלמדת.'],
+   ['הוראות קבועות מנופחות','קובץ הוראות ארוך כל כך שהכללים החשובים הולכים לאיבוד.','לקצץ בלי רחמים. מה שנחוץ רק לפעמים עובר ל-skill או ל-prompt file.'],
+   ['אשליית הציטוט','תשובה עם מקורות נראית בדוקה, אבל אף אחד לא פתח אותם.','לפתוח את המקורות החשובים ולמצוא את המשפט. מקור שקיים הוא לא מקור שתומך.'],
+   ['נאמנות לכלי','כל משימה הולכת לכלי שאתה רגיל אליו, גם כשהוא לא רואה את מה שצריך.','לשאול: איפה העבודה חיה, ומה ייחשב ראיה?']];
+  el.innerHTML=`<div class="grid">${F.map((f,i)=>`<button class="flip" data-i="${i}"><b>${esc(f[0])}</b><span>${mix(f[1])}</span><span data-fix hidden style="color:var(--ink)"><b style="font-size:15px">התיקון: </b>${mix(f[2])}</span></button>`).join('')}</div>`;
+  const op=new Set();el.addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;b.classList.add('open');$('[data-fix]',b).hidden=false;op.add(b.dataset.i);if(op.size===F.length)award('fails',10)});
+};
+
+/* ---------- rosetta ---------- */
+const R=[
+ ['הוראות והקשר','הוראות אישיות לכל השיחות','הוראות אישיות בהגדרות; ~/.claude/CLAUDE.md ב-Claude Code','Custom instructions, בהגדרות תחת Personalization','הוראות אישיות ב-GitHub.com; קובץ מקומי ל-CLI','הגדרות הפרופיל האישי'],
+ ['הוראות והקשר','הוראות לפרויקט או לריפו','הוראות Project; CLAUDE.md ו-.claude/rules ב-Claude Code','הוראות Project (גוברות על ההוראות האישיות); AGENTS.md ב-Codex','.github/copilot-instructions.md; .github/instructions/*.instructions.md; AGENTS.md','הוראות Project (לשעבר Spaces)'],
+ ['הוראות והקשר','ידע וקבצים קבועים','ידע של ה-Project','קבצים ומקורות ב-Project, כולל קישורים מ-Drive ו-Slack','הריפו עצמו, והפניה לקבצים בצ\'אט','קבצים ב-Project, ובורר "הקבצים שלי"'],
+ ['הוראות והקשר','זיכרון בין שיחות','זיכרון שאפשר לראות ולערוך; שיחה בלי זיכרון','זיכרון משמירות ומהיסטוריה; זיכרון של הפרויקט בלבד','בעיקר קבצי ההוראות בריפו','זיכרון אישי (בדוק בהגדרות)'],
+ ['הוראות והקשר','ניקוי הקשר','שיחה חדשה; /clear ו-/compact ב-Claude Code','שיחה חדשה; שיחה זמנית','שיחה חדשה בצ\'אט','שרשור חדש'],
+ ['עבודה חוזרת','תהליך חוזר באותה איכות','Skills','GPTs מותאמים; Project קבוע','prompt files; agent skills (.github/skills)','Project עם הוראות קבועות'],
+ ['עבודה חוזרת','"פרסונה" מוגדרת עם כלים מוגבלים','subagents ב-Claude Code (.claude/agents)','GPT מותאם','custom agents (.github/agents)','—'],
+ ['עבודה חוזרת','תזמון','משימות מתוזמנות','משימות חוזרות (chatgpt.com/schedules)','דרך GitHub Actions','בדוק בממשק'],
+ ['מחקר וסוכנים','מחקר עמוק עם מקורות','Research','Deep research','לא הכלי לזה','Research (לשעבר Deep Research)'],
+ ['מחקר וסוכנים','תוצר מוגמר (דוח, דשבורד, מצגת)','Artifacts','Work','—','Labs'],
+ ['מחקר וסוכנים','פעולות באתרים','Claude in Chrome','agent mode; Work','—','Comet'],
+ ['קוד','סוכן בתוך הריפו','Claude Code (טרמינל, IDE, desktop)','Codex','agent mode ב-IDE; Copilot CLI','לא הכלי לזה'],
+ ['קוד','משימה ברקע שמגיעה כשינוי','סשנים בענן ב-claude.ai/code','משימות Codex','סוכן הענן: issue ← draft PR; & ב-CLI','—'],
+ ['קוד','תכנון לפני ביצוע','plan mode (Shift+Tab)','לבקש תוכנית לפני ביצוע','/plan ב-CLI','—'],
+ ['חיבורים ואימות','חיבור לשירותים','Connectors (MCP); claude mcp add','Apps','שרתי MCP','Connectors (Drive, Dropbox ועוד)'],
+ ['חיבורים ואימות','ראיה מובנית','Claude Code מריץ טסטים; ציטוטים ב-Research; קוד על נתונים','מקורות בתשובות; קוד על נתונים','טסטים ב-agent mode; בדיקות אבטחה בסוכן הענן','ציטוט לכל טענה']];
+W.rosetta=el=>{
+  const cats=['הכל',...new Set(R.map(r=>r[0]))];let f='הכל',hl=-1;
+  el.innerHTML=`<div class="field search"><label for="ro-q">חיפוש</label><input type="text" id="ro-q" placeholder="למשל: הוראות, skill, מחקר, AGENTS.md"></div>
+  <div class="chips">${cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-f="${c}">${c}</button>`).join('')}</div>
+  <div class="chips"><span style="align-self:center;color:var(--mute);font-size:14px">הדגש כלי:</span>${TOOLS.map((t,i)=>`<button class="chip" data-h="${i}">${t[1]}</button>`).join('')}</div>
+  <div class="scroll"><table class="stack ros"><thead><tr><th>מושג</th>${TOOLS.map((t,i)=>`<th data-c="${i}">${t[1]}</th>`).join('')}</tr></thead><tbody data-b></tbody></table></div><p class="miss" data-n></p>`;
+  const draw=()=>{const q=$('#ro-q',el).value.trim().toLowerCase();const rows=R.filter(r=>(f==='הכל'||r[0]===f)&&(!q||r.join(' ').toLowerCase().includes(q)));
+    $('[data-b]',el).innerHTML=rows.map(r=>`<tr><td>${esc(r[1])}</td>${r.slice(2).map((c,i)=>`<td class="${c==='—'||c.startsWith('לא הכלי')?'na':''}${hl===i?' on':''}">${mix(c)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5">לא נמצא. נסה מילה אחרת.</td></tr>';
+    $$('th[data-c]',el).forEach(th=>th.classList.toggle('on',+th.dataset.c===hl));
+    $('[data-n]',el).textContent=`${rows.length} מושגים · "—" פירושו שאין מקבילה ישירה, או שזה לא מה שהכלי בנוי לו`;
+    if(q||f!=='הכל'||hl>=0)award('rosetta',10)};
+  el.addEventListener('input',draw);
+  el.addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(c){f=c.dataset.f;$$('[data-f]',el).forEach(x=>x.classList.toggle('on',x===c));draw();return}
+    const h=e.target.closest('[data-h]');if(h){const v=+h.dataset.h;hl=hl===v?-1:v;$$('[data-h]',el).forEach(x=>x.classList.toggle('on',+x.dataset.h===hl));draw()}});
+  draw();
+};
+
+/* ---------- arena ---------- */
+const FIT={3:['f3','התאמה טבעית'],2:['f2','עובד, עם עבודה'],1:['f1','לא הכלי לזה']};
+const TASKS=[
+ {id:'bug',t:'באג עם טסט נכשל',brief:'בפרויקט התרגול cc-lab (סקריפט ההקמה נמצא למעלה), הטסט "rejects discount above 100" נכשל בקובץ price.js. צריך לתקן בלי לשבור טסטים אחרים, ולהוכיח שזה עובד.',best:[0,1,2],why:'שלושה כלים יכולים לעבוד על הריפו עצמו ולהריץ את הטסטים: Claude Code, ‏Codex ו-Copilot. ‏Perplexity לא רואה את הקוד שלך.',
+  c:{claude:[3,'Claude Code בתוך תיקיית הפרויקט','הרץ npm test. גרום לטסט שנכשל לעבור בלי לשנות אף טסט. הראה לי את פלט הטסטים לפני ואחרי.','רואה את הקוד, מריץ טסטים בעצמו ומראה ראיה.','שלא יוסיף לוגיקה מעבר למה שהטסט דורש, ושלא ייגע בטסט.','פלט npm test עם 3 מתוך 3, וקריאה של ה-diff.'],
+     chatgpt:[3,'Codex על הריפו. בצ\'אט רגיל: מדביקים קוד ופלט, ואתה מריץ.','הרץ את הטסטים. תקן את זה שנכשל על ידי שינוי בקוד, לא בטסט. הראה לי את פלט הטסטים ואת ה-diff.','עובד על הריפו ומריץ פקודות.','בצ\'אט רגיל אתה הופך להיות לולאת הבדיקה.','פלט טסטים מלא, ו-diff שנוגע רק ב-price.js.'],
+     copilot:[3,'מצב agent ב-VS Code, או Copilot CLI','#file:price.js #file:price.test.js הטסט "rejects discount above 100" נכשל. תקן את הקוד, לא את הטסט. הרץ npm test בטרמינל והראה את התוצאה.','חי בתוך העורך, רואה את הקבצים ומריץ בטרמינל.','לאשר רק פקודות שאתה מבין.','פלט npm test בטרמינל, וקריאה של ה-diff.'],
+     perplexity:[1,'לא רואה את הריפו','Node.js: מה הדרך המקובלת לבדוק שמספר נמצא בטווח ולזרוק RangeError? דוגמה מהדוקומנטציה הרשמית.','למצוא דפוס מקובל או issue ידוע.','הוא לא יכול להריץ את הטסטים שלך. כל קוד ממנו נבדק אצלך.','אתה מריץ את הטסטים בעצמך.']}},
+ {id:'research',t:'מחקר טכני עם מקורות',brief:'לבחור ספריית תורים לשירות Node: ‏3 עותקים של השירות רצים במקביל, כ-2,000 משימות בדקה, ניסיונות חוזרים ומשימות מושהות, ו-Redis שכבר קיים. צריך המלצה עם מקורות מהשנה האחרונה.',best:[3,0,1],why:'Perplexity בנוי סביב חיפוש וציטוטים, ולכן הוא ההתחלה הטבעית. המחקר של Claude ו-Deep research של ChatGPT מתאימים מאוד לדוח ארוך עם שיקולים. Copilot נכנס אחרי ההחלטה, כדי לממש.',
+  c:{perplexity:[3,'מצב Research, מקורות Web, טווח זמן בפרומפט','השווה BullMQ לגישה מבוססת RabbitMQ לשירות Node: ‏2,000 משימות בדקה, ניסיונות חוזרים, משימות מושהות, 3 עותקים של השירות, ו-Redis כבר קיים. מקורות מ-12 החודשים האחרונים, עדיפות לדוקומנטציה רשמית ולמתחזקים. טבלה, המלצה, ומה עלול לשנות אותה.','מקור לכל טענה, ומידע עדכני.','מקורות שיווקיים וישנים, וציטוט שלא אומר את מה שנטען.','לפתוח 3 מקורות מרכזיים ולמצוא בהם את המשפט.'],
+     claude:[3,'מצב Research','אותה בקשה. ובסוף: 3 הטענות שההמלצה הכי תלויה בהן, עם הציטוט המדויק והמקור של כל אחת.','סינתזה, ושיקולים מוסברים.','לוודא שהמחקר באמת רץ ושיש קישורים, ולא תשובה מהזיכרון.','אותה בדיקה: 3 טענות מרכזיות מול המקור.'],
+     chatgpt:[3,'Deep research','אותה בקשה. אם משהו בעומס לא ברור לך, שאל אותי לפני שאתה מתחיל.','דוח מתועד ומסודר.','דוח ארוך יכול להסתיר טענה חלשה. בקש לסמן טענות שנשענות על מקור אחד.','אותה בדיקה: 3 טענות מרכזיות מול המקור.'],
+     copilot:[1,'לא הכלי למחקר רחב','אחרי ההחלטה: הוסף worker של BullMQ לפי הדפוס בתיקייה src/jobs, עם טסט לניסיונות חוזרים.','מימוש בריפו אחרי שההחלטה נלקחה.','לא לבקש ממנו המלצה בין ספריות. זה לא מה שהוא בנוי לו.','—']}},
+ {id:'onboard',t:'הבנת קוד לא מוכר',brief:'הצטרפת לצוות. מודול התחברות של כ-20 קבצים, ואתה צריך להבין את הזרימה עד מחר, מספיק טוב כדי להסביר אותה בישיבה.',best:[2,0],why:'הכלים שרואים את הריפו: Copilot בתוך העורך ו-Claude Code. גם Codex מתאים. בצ\'אט רגיל צריך להעלות קבצים נבחרים, ו-Perplexity לא רואה קוד פרטי.',
+  c:{copilot:[3,'צ\'אט במצב Ask בתוך הריפו','הסבר לי את זרימת ההתחברות ב-src/auth מקצה לקצה. לכל שלב ציין קובץ ופונקציה. ואז שאל אותי 3 שאלות כדי לבדוק שהבנתי.','רואה את הריפו מתוך העורך שבו אתה כבר עובד.','תשובה בטוחה בלי שם קובץ.','לפתוח את הקבצים שצוינו ולעקוב אחרי הזרימה בעצמך.'],
+     claude:[3,'Claude Code במצב plan, או Project עם הקבצים','הסבר את זרימת ההתחברות ב-src/auth מקצה לקצה, קובץ אחרי קובץ, כדיאגרמת ASCII. אל תשנה כלום. ואז תבחן אותי ב-5 שאלות, הקשה בסוף.','הסבר עמוק, דיאגרמות ובחינה.','לוודא שהוא קרא את הקבצים ולא ניחש מהשמות.','לבדוק טענה אחת מול הקוד.'],
+     chatgpt:[2,'Codex על הריפו, או Project עם קבצים נבחרים','אותה בקשה. אם שלב תלוי בקובץ שאתה לא רואה, אמור איזה.','הסבר טוב כשיש לו את הקבצים.','בצ\'אט הוא רואה רק מה שהעלית. קל לפספס קובץ חשוב.','לבדוק טענה אחת מול הקוד.'],
+     perplexity:[1,'לא רואה את הקוד הפרטי שלך','איך עובד סבב של refresh tokens ב-passport-jwt? רק דוקומנטציה רשמית.','להבין ספרייה ציבורית שהמודול משתמש בה.','הוא יסביר איך הספרייה עובדת, לא איך הצוות שלך השתמש בה.','—']}},
+ {id:'doc',t:'מסמך החלטה מתוך חומרים קיימים',brief:'שלושה קבצים (סיכום ישיבה, מסמך דרישות ושרשור מיילים) צריכים להפוך למסמך החלטה של עמוד אחד למנהלת.',best:[0,1],why:'עבודה על מסמכים שלך, עם עריכה בכמה סבבים: Claude או ChatGPT בתוך Project. ‏Perplexity יכול לעבוד מקבצים ב-Project, אבל הוא בנוי לחיפוש. Copilot לא בנוי לזה.',
+  c:{claude:[3,'Project עם שלושת הקבצים','מתוך 3 הקבצים המצורפים, כתוב מסמך החלטה של עמוד אחד למנהלת: איזו החלטה נדרשת, אפשרויות, המלצה, סיכונים ושאלות פתוחות. לכל עובדה ציין מאיזה קובץ היא. סמן כל מקום שבו הקבצים סותרים זה את זה.','כתיבה ועריכה בכמה סבבים, ותוצר שאפשר להמשיך לערוך.','עובדה בלי הפניה לקובץ, או סתירה בין המסמכים שהוחלקה.','לבדוק 3 עובדות מול הקבצים.'],
+     chatgpt:[3,'Project עם שלושת הקבצים, או מצב Work לתוצר מעוצב','אותה בקשה.','כתיבה, ותוצר מוגמר דרך Work.','אותו דבר: עובדה בלי מקור, סתירה שהוחלקה.','לבדוק 3 עובדות מול הקבצים.'],
+     perplexity:[2,'Project עם הקבצים, כשהרשת כבויה','אותה בקשה. השתמש רק בקבצים שלי כמקורות.','ציטוט לכל טענה מתוך הקבצים.','בלי לכבות את הרשת, הוא עלול להביא מקורות חיצוניים לשאלה פנימית.','לבדוק 3 עובדות מול הקבצים.'],
+     copilot:[1,'לא הכלי לזה','—','—','מסמכים שלא נמצאים בריפו הם לא העולם שלו.','—']}}
+];
+const pbox=t=>`<div class="code pb"><button class="copy">העתק</button><pre>${mix(t)}</pre></div>`;
+W.arena=el=>{
+  let cur=0;
+  el.innerHTML=`<div class="tabs">${TASKS.map((t,i)=>`<button class="chip${i?'':' on'}" data-tk="${i}">${i+1}. ${esc(t.t)}</button>`).join('')}</div><div data-p></div>`;
+  const draw=()=>{const T=TASKS[cur],p=S.pred[T.id];
+    const pred=`<p class="lab-sub" style="margin-top:14px">באיזה כלי היית מתחיל?</p><div class="pred">${TOOLS.map((t,i)=>`<button class="opt${p!=null?(T.best.includes(i)?' ok':(p===i?' bad':'')):''}" data-pr="${i}" ${p!=null?'disabled':''}>${t[1]}</button>`).join('')}</div>
+      ${p!=null&&p>=0?`<p class="fb ${T.best.includes(p)?'ok':'bad'}">${T.best.includes(p)?'בחירה טבעית. ':'לא הבחירה הטבעית. '}${mix(T.why)}</p>`:p===-1?`<p class="fb" style="background:var(--panel)">${mix(T.why)}</p>`:''}`;
+    const order=[...TOOLS].sort((a,b)=>T.c[b[0]][0]-T.c[a[0]][0]);
+    const cards=p==null?`<p class="miss">בחר כלי כדי לראות איך כל אחד ניגש למשימה. <button class="btn ghost" data-skip style="min-height:36px;padding:4px 12px">דלג</button></p>`:
+      `<div class="acards">${order.map(([k,n])=>{const c=T.c[k],f=FIT[c[0]];return `<div class="acard"><h3>${n}<span class="fit ${f[0]}">${f[1]}</span></h3><p class="how">${mix(c[1])}</p>
+        ${c[2]!=='—'?`<p class="lab-sub" style="margin:8px 0 0;font-size:14px">הפרומפט המותאם</p>${pbox(c[2])}`:''}
+        <dl><dt>איפה הוא צפוי להצטיין</dt><dd>${mix(c[3])}</dd><dt>על מה לשים עין</dt><dd>${mix(c[4])}</dd><dt>איך מאמתים</dt><dd>${mix(c[5])}</dd></dl></div>`}).join('')}</div>`;
+    $('[data-p]',el).innerHTML=`<p class="brief" style="margin-top:6px">${mix(T.brief)}</p>${pred}${cards}`};
+  el.addEventListener('click',e=>{const tk=e.target.closest('[data-tk]');if(tk){cur=+tk.dataset.tk;$$('[data-tk]',el).forEach(x=>x.classList.toggle('on',x===tk));draw();return}
+    const pr=e.target.closest('[data-pr]');if(pr&&!pr.disabled){const T=TASKS[cur];S.pred[T.id]=+pr.dataset.pr;save();if(T.best.includes(+pr.dataset.pr))award('pred-'+T.id,5);award('predseen-'+T.id,5);draw();return}
+    if(e.target.closest('[data-skip]')){S.pred[TASKS[cur].id]=-1;save();draw()}});
+  draw();
+};
+
+/* ---------- usage journal (shared by the arena and the summit) ---------- */
+const KINDS=['קוד','מחקר','כתיבה','נתונים','אחר'];
+const EXPL={yes:'כן',part:'חלקית',no:'לא'};
+const QLAB={5:'5 · מוכן כמו שהוא',4:'4 · כמעט מוכן',3:'3 · שמיש אחרי תיקונים',2:'2 · דרש עבודה רבה',1:'1 · לא שמיש'};
+const p2=n=>String(n).padStart(2,'0');
+const fmtDT=ts=>{const d=new Date(ts);return `${p2(d.getDate())}.${p2(d.getMonth()+1)}.${String(d.getFullYear()).slice(2)} · ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const weekStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getTime()};
+const ddmm=ts=>{const d=new Date(ts);return `${d.getDate()}.${d.getMonth()+1}`};
+const toolName=k=>(TOOLS.find(t=>t[0]===k)||[k,k])[1];
+const avgOf=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const pct=v=>v==null?'—':Math.round(v*100)+'%';
+const num=v=>v==null?'—':(Math.round(v*10)/10).toString();
+const statsOf=L=>({n:L.length,first:L.length?L.filter(x=>x.fixes<=1).length/L.length:null,mins:avgOf(L.filter(x=>x.mins!=null).map(x=>x.mins)),expl:L.length?L.filter(x=>x.expl==='yes').length/L.length:null,q:avgOf(L.map(x=>x.q))});
+let tipEl;
+const tipInit=()=>{if(tipEl)return;tipEl=document.createElement('div');tipEl.className='ctip';tipEl.setAttribute('role','status');document.body.appendChild(tipEl);
+  document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tipEl.classList.remove('on');return}tipEl.textContent=t.dataset.tip;tipEl.classList.add('on')});
+  document.addEventListener('mousemove',e=>{if(tipEl.classList.contains('on')){tipEl.style.left=Math.min(e.clientX+12,innerWidth-tipEl.offsetWidth-8)+'px';tipEl.style.top=(e.clientY-38)+'px'}})};
+function lineChart(title,pts,o){
+  const w=320,h=170,L=40,R=26,T=16,B=28,iw=w-L-R,ih=h-T-B;
+  const vals=pts.map(p=>p.v).filter(v=>v!=null);
+  const max=o.max??Math.max(1,...vals)*1.2,n=pts.length;
+  const X=i=>L+(n===1?iw/2:i*iw/(n-1)),Y=v=>T+ih-(v/max)*ih;
+  const grid=[0,max/2,max].map(t=>`<line x1="${L}" x2="${w-R}" y1="${Y(t)}" y2="${Y(t)}" class="gl"/><text x="${L-6}" y="${Y(t)+4}" class="ax" text-anchor="end">${o.fmt(t)}</text>`).join('');
+  const line=pts.map((p,i)=>p.v==null?null:`${X(i)},${Y(p.v)}`).filter(Boolean).join(' ');
+  const step=Math.ceil(n/6);
+  const xl=pts.map((p,i)=>(i%step===0||i===n-1)?`<text x="${X(i)}" y="${h-8}" class="ax" text-anchor="middle">${p.x}</text>`:'').join('');
+  const dots=pts.map((p,i)=>p.v==null?'':`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" class="dot"/><circle cx="${X(i)}" cy="${Y(p.v)}" r="14" fill="transparent" data-tip="${esc(p.tip)}"/>`).join('');
+  const li=pts.map(p=>p.v).lastIndexOf(vals[vals.length-1]);
+  const last=vals.length?`<text x="${X(li)}" y="${Y(vals[vals.length-1])-10}" class="vl" text-anchor="middle">${o.fmt(vals[vals.length-1])}</text>`:'';
+  return `<figure class="chart"><figcaption>${esc(title)}<small>${esc(o.note||'')}</small></figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">${grid}${n>1?`<polyline points="${line}" class="ln"/>`:''}${dots}${last}${xl}</svg></figure>`;
+}
+function barChart(title,rows,o){
+  const w=320,rh=30,L=78,R=40,T=6,h=T+rows.length*rh+6,iw=w-L-R;
+  const bars=rows.map((r,i)=>{const y=T+i*rh,bw=r.v==null?0:Math.max(2,iw*r.v/o.max);return `<text x="${L-8}" y="${y+19}" class="ax" text-anchor="end" style="font-size:12px;fill:var(--ink)">${esc(r.label)}</text><rect x="${L}" y="${y+7}" width="${bw}" height="16" rx="3" class="bar"/><text x="${L+bw+6}" y="${y+19}" class="vl">${r.v==null?'—':o.fmt(r.v)}</text><rect x="0" y="${y}" width="${w}" height="${rh}" fill="transparent" data-tip="${esc(r.tip)}"/>`}).join('');
+  return `<figure class="chart"><figcaption>${esc(title)}<small>${esc(o.note||'')}</small></figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}"><line x1="${L}" x2="${L}" y1="${T}" y2="${h-6}" class="gl"/>${bars}</svg></figure>`;
+}
+const SAMPLE_TASKS=['תיקון ולידציה בטופס','סקירת ספריות תורים','סיכום ישיבת צוות','ניתוח לוג של תקלה','כתיבת טסטים ל-API','תיאור PR','מחקר על שינוי גרסה'];
+const sampleLog=()=>{const out=[],now=Date.now();for(let w=3;w>=0;w--)for(let i=0;i<5;i++){const k=(3-w)*5+i;
+  out.push({id:'s'+k+Math.random().toString(36).slice(2,5),sample:true,ts:now-(w*7+(4-i))*864e5-i*36e5,tool:TOOLS[(k*3)%4][0],task:SAMPLE_TASKS[k%SAMPLE_TASKS.length],kind:KINDS[k%4],arena:null,
+   fixes:Math.max(0,w+((i*2)%3)-1),mins:Math.max(6,12+w*7+(i%3)*4),q:Math.min(5,2+(3-w>1?2:1)+(i%2)),expl:w>=2?(i%2?'part':'no'):(i%3?'yes':'part'),model:'',note:'נתוני דוגמה'})}return out};
+W.journal=el=>{
+  tipInit();
+  const arena=el.dataset.mode==='arena',sx=arena?'a':'s';let tool=null;
+  el.innerHTML=`<form class="jform" novalidate>
+    <p class="lab-sub" style="margin-top:0">${arena?'רשומה חדשה ביומן הזירה':'רשומה חדשה ביומן'}</p>
+    ${arena?`<div class="field"><label for="j-ar-${sx}">איזו משימה מהזירה הרצת?</label><select id="j-ar-${sx}" data-j="arena">${TASKS.map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join('')}</select></div>`
+     :`<div class="jgrid"><div class="field"><label for="j-task-${sx}">מה הייתה המשימה?</label><input type="text" id="j-task-${sx}" data-j="task" dir="rtl" placeholder="משפט קצר, למשל: תיקון ולידציה בטופס ההרשמה"></div>
+       <div class="field"><label for="j-kind-${sx}">סוג המשימה</label><select id="j-kind-${sx}" data-j="kind">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select></div></div>`}
+    <div class="field"><span class="flabel">באיזה כלי?</span><div class="chips" style="margin:0">${TOOLS.map(t=>`<button type="button" class="chip" data-jt="${t[0]}">${t[1]}</button>`).join('')}</div></div>
+    <div class="jgrid">
+     <div class="field"><label for="j-fx-${sx}">הודעות תיקון</label><input type="number" min="0" value="0" id="j-fx-${sx}" data-j="fixes"><small>כמה פעמים כתבת "לא, תתקן..." אחרי הבקשה הראשונה</small></div>
+     <div class="field"><label for="j-mn-${sx}">הדקות שלך</label><input type="number" min="0" id="j-mn-${sx}" data-j="mins"><small>כתיבה, המתנה, תיקונים ובדיקה. לא הזמן שהכלי עבד</small></div>
+     <div class="field"><label for="j-q-${sx}">איכות התוצאה</label><select id="j-q-${sx}" data-j="q">${[5,4,3,2,1].map(n=>`<option value="${n}"${n===3?' selected':''}>${QLAB[n]}</option>`).join('')}</select></div>
+     <div class="field"><label for="j-ex-${sx}">אתה יכול להסביר כל שורה וכל טענה בתוצאה?</label><select id="j-ex-${sx}" data-j="expl">${Object.entries(EXPL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+    </div>
+    <div class="jgrid"><div class="field"><label for="j-md-${sx}">מודל ומצב (לא חובה)</label><input type="text" id="j-md-${sx}" data-j="model" dir="ltr" placeholder="Opus 5.5, Research"></div>
+     <div class="field"><label for="j-nt-${sx}">הערה (לא חובה)</label><input type="text" id="j-nt-${sx}" data-j="note" dir="rtl" placeholder="מה הפתיע, מה היה חסר בבקשה"></div></div>
+    <div class="row"><button type="submit" class="btn">הוסף ליומן</button><small style="color:var(--mute)">התאריך והשעה נרשמים אוטומטית: <b data-now class="dt"></b></small></div>
+  </form><div data-view></div>`;
+  const f=$('form',el),val=k=>$(`[data-j="${k}"]`,f)?.value??'';
+  const tick=()=>{$('[data-now]',el).textContent=fmtDT(Date.now())};tick();
+  const iv=setInterval(()=>{if(!el.isConnected){clearInterval(iv);return}tick()},20000);
+  const table=L=>`<div class="scroll"><table class="stack jt"><thead><tr><th>מתי</th><th>כלי</th><th>משימה</th><th>תיקונים</th><th>דקות</th><th>איכות</th><th>מסביר?</th><th>הערה</th><th>מחיקה</th></tr></thead><tbody>${L.slice().sort((a,b)=>b.ts-a.ts).map(x=>`<tr${x.sample?' class="smp"':''}><td><span class="dt">${fmtDT(x.ts)}</span></td><td>${toolName(x.tool)}</td><td>${mix(x.task)}${x.model?` <small class="md" dir="ltr">${esc(x.model)}</small>`:''}</td><td>${x.fixes}</td><td>${x.mins??'—'}</td><td>${x.q}</td><td>${EXPL[x.expl]}</td><td>${mix(x.note||'')}</td><td><button class="mk" data-del="${x.id}" aria-label="מחק רשומה">×</button></td></tr>`).join('')}</tbody></table></div>`;
+  const md=()=>{const L=arena?S.log.filter(x=>x.arena):S.log,s=statsOf(L);
+    let out=`## ${arena?'Same task, four tools: run log':'AI usage journal'}\n\n| Tasks | First-round success | Avg minutes | Can explain all |\n|---|---|---|---|\n| ${s.n} | ${pct(s.first)} | ${num(s.mins)} | ${pct(s.expl)} |\n\n| Date | Tool | Task | Fix rounds | Minutes | Quality (1-5) | Explains | Model | Note |\n|---|---|---|---|---|---|---|---|---|\n`;
+    out+=L.slice().sort((a,b)=>a.ts-b.ts).map(x=>`| ${new Date(x.ts).toISOString().slice(0,16).replace('T',' ')} | ${toolName(x.tool)} | ${x.task.replace(/\|/g,'/')} | ${x.fixes} | ${x.mins??'—'} | ${x.q} | ${x.expl} | ${(x.model||'').replace(/\|/g,'/')} | ${(x.note||'').replace(/\|/g,'/')} |`).join('\n');
+    try{navigator.clipboard.writeText(out).then(()=>toast('הועתק ✓'),()=>toast('סמן והעתק ידנית'))}catch(err){toast('סמן והעתק ידנית')}};
+  const viewArena=()=>{const A=S.log.filter(x=>x.arena);
+    TASKS.forEach(t=>{if(TOOLS.every(([k])=>A.some(x=>x.arena===t.id&&x.tool===k)))award('arena-'+t.id,25)});
+    if(TASKS.every(t=>S.done['arena-'+t.id])){if(award('arenaAll',50))updateXP()}
+    const cell=(tk,tl)=>{const r=A.filter(x=>x.arena===tk&&x.tool===tl).sort((a,b)=>b.ts-a.ts)[0];return r?`<b>איכות ${r.q}</b><br><small>${r.fixes} תיקונים · ${r.mins??'—'} דק׳ · מסביר: ${EXPL[r.expl]}</small>`:'<span class="na">עוד לא</span>'};
+    return `<p class="lab-sub">השוואה: הריצה האחרונה של כל משימה בכל כלי</p><div class="scroll"><table class="stack mx"><thead><tr><th>משימה</th>${TOOLS.map(t=>`<th>${t[1]}</th>`).join('')}</tr></thead><tbody>${TASKS.map(t=>`<tr><td><b>${esc(t.t)}</b></td>${TOOLS.map(([k])=>`<td>${cell(t.id,k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+     ${A.length?`<p class="lab-sub">כל הרשומות ביומן הזירה (${A.length})</p>${table(A)}<div class="row"><button class="btn ghost" data-md>העתק כטבלת Markdown</button></div>`:'<p class="miss">עוד אין רשומות. הרץ משימה מהזירה באחד הכלים, ומלא את הטופס למעלה.</p>'}`};
+  const viewSummit=()=>{const L=S.log,s=statsOf(L),hasS=L.some(x=>x.sample);
+    if(!L.length)return `<p class="miss">היומן ריק. הוסף את המשימה הראשונה שלך, או <button class="btn ghost" data-sample style="min-height:36px;padding:4px 12px">הצג נתוני דוגמה</button> כדי לראות איך הגרפים נראים.</p>`;
+    const weeks=[...new Set(L.map(x=>weekStart(x.ts)))].sort((a,b)=>a-b);
+    const ws=weeks.map(wk=>{const W_=L.filter(x=>weekStart(x.ts)===wk);return {wk,s:statsOf(W_)}});
+    const mk=(key,fmt)=>ws.map(({wk,s})=>({x:ddmm(wk),v:s[key],tip:`שבוע ${ddmm(wk)}: ${fmt(s[key])} · ${s.n} משימות`}));
+    const tools=TOOLS.map(([k,n])=>({k,n,s:statsOf(L.filter(x=>x.tool===k))})).filter(t=>t.s.n);
+    const few=weeks.length<2?'<p class="miss">כדי לראות מגמה צריך רשומות משבועיים לפחות. עד אז הגרפים מראים נקודה אחת.</p>':'';
+    return `${hasS?'<p class="draft" style="margin:0 0 12px">מוצגים כאן נתוני דוגמה. <button class="btn ghost" data-unsample style="min-height:34px;padding:3px 12px">מחק את נתוני הדוגמה</button></p>':''}
+     <div class="tiles"><div class="tile"><small>משימות ביומן</small><b>${s.n}</b></div><div class="tile"><small>הצלחה בסבב הראשון<br>(תיקון אחד לכל היותר)</small><b>${pct(s.first)}</b></div><div class="tile"><small>הדקות שלך,<br>ממוצע למשימה</small><b>${num(s.mins)}</b></div><div class="tile"><small>מסביר כל שורה<br>וכל טענה</small><b>${pct(s.expl)}</b></div></div>
+     <p class="lab-sub">המגמה, שבוע אחרי שבוע</p>${few}
+     <div class="charts">${lineChart('הצלחה בסבב הראשון',mk('first',pct),{max:1,fmt:pct,note:'למעלה זה טוב'})}${lineChart('הדקות שלך למשימה',mk('mins',num),{fmt:v=>String(Math.round(v)),note:'למטה זה טוב'})}${lineChart('מסביר כל שורה וכל טענה',mk('expl',pct),{max:1,fmt:pct,note:'היעד: 100%'})}</div>
+     <p class="lab-sub">לפי כלי</p>
+     <div class="charts">${barChart('איכות ממוצעת (1 עד 5)',tools.map(t=>({label:t.n,v:t.s.q,tip:`${t.n}: איכות ${num(t.s.q)} · ${t.s.n} משימות`})),{max:5,fmt:num})}${barChart('הצלחה בסבב הראשון',tools.map(t=>({label:t.n,v:t.s.first,tip:`${t.n}: ${pct(t.s.first)} · ${t.s.n} משימות`})),{max:1,fmt:pct})}</div>
+     <details class="lab-sol" style="margin-top:12px"><summary>כל הרשומות (${L.length})</summary>${table(L)}</details>
+     <div class="row" style="margin-top:12px"><button class="btn ghost" data-md>העתק כטבלת Markdown</button>${hasS?'':'<button class="btn ghost" data-sample>הוסף נתוני דוגמה</button>'}</div>`};
+  const view=()=>{$('[data-view]',el).innerHTML=arena?viewArena():viewSummit()};
+  f.addEventListener('submit',e=>{e.preventDefault();
+    if(!tool){toast('בחר כלי');return}
+    const task=arena?TASKS.find(t=>t.id===val('arena')).t:val('task').trim();
+    if(!task){toast('כתוב משפט קצר על המשימה');$('[data-j="task"]',f).focus();return}
+    S.log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),tool,task,kind:arena?'זירה':val('kind'),arena:arena?val('arena'):null,fixes:Math.max(0,+val('fixes')||0),mins:val('mins')===''?null:Math.max(0,+val('mins')),q:+val('q'),expl:val('expl'),model:val('model').trim(),note:val('note').trim()});
+    save();toast('נוסף ליומן ✓');award('log1',10);if(S.log.filter(x=>!x.sample).length>=10)award('log10',20);
+    ['note','mins','model'].forEach(k=>$(`[data-j="${k}"]`,f).value='');$('[data-j="fixes"]',f).value='0';if(!arena)$('[data-j="task"]',f).value='';
+    view()});
+  el.addEventListener('click',e=>{const t=e.target.closest('[data-jt]');if(t){tool=t.dataset.jt;$$('[data-jt]',el).forEach(x=>x.classList.toggle('on',x===t));return}
+    const d=e.target.closest('[data-del]');if(d){S.log=S.log.filter(x=>x.id!==d.dataset.del);save();view();return}
+    if(e.target.closest('[data-md]')){md();return}
+    if(e.target.closest('[data-sample]')){S.log.push(...sampleLog());save();view();return}
+    if(e.target.closest('[data-unsample]')){S.log=S.log.filter(x=>!x.sample);save();view()}});
+  view();
+};
+
+/* ---------- interactive lab: fixed or task? ---------- */
+const SPLIT=[['אני מהנדס backend בצוות התשלומים. עובדים ב-Python 3.12 וב-FastAPI.',1,'נכון לכל PR שתכתוב בצוות הזה.'],
+ ['כתוב תיאור PR ל-diff שמודבק למטה.',0,'זו הבקשה של היום. בפעם הבאה ה-diff יהיה אחר.'],
+ ['תיאורי PR אצלנו בפורמט: מה, למה, איך נבדק, סיכונים.',1,'פורמט של הצוות, שחוזר בכל PR.'],
+ ['השינוי מוסיף ניסיון חוזר (retry) לתשלומים שנכשלו.',0,'תיאור של השינוי הספציפי הזה.'],
+ ['עד 200 מילה, כי הסוקרים קוראים מהטלפון.',1,'אילוץ קבוע, עם הסיבה שלו.'],
+ ['ציין במיוחד את ה-migration החדש של טבלת payments.',0,'רלוונטי רק ל-PR הזה.'],
+ ['כתוב בעברית, ומונחים טכניים באנגלית.',1,'העדפה קבועה שחלה על כל תשובה.'],
+ ['[כאן מודבק ה-diff]',0,'כל PR מגיע עם diff משלו.']];
+const words=s=>s.split(/\s+/).filter(Boolean).length;
+W.splitlab=el=>{
+  const st=S.split;let tool=st.tool||'claude';
+  const answered=()=>SPLIT.every((_,i)=>st[i]!=null);
+  const draw=()=>{
+    const full=SPLIT.map(s=>s[0]).join(' ');
+    const fixed=SPLIT.filter(s=>s[1]).map(s=>s[0]),task=SPLIT.filter(s=>!s[1]).map(s=>s[0]);
+    const ok=SPLIT.filter((s,i)=>st[i]===s[1]).length;
+    el.innerHTML=`<div class="lab"><div class="lab-h"><span class="lab-tag">תרגיל מעשי · כ-15 דקות · 25 XP</span><h3>קבוע או משימה?</h3><p>הנה בקשה לכתיבת תיאור PR, כמו שרוב האנשים כותבים אותה מחדש בכל פעם. לכל משפט, החלט: האם הוא נכון <b>לכל</b> PR (קבוע), או רק <b>ל-PR הזה</b> (משימה)?</p></div>
+     <p class="lab-sub">הבקשה המלאה, כמו שהיא נכתבת היום <small>(${words(full)} מילים)</small></p>${pbox(full)}
+     <p class="lab-sub">שלב 1: מיין את המשפטים</p>
+     <div class="sl">${SPLIT.map((s,i)=>{const a=st[i];return `<div class="sl-row"><p>${mix(s[0])}</p><div class="row"><button class="btn ghost${a===1?' on':''}" data-sv="${i}:1" ${a!=null?'disabled':''}>קבוע</button><button class="btn ghost${a===0?' on':''}" data-sv="${i}:0" ${a!=null?'disabled':''}>משימה</button></div>${a!=null?`<p class="fb ${a===s[1]?'ok':'bad'}">${a===s[1]?'נכון.':'לא בדיוק: '+(s[1]?'קבוע.':'משימה.')} ${mix(s[2])}</p>`:''}</div>`}).join('')}</div>
+     ${answered()?`<p class="qscore">${ok} מתוך ${SPLIT.length} נכונות</p>
+     <p class="lab-sub">שלב 2: ככה זה נראה אחרי הפיצול</p>
+     <div class="chips" style="margin:0 0 8px">${TOOLS.map(t=>`<button class="chip${t[0]===tool?' on':''}" data-st="${t[0]}">${t[1]}</button>`).join('')}</div>
+     <div class="b-wrap"><div><h4 class="h4">פעם אחת, להוראות הקבועות<small class="loc">${mix(LOC[tool][1])}</small></h4>${pbox(fixed.join('\n'))}</div>
+     <div><h4 class="h4">מה שתכתוב מעכשיו בכל PR<small class="loc">${words(task.join(' '))} מילים, במקום ${words(full)}</small></h4>${pbox(task.join(' '))}</div></div>
+     <p class="lab-sub">שלב 3: שבוע אחרי, PR חדש</p>
+     <p>זה כל מה שתצטרך לכתוב. הסטאק, הפורמט, האורך והשפה כבר בהוראות:</p>
+     ${pbox('כתוב תיאור PR ל-diff שמודבק למטה. השינוי מתקן עיגול של סכומים במטבע זר. [כאן מודבק ה-diff]')}
+     <p class="lab-sub">שלב 4: בכלי שלך</p>
+     <ol class="clean"><li>העתק את הבלוק "פעם אחת" אל ${mix(LOC[tool][1])}.</li><li>פתח שיחה חדשה, והדבק רק את הפרומפט הקצר משלב 3, עם diff אמיתי שלך.</li><li>אם התיאור חוזר בפורמט של הצוות, בעברית ובפחות מ-200 מילה, ההוראות עובדות.</li></ol>
+     <label class="chk"><input type="checkbox" data-done ${st.done?'checked':''}>עשיתי את זה בכלי שלי</label>`:''}
+     </div>`};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b){const [i,v]=b.dataset.sv.split(':').map(Number);st[i]=v;save();draw();if(answered())award('split-sort',15);return}
+    const t=e.target.closest('[data-st]');if(t){tool=st.tool=t.dataset.st;save();draw()}});
+  el.addEventListener('change',e=>{if(e.target.matches('[data-done]')){st.done=e.target.checked;save();if(st.done)award('lab-core-1',25)}});
+  draw();
+};
+
+/* ---------- source tally (core-3 lab) ---------- */
+const CATS=['תקין','ישן מדי','לא אומר את מה שנטען','משני או שיווקי'];
+W.tally=el=>{
+  const st=S.tally;['r1','r2'].forEach(r=>st[r]=st[r]||Array.from({length:5},()=>({t:'',c:''})));
+  const cnt=r=>{const a=st[r].filter(x=>x.c!=='');return {n:a.length,ok:a.filter(x=>x.c==='0').length}};
+  const round=(r,title)=>`<p class="lab-sub">${title}</p><div class="scroll"><table class="stack tl-t"><thead><tr><th>#</th><th>הטענה, בקיצור</th><th>מה מצאת במקור</th></tr></thead><tbody>${st[r].map((x,i)=>`<tr><td>${i+1}</td><td><input type="text" dir="rtl" data-r="${r}" data-i="${i}" data-k="t" value="${esc(x.t)}" aria-label="טענה ${i+1}"></td><td><select data-r="${r}" data-i="${i}" data-k="c" aria-label="סיווג ${i+1}"><option value="">—</option>${CATS.map((c,j)=>`<option value="${j}"${x.c===String(j)?' selected':''}>${c}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;
+  const sum=()=>{const a=cnt('r1'),b=cnt('r2');let m='';
+    if(a.n)m+=`סבב 1: ${a.ok} תקינים מתוך ${a.n}. `;if(b.n)m+=`סבב 2: ${b.ok} תקינים מתוך ${b.n}. `;
+    if(a.n>=3&&b.n>=3){const ra=a.ok/a.n,rb=b.ok/b.n;m+=rb>ra?'הפרומפט המדויק שיפר את המקורות.':rb===ra?'אין הבדל. בדוק אם הכלי באמת הגביל את המקורות.':'דווקא ירד. שווה לבדוק מה השתנה בתשובה.';award('tally',20)}
+    $('[data-sum]',el).textContent=m||'מלא לפחות 3 שורות בכל סבב כדי לראות השוואה.'};
+  el.innerHTML=round('r1','סבב 1: השאלה הפשוטה')+round('r2','סבב 2: השאלה עם הגבלת מקורות')+'<p class="fb" style="background:var(--panel)" data-sum></p>';
+  el.addEventListener('input',e=>{const x=e.target;if(!x.dataset.r)return;st[x.dataset.r][+x.dataset.i][x.dataset.k]=x.value;save();sum()});
+  sum();
+};
+
+/* ---------- summit: same ticket, two developers ---------- */
+const DUEL={ticket:'הוסף הגבלת קצב (rate limiting) לנתיב POST /login בשירות Node/Express: עד 5 ניסיונות בדקה לכל כתובת IP, ומעבר לזה תשובה עם קוד 429.',
+ a:[['בקשה אחת, בלי הקשר','"תוסיף הגבלת קצב ללוגין"','הכלי מתקין ספרייה חדשה, ומגביל את כל ה-API ל-100 בקשות בדקה.'],
+  ['תיקון ראשון','"לא, רק ללוגין, 5 בדקה"','הכלי משנה, אבל טסט קיים של ה-middleware נשבר.'],
+  ['תיקון שני','"יש טסט שנכשל, תתקן"','הכלי "מתקן" את הטסט כך שיעבור. אף אחד לא שם לב.'],
+  ['"נראה טוב"','פותח PR בלי לקרוא את ה-diff עד הסוף','בביקורת מתגלה שהספירה נשמרת בזיכרון של כל עותק של השירות בנפרד. בפרודקשן רצים 3 עותקים, כך שבפועל המגבלה היא 15 ולא 5. אין טסט לקוד 429, והטסט שנשבר הוסתר.']],
+ b:[['חקירה, בכלי שרואה את הריפו','ב-Claude Code במצב plan, או ב-Copilot במצב Ask: "קרא את הנתיב של login ואת התיקייה src/middleware. איך המערכת רצה בפרודקשן: כמה עותקים של השירות רצים במקביל, והאם יש Redis? אל תשנה כלום."','מגלה ש-3 עותקים של השירות רצים במקביל, ושיש Redis. ההחלטה החשובה ביותר נלקחה לפני שנכתבה שורת קוד.'],
+  ['בדיקה עדכנית, בכלי עם מקורות','ב-Perplexity: "הגבלת קצב ב-Express, כשכמה עותקים של השירות חולקים Redis אחד: מה הדרך המומלצת היום? רק דוקומנטציה רשמית מ-12 החודשים האחרונים."','מוצא דרך שמשתמשת ב-Redis הקיים בלי ספרייה חדשה, ופותח את הדוקומנטציה כדי לוודא שהיא באמת אומרת את זה.'],
+  ['תוכנית, ועריכה שלה','"תכנן הגבלה לפי כתובת IP, רק לנתיב POST /login: עד 5 בקשות בדקה, עם ספירה ב-Redis, ותשובה עם קוד 429 והכותרת Retry-After. פרט אילו קבצים וטסטים."','עורך את התוכנית ומוסיף: "בלי ספרייה חדשה. השתמש בחיבור ל-Redis שכבר קיים."'],
+  ['טסטים קודם','"כתוב קודם טסטים שנכשלים: 5 בקשות עוברות, השישית מקבלת 429 עם Retry-After, כתובות IP שונות נספרות בנפרד, והספירה מתאפסת אחרי דקה. הרץ אותם והראה שהם נכשלים."','רואה 3 טסטים אדומים ואחד ירוק (5 בקשות עוברות גם בלי הגבלה). עכשיו יש הגדרה מדויקת של "גמור".'],
+  ['מימוש עם ראיה','"בצע עד שכל הטסטים עוברים. הראה את הפלט של npm test. אל תשנה טסטים קיימים."','כל הטסטים עוברים, כולל הישנים. הפלט מול העיניים.'],
+  ['ביקורת בכלי אחר','מדביק את ה-diff ואת התוכנית בכלי אחר, או בסוכן-משנה במודל אחר: "בדוק את השינוי מול התוכנית. רק פערים בנכונות."','המבקר מוצא: כל הבקשות עוברות דרך מאזן עומסים, ולכן כולן נראות כאילו הגיעו מאותה כתובת IP. מגדירים ב-Express את trust proxy כדי לקרוא את הכתובת האמיתית, ומוסיפים טסט.'],
+  ['לוודא שהוא מבין','"תבחן אותי על השינוי הזה לפני שאני פותח PR."','עונה על 5 שאלות. פותח PR עם פלט הטסטים, ורשימה של מה נבדק ומה לא.']],
+ ra:'בתרחיש: כשעתיים וחצי, שני סבבי ביקורת, באג בפרודקשן שנמצא רק בביקורת, וטסט שהוסתר. המפתח לא יכול להסביר למה נבחרה הספרייה.',
+ rb:'בתרחיש: כשעה, שלושה כלים שכל אחד עשה את מה שהוא בנוי לו, PR שעובר בסבב אחד, באג אמיתי (מאזן העומסים מסתיר את כתובת ה-IP) שנמצא לפני הביקורת, והמפתח יכול להסביר כל שורה.'};
+W.duel=el=>{
+  let n=0;const max=Math.max(DUEL.a.length,DUEL.b.length);
+  const col=(arr,cls)=>arr.slice(0,n).map((x,i)=>`<li class="${cls}"><b>${i+1}. ${esc(x[0])}</b><span class="dp">${mix(x[1])}</span><span>${mix(x[2])}</span></li>`).join('');
+  const draw=()=>{const end=n>=max;
+    el.innerHTML=`<p class="duel-t"><b>הכרטיס:</b> ${mix(DUEL.ticket)}</p><p class="miss" style="margin-top:0">תרחיש להמחשה, מבוסס על דפוסים נפוצים. לשני המפתחים יש גישה לאותם כלים.</p>
+    <div class="duel"><div><h3>מפתח ממוצע</h3><ol>${col(DUEL.a,'da')}</ol>${end?`<p class="fb bad">${mix(DUEL.ra)}</p>`:''}</div>
+    <div><h3>מפתח בטופ 1%</h3><ol>${col(DUEL.b,'db')}</ol>${end?`<p class="fb ok">${mix(DUEL.rb)}</p>`:''}</div></div>
+    <div class="row" style="margin-top:12px">${end?'<button class="btn ghost" data-rs>מההתחלה</button>':`<button class="btn" data-nx>${n?'הצעד הבא':'הצג את הצעד הראשון'} (${n}/${max})</button><button class="btn ghost" data-all>הצג הכל</button>`}</div>`};
+  el.addEventListener('click',e=>{if(e.target.closest('[data-nx]'))n++;else if(e.target.closest('[data-all]'))n=max;else if(e.target.closest('[data-rs]'))n=0;else return;draw();if(n>=max)award('duel',15)});
+  draw();
+};
+
+/* ---------- summit: self assessment ---------- */
+const SELF=[
+ ['איך אתה בוחר כלי למשימה?',['תמיד אותו כלי','עובר לכלי אחר כשהראשון נכשל','לפי איפה העבודה חיה ומה ייחשב ראיה, ולפעמים מבקר בכלי אחר'],'core-0'],
+ ['איך אתה מתחיל משימה לא טריוויאלית?',['כותב "תעשה X" ומתחיל','לפעמים מבקש תוכנית, כשנזכר','חקירה ותוכנית (או ראיון ו-SPEC), ומאשר תוכנית לפני שנכתב קוד'],'core-4'],
+ ['איפה חיות ההוראות הקבועות שלך?',['אין לי, אני כותב הכל מחדש','בכלי אחד','בכל כלי שאני עובד איתו, קצרות, ועוברות בין כלים (או קובץ משותף)'],'core-1'],
+ ['מה קורה כשהכלי אומר "סיימתי"?',['מאמין וממשיך','בודק בעצמי אחר כך','הבדיקה מוגדרת מראש, ואני מבקש לראות פלט או מקור'],'core-3'],
+ ['איך אתה מנהל את ההקשר?',['שיחה אחת ארוכה לכל היום','שיחה חדשה לפעמים','שיחה חדשה לכל נושא, חקירות בנפרד, ואחרי שני תיקונים כושלים מתחיל נקי'],'core-2'],
+ ['מה קורה כשהכלי טועה באותו דבר פעמיים?',['מתקן שוב','לפעמים מוסיף שורה להוראות','הטעות הופכת לכלל בהוראות הקבועות, ובכלי קוד גם לבדיקה אוטומטית'],'core-2'],
+ ['כמה מהתוצר אתה יכול להסביר?',['מאשר דברים שלא קראתי עד הסוף','קורא, אבל לא תמיד מבין הכל','לא מכניס שורה או טענה שאני לא יכול להסביר, ומשתמש בכלי כדי ללמוד'],'core-4'],
+ ['האם אתה מודד את השימוש שלך?',['לא','שם לב לפעמים','יומן קבוע: תיקונים, דקות, והאם אני מסביר הכל'],'summit']];
+W.selfcheck=el=>{
+  el.innerHTML=`<div class="self">${SELF.map((q,i)=>`<fieldset class="sq"><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="so"><input type="radio" name="sq${i}" value="${j}" ${S.self[i]===j?'checked':''}><span><b>${j}</b> ${mix(o)}</span></label>`).join('')}</fieldset>`).join('')}</div><div class="box self-res" data-r aria-live="polite"></div>`;
+  const R=$('[data-r]',el);
+  const draw=()=>{const ans=SELF.map((_,i)=>S.self[i]);const a=ans.filter(v=>v!=null).length;
+    if(a<SELF.length){R.innerHTML=`<p style="margin:0">ענית על ${a} מתוך ${SELF.length}. ענה בכנות: התוצאה נועדה לך, לא למישהו אחר.</p>`;return}
+    const sc=ans.reduce((s,v)=>s+v,0),max=SELF.length*2;
+    const lvl=sc<=5?['מתחיל','אתה משתמש בכלים כמו בצ\'אט. התחל מהליבה, תחנות 1 עד 3.']:sc<=10?['מתרגל','יש לך את הבסיס. ההבדל הבא יגיע מאימות ומהוראות קבועות.']:sc<=13?['מתקדם','אתה עובד טוב. מה שנשאר זה להפוך את ההרגלים למערכת, ולמדוד.']:['מתקדם מאוד','ההרגלים שלך כבר ברמה של הטופ. רק פרויקט הגמר למטה מוכיח את זה בעבודה.'];
+    const weak=SELF.map((q,i)=>[ans[i],i]).filter(x=>x[0]<2).sort((x,y)=>x[0]-y[0]).slice(0,3);
+    R.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="big">${sc}/${max}</div><b>${lvl[0]}</b></div><p style="margin:0;max-width:46ch">${esc(lvl[1])}</p></div>
+    ${weak.length?`<p class="lab-sub" style="margin-top:14px">הצעד הבא שלך</p><ul class="clean">${weak.map(([v,i])=>{const u=U[UI(SELF[i][2])];return `<li>${esc(SELF[i][0])} → <a href="#${u.id}">${esc(u.t)}</a></li>`}).join('')}</ul>`:''}`;
+    award('selfcheck',20)};
+  el.addEventListener('change',e=>{const m=/^sq(\d+)$/.exec(e.target.name||'');if(!m)return;S.self[+m[1]]=+e.target.value;save();draw()});draw();
+};
+
+/* ---------- summit: capstone rubric ---------- */
+const RUB=[
+ ['בחרת כלי לכל שלב (מחקר, קוד, ביקורת), ונימקת לפי איפה העבודה חיה',10],
+ ['הוראות קבועות קצרות בשני כלים לפחות, או קובץ משותף שבדקת בשניהם',10],
+ ['מחקר עם לפחות 3 מקורות שפתחת ובדקת שהם תומכים בטענה',10],
+ ['SPEC או תוכנית שנכתבו לפני הקוד, עם הגדרה של "גמור"',10],
+ ['טסטים שנכשלו לפני המימוש (שמרת את הפלט האדום)',15],
+ ['ביקורת בכלי אחר או במודל אחר, וכל ממצא טופל או נדחה עם נימוק',15],
+ ['יומן של שבוע לפחות, עם 10 משימות ומעלה',10],
+ ['ריצה מתועדת של משימה אחת מהזירה, בשני כלים לפחות',10],
+ ['"תבחן אותי": ענית על 5 שאלות על התוצר בלי להציץ',10]];
+W.rubric=el=>{
+  el.innerHTML=`<div class="rub">${RUB.map((r,i)=>`<label class="chk rub-i"><input type="checkbox" data-r="${i}" ${S.rubric[i]?'checked':''}><span>${mix(r[0])}</span><b>${r[1]}</b></label>`).join('')}</div><div class="row" style="justify-content:space-between;margin-top:12px"><span class="big" data-t></span><span data-m style="font-weight:700"></span></div><div class="meterline" style="margin-top:8px"><i data-b></i></div>`;
+  const draw=()=>{const t=RUB.reduce((s,r,i)=>s+(S.rubric[i]?r[1]:0),0);$('[data-t]',el).textContent=`${t}/100`;$('[data-b]',el).style.width=t+'%';
+    $('[data-m]',el).textContent=t>=80?'עברת את מבחן הטופ 1%':t>=50?'בדרך. מה חסר?':'התחל מבחירת הכלים ומה-SPEC';if(t>=80)award('capstone',60)};
+  el.addEventListener('change',e=>{const i=e.target.dataset.r;if(i==null)return;S.rubric[i]=e.target.checked;save();draw()});draw();
+};
+
+/* ---------- hands-on labs ---------- */
+const LABS={
+'core-0':{t:'מפת הכלים שלך',min:20,goal:'לעבור מ"הכלי שאני רגיל אליו" ל"הכלי שמתאים למשימה", על המשימות האמיתיות שלך.',
+ setup:`| Task | Where the work lives | What counts as evidence | First tool | Why |
+|------|----------------------|-------------------------|------------|-----|
+|      |                      |                         |            |     |`,
+ steps:['רשום 10 משימות אמיתיות שעשית עם AI, או שהיית יכול לעשות, בשבועיים האחרונים.','לכל משימה רשום איפה העבודה חיה (ריפו, רשת, מסמכים, נתונים, אתרים), ומה ייחשב ראיה שהתוצאה נכונה.','לפי שתי התשובות, בחר כלי התחלה לכל משימה. התרגול "איזה כלי?" למעלה עוזר לכייל.','בחר משימה אחת שבה הבחירה לא ברורה, והרץ אותה בשני כלים. זה גם החימום לזירה.','כתוב כלל אצבע במשפט אחד: "אני מתחיל ב-X כש..."'],
+ done:['יש לך טבלה של 10 משימות עם כלי וסיבה לכל אחת.','לפחות פעם אחת בחרת כלי שאינו זה שאתה רגיל אליו, ואתה יכול להסביר למה.','יש לך כלל אצבע כתוב, במילים שלך.'],
+ sol:`דוגמה לשלוש שורות:
+- "למה הטסט נכשל רק ב-CI": ריפו ולוג של CI ← ראיה: הטסט עובר אחרי התיקון ← Copilot או Claude Code.
+- "מה השתנה ב-Python 3.13 שמשפיע עלינו": רשת ← ראיה: release notes רשמיים ← Perplexity, ואז Copilot כדי לבדוק בקוד.
+- "סיכום רבעוני מ-4 קבצי Excel": נתונים ← ראיה: קוד שרץ על הקבצים ← ChatGPT או Claude.
+
+כלל לדוגמה: "קוד בריפו מתחיל בכלי שרואה את הריפו. שאלה על העולם מתחילה בכלי שמראה מקורות. כל השאר: העוזר הכללי שאני הכי רגיל אליו."`},
+'core-1':{t:'קבוע או משימה?',min:15,interactive:true},
+'core-2':{t:'הוראות קבועות שעוברות בין כלים',min:25,pre:'ריפו שמותר לך לעבוד עליו (או פרויקט התרגול cc-lab, שסקריפט ההקמה שלו נמצא בזירה), ולפחות שניים מהכלים.',goal:'לכתוב הוראות קבועות פעם אחת, לבדוק ששני כלים קוראים אותן, ולקצץ אותן לשורות שמשנות התנהגות.',
+ setup:`# AGENTS.md (read by Copilot and Codex; Copilot also reads CLAUDE.md)
+# Commands
+- Test all: npm test
+- Test one file: node --test price.test.js
+
+# Conventions
+- Money is integer cents, never floats
+- Invalid input throws RangeError
+
+# Rules
+- Never change a test to make it pass. Fix the code, or ask.`,
+ steps:['צור קובץ AGENTS.md בשורש הריפו (התחל מהדוגמה; קבצים בריפו נהוג לכתוב באנגלית) והתאם לפרויקט שלך.','אם אתה עובד עם Claude Code, צור CLAUDE.md קצר עם אותם כללים.','בכל כלי: שיחה חדשה, ושאל שאלה שהתשובה עליה נמצאת רק בקובץ, למשל "איך מריצים כאן טסט בודד?"','אם כלי לא ענה מתוך הקובץ: בדוק שהוא תומך בקובץ הזה ושההגדרה מופעלת. רשום מה גילית.','עבור על כל שורה ושאל "אם אמחק אותה, הכלי יטעה?". מחק את מה שלא.','בסימולטור למעלה, נסה להגיע ל-90% ואז לנקות. רשום מה מילא הכי מהר.'],
+ done:['לפחות שני כלים ענו נכון מתוך ההוראות.','הקובץ קצר, וכל שורה בו עוברת את מבחן המחיקה.','אתה יודע איזה קובץ כל כלי קורא אצלך, ולא רק מה כתוב בדוקומנטציה.'],
+ sol:`מה בדרך כלל מגלים:
+- כלי אחד קרא את הקובץ מיד, ובאחר היה צריך להפעיל הגדרה או לשים את הקובץ במקום אחר.
+- השורות שהכי משנות התנהגות הן פקודות ומוקשים, לא עקרונות כלליים.
+- אחרי הקיצוץ נשארות 8 עד 15 שורות בפרויקט קטן. זה מספיק.`},
+'core-3':{t:'ביקורת מקורות: האם הציטוטים באמת תומכים?',min:25,goal:'בתחנה ראית שמקור שקיים הוא לא בהכרח מקור שתומך. כאן תבדוק את זה על תשובה אמיתית, ותראה בעיניים כמה פרומפט מדויק יותר משנה את איכות המקורות.',
+ pre:'Perplexity, או Claude או ChatGPT עם חיפוש. השאלה בתרגיל פשוטה בכוונה: יש לה מקור רשמי אחד וברור, ולכן קל לבדוק כל ציטוט.',
+ setup:`סבב 1 (השאלה הפשוטה):
+באיזו גרסת Python כדאי להתחיל פרויקט חדש היום, ועד מתי היא תקבל עדכוני אבטחה?
+
+סבב 2 (אותה שאלה, עם הגבלת מקורות):
+באיזו גרסת Python כדאי להתחיל פרויקט חדש היום, ועד מתי היא תקבל עדכוני אבטחה?
+השתמש רק במקורות רשמיים של Python (python.org או devguide.python.org).
+לכל טענה צטט את המשפט המדויק מהמקור, וציין את התאריך שלו.`,
+ steps:['שאל את השאלה של סבב 1 בשרשור חדש.','בחר עד 5 טענות מהתשובה שיש לידן ציטוט, למשל "גרסה X היא האחרונה" או "התמיכה בה נמשכת עד שנה Y".','לכל טענה, פתח את המקור וחפש בו את המשפט. סווג בטבלה למטה: תקין, ישן מדי, לא אומר את מה שנטען, או משני או שיווקי.','פתח שרשור חדש ושאל את השאלה של סבב 2.','סווג שוב עד 5 טענות, בטבלה של סבב 2. ההשוואה תופיע מתחת לטבלאות.'],
+ done:['מילאת לפחות 3 שורות בכל סבב.','אתה יכול להצביע על ציטוט אחד שלא אמר בדיוק את מה שנטען, או להסביר למה לא היה כזה.','אתה יודע איזה חלק בפרומפט של סבב 2 שיפר הכי הרבה.'],
+ extra:'tally',
+ sol:`איך בודקים מהר: בדף devguide.python.org/versions יש טבלה של כל הגרסאות, עם הסטטוס ותאריך סוף התמיכה של כל אחת. כל טענה בתשובה אפשר להשוות לשורה בטבלה הזו.
+
+מה בדרך כלל רואים בסבב 1: חלק מהמקורות הם בלוגים או מדריכים משנים קודמות, ולכן "הגרסה האחרונה" שלהם כבר לא האחרונה. לפעמים יש מקור רשמי שמצוטט נכון, אבל לטענה קרובה ולא לטענה עצמה.
+
+מה בדרך כלל משתנה בסבב 2: פחות מקורות, אבל רשמיים, והציטוט המדויק הופך את הבדיקה לחיפוש של עשר שניות בדף.`},
+'core-4':{t:'כותב בכלי אחד, מבקר בכלי אחר',min:40,pre:'משימת קוד קטנה בריפו שלך או ב-cc-lab (ההקמה בזירה), וגישה לשני כלים (או לשני מודלים באותו כלי).',goal:'לעבור את כל הזרימה עם ראיה בסוף, ולראות מה מבקר בהקשר אחר מוצא.',
+ steps:['חקור ותכנן בכלי הקוד שלך (Claude Code במצב plan, או /plan ב-Copilot CLI). אל תיתן לו לשנות קבצים עדיין.','כתוב את התוכנית בקובץ PLAN.md, עם הגדרה של "גמור" כטסטים.','בצע, ובקש פלט טסטים מלא.','הרץ git diff, והעתק את ה-diff ואת PLAN.md לכלי השני (או לסוכן-משנה במודל אחר), עם פרומפט המבקר מהתחנה.','לכל ממצא: תקן או דחה, ורשום למה.','בקש מאחד הכלים: "תבחן אותי על השינוי הזה: 5 שאלות, אחת בכל פעם, הקשה בסוף." ענה בלי להציץ.'],
+ done:['פלט הטסטים הסופי מול העיניים.','המבקר מצא לפחות ממצא אחד, או הסביר במפורש מה בדק ולמה אין.','לכל ממצא יש החלטה ונימוק.','ענית על 5 השאלות.'],
+ sol:`מה שווה לשים לב אליו:
+- מבקר בכלי אחר, או במודל אחר, מוצא לעתים קרובות מקרי קצה שהכותב "היה בטוח" שכוסו.
+- אם המבקר החזיר רשימה ארוכה של הערות סגנון, הפרומפט לא היה מספיק חד: "רק פערים בנכונות ובאבטחה".
+- השאלה ב"תבחן אותי" שהכי קשה לך לענות עליה מסמנת את החלק בקוד שכדאי לך לקרוא שוב.`},
+'t-claude':{t:'Project ו-skill בעשרים דקות',min:20,goal:'להרגיש את שני הפיצ\'רים שהכי משנים עבודה יומיומית ב-Claude, לפני שעוברים למדריך המלא.',
+ steps:['צור Project לנושא שאתה עובד עליו, עם 2 עד 3 קבצים ועם הוראות הפרויקט מהדוגמה למעלה.','שאל 3 שאלות. בדוק שהתשובות מציינות קובץ, ושלפחות פעם אחת Claude אמר שמשהו לא נמצא בקבצים.','בצע משימה שחוזרת אצלך (למשל תיאור PR) עד שהתוצאה טובה.','בקש: "תהפוך את מה שעשינו עכשיו ל-skill." ושמור אותו.','בשיחה חדשה, בקש את אותה משימה ובדוק שה-skill נטען.'],
+ done:['התשובות ב-Project מציינות קבצים.','יש לך skill שעובד בשיחה חדשה.'],
+ sol:`אם Claude עונה בביטחון בלי לציין קובץ: חזק את ההוראה, או שאל "מאיזה קובץ זה?".
+אם ה-skill לא נטען בשיחה החדשה: בדוק שהתיאור שלו מתאר בבירור מתי להשתמש בו, ונסה לבקש את המשימה במילים דומות לתיאור.
+השלב הבא בעבודה עם קוד: Claude Code על פרויקט התרגול cc-lab מהזירה.`},
+'t-chatgpt':{t:'Project עם זיכרון נפרד, ומחקר אחד',min:25,goal:'להשתמש ב-ChatGPT כסביבת עבודה לנושא, ולא רק כחלון שיחה, ולבדוק את המקורות של Deep research.',
+ steps:['הגדר Custom instructions קצרות (התחל מהדוגמה למעלה).','צור Project לנושא מתמשך. אם האפשרות זמינה, בחר זיכרון של הפרויקט בלבד. הוסף קבצים והוראות.','שאל 3 שאלות. בדוק שהוראות הפרויקט באמת גוברות, למשל שפה או פורמט שונים מההוראות הכלליות.','הרץ Deep research על שאלה אחת בנושא.','בדוק 3 מקורות מהדוח, כמו בתרגיל של תחנת האימות.'],
+ done:['ההוראות של ה-Project משפיעות על התשובות בתוכו.','בדקת 3 מקורות ואתה יודע כמה מהם תמכו בטענה.'],
+ sol:`אם הוראות הפרויקט לא נראות כגוברות: בדוק שאתה בשיחה בתוך הפרויקט ולא בשיחה כללית, ושההוראות לא סותרות את עצמן.
+אם הזיכרון מביא הנחה ישנה: תקן אותה בשיחה ("זה כבר לא נכון"), או מחק את הפריט בהגדרות הזיכרון.`},
+'t-copilot':{t:'ריפו מוכן ל-Copilot',min:30,pre:'ריפו ב-VS Code עם GitHub Copilot פעיל (פרויקט התרגול cc-lab מהזירה מתאים).',goal:'להפוך את ההוראות, התבניות והבדיקה לקבצים בריפו, ולראות את מצב agent עובד מולם.',
+ steps:['צור .github/copilot-instructions.md מהדוגמה למעלה, והתאם לפרויקט.','צור .github/instructions/tests.instructions.md עם applyTo לקבצי הטסט.','צור .github/prompts/add-tests.prompt.md, והפעל אותו על פונקציה אחת.','במצב agent, בקש לתקן טסט נכשל ולהריץ npm test בטרמינל. אשר רק פקודות שאתה מבין.','שאל בצ\'אט "איך מריצים כאן קובץ טסט בודד?" ובדוק שהתשובה מגיעה מקובץ ההוראות.','רשות: ב-Copilot CLI הרץ /review על השינוי.'],
+ done:['שלושת הקבצים בריפו, ב-git.','ה-prompt file עובד, והטסטים החדשים עומדים בכללים מקובץ ההוראות של הטסטים.','מצב agent תיקן את הטסט והראה פלט.'],
+ sol:`אם ההוראות לא נטענות: בדוק שהקובץ נמצא בדיוק ב-.github/copilot-instructions.md, ושההגדרה לשימוש בקבצי הוראות מופעלת. בתשובה בצ'אט אפשר לראות אילו קבצים שימשו כהפניות.
+אם applyTo לא תופס: בדוק את התבנית (למשל "**/*.test.js"), ושהקובץ שאתה עובד עליו באמת מתאים לה.`},
+'t-perplexity':{t:'Project מחקרי עם גבולות',min:25,goal:'להגדיר פעם אחת איך נראה מחקר טוב, ולראות את ההבדל בין Search ל-Research על אותה שאלה.',
+ steps:['צור Project עם ההוראות מהדוגמה למעלה, והתאם לנושא שלך.','שאל שאלה אחת ב-Search, ואת אותה שאלה ב-Research, בשני שרשורים.','השווה: כמה מקורות, כמה מהם רשמיים, ומה היה בדוח שלא היה בתשובה המהירה.','בדוק 3 ציטוטים מכל אחת מהתשובות.','נסה את אותה שאלה עם מקור Academic בלבד, אם היא מתאימה. רשום מה השתנה.'],
+ done:['יש לך Project עם הוראות שחלות על כל שרשור חדש.','אתה יודע מתי Search מספיק ומתי Research שווה את הזמן.','בדקת 6 ציטוטים.'],
+ sol:`כלל אצבע שרבים מגיעים אליו: Search לשאלה שיש לה תשובה אחת ("מה הגרסה האחרונה"), ‏Research לשאלה שיש לה שיקולים ("מה לבחור, ולמה"), ‏Labs כשהתוצר הוא טבלה או דשבורד שתשתמש בו שוב.`}
+};
+W.lab=el=>{
+  const k=el.dataset.lab,L=LABS[k];if(!L||L.interactive)return;
+  const st=S.labs[k]||(S.labs[k]={});
+  el.innerHTML=`<div class="lab"><div class="lab-h"><span class="lab-tag">תרגיל מעשי · כ-${L.min} דקות · 25 XP</span><h3>${esc(L.t)}</h3><p>${mix(L.goal)}</p></div>
+  ${L.pre?`<div class="lab-pre"><b>לפני שמתחילים:</b> ${mix(L.pre)}</div>`:''}
+  ${L.setup?`<p class="lab-sub">חומר לתרגיל</p>${/[֐-׿]/.test(L.setup.split('\n')[0])?pbox(L.setup):`<div class="code"><button class="copy">העתק</button><pre><code>${esc(L.setup)}</code></pre></div>`}`:''}
+  <p class="lab-sub">השלבים <small data-prog></small></p><ol class="lab-steps">${L.steps.map((s,i)=>`<li><label><input type="checkbox" data-s="${i}" ${st[i]?'checked':''}><span>${mix(s)}</span></label></li>`).join('')}</ol>
+  ${L.extra?`<div data-w="${L.extra}"></div>`:''}
+  <p class="lab-sub">איך תדע שהצלחת</p><ul class="lab-done">${L.done.map(d=>`<li>${mix(d)}</li>`).join('')}</ul>
+  <details class="lab-sol"><summary>פתרון לדוגמה (פתח אחרי שניסית)</summary><pre>${esc(L.sol)}</pre></details></div>`;
+  const prog=()=>{const c=L.steps.filter((_,i)=>st[i]).length;$('[data-prog]',el).textContent=`(${c} מתוך ${L.steps.length})`;if(c===L.steps.length)award('lab-'+k,25)};
+  el.addEventListener('change',e=>{const i=e.target.dataset.s;if(i==null)return;st[i]=e.target.checked;save();prog()});prog();
+  if(L.extra)mountWidgets(el);
+};
+
+/* ---------- copy (delegated) ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('.copy,[data-copy]');if(!b)return;
+  const txt=b.dataset.copy||b.parentElement.querySelector('pre')?.textContent||'';
+  const okf=()=>{const o=b.textContent;b.textContent='הועתק ✓';setTimeout(()=>b.textContent=o,1200)};
+  try{navigator.clipboard.writeText(txt).then(okf,()=>toast('סמן את הטקסט והעתק ידנית'))}catch(err){toast('סמן את הטקסט והעתק ידנית')}});
+
+/* ---------- views & router ---------- */
+const main=$('#main');
+function mountWidgets(root){$$('[data-w]',root).forEach(w=>{if(w.dataset.mounted)return;w.dataset.mounted=1;const f=W[w.dataset.w];if(f)try{f(w)}catch(err){w.textContent='שגיאה בטעינת התרגיל.';console.error(err)}})}
+function homeLevels(){
+  const card=u=>{const i=UI(u.id),d=S.done['u-'+u.id];const n=unitBadge(u,i);
+    return `<a class="lv${d?' done':''}" href="#${u.id}"><span class="n">${d?'✓':n}</span><span><b>${esc(u.t)}</b><span>${mix(u.d)}</span><span>כ-${u.m} דקות${LABS[u.id]?` · תרגיל כ-${LABS[u.id].min} דקות`:''}</span></span></a>`};
+  [['lvls-core','core'],['lvls-tracks','track'],['lvls-arena','arena'],['lvls-summit','summit']].forEach(([id,k])=>{const box=$('#'+id);if(box)box.innerHTML=U.filter(u=>u.k===k).map(card).join('')});
+}
+const KIND={core:'ליבה',track:'מסלול',arena:'זירה',summit:'פסגה'};
+const HOME_HP='רוב מה שהופך מישהו למשתמש מצוין ב-AI לא תלוי בכלי. לומדים את השיטה פעם אחת, ואחר כך רואים איך היא עובדת ב-Claude, ב-ChatGPT, ב-GitHub Copilot וב-Perplexity, מה קורה כשנותנים לכולם את אותה משימה, ואיך מודדים שאתה באמת משתפר.';
+function render(v,first){
+  const i=UI(v);
+  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+  drawRoute(i);
+  if(i>=0){const u=U[i],ci=U.filter(x=>x.k==='core').indexOf(u);
+    $('#hk').textContent=u.k==='core'?`ליבה · תחנה ${ci+1} מתוך 5 · כ-${u.m} דקות`:u.k==='track'?`מסלול · כ-${u.m} דקות · מומלץ אחרי הליבה`:u.k==='arena'?`הזירה · כ-${u.m} דקות, ועוד זמן הרצה`:`הפסגה · כ-${u.m} דקות`;
+    $('#ht').textContent=u.t;$('#hp').textContent=u.d}
+  else if(v==='rosetta'){$('#hk').textContent='כלי עזר';$('#ht').textContent='מילון בין הכלים';$('#hp').textContent='אותו מושג בארבעה שמות: הוראות, ידע, זיכרון, תהליכים חוזרים, סוכנים ואימות. עם חיפוש וסינון.'}
+  else{$('#hk').textContent='קורס אינטראקטיבי · ליבה משותפת · 4 מסלולים · זירה · פסגה';$('#ht').textContent='שיטה אחת, ארבעה כלים';$('#hp').textContent=HOME_HP}
+  const tpl=document.getElementById('v-'+v);main.innerHTML='';
+  if(i>=0){const u=U[i];main.insertAdjacentHTML('beforeend',`<div class="lvhead"><div class="meta"><span>${KIND[u.k]} · ${esc(u.s)}</span><span>קריאה: כ-${u.m} דקות</span>${LABS[u.id]?`<span>תרגיל מעשי: כ-${LABS[u.id].min} דקות</span>`:''}</div></div>`)}
+  main.appendChild(tpl.content.cloneNode(true));
+  if(i>=0){const d=S.done['u-'+v],prev=U[i-1],next=U[i+1];
+    main.insertAdjacentHTML('beforeend',`<div class="finish"><div><h3>${d?'התחנה הושלמה ✓':'סיימת לקרוא ולתרגל?'}</h3><p style="margin:0;color:var(--mute)">${d?'אפשר לחזור לכאן מתי שתרצה.':'סמן את התחנה כהושלמה וקבל 30 XP. התחנה במפה תתמלא.'}</p></div>${d?'':'<button class="btn" data-finish>סיימתי את התחנה</button>'}</div>
+    <div class="pager">${prev?`<a class="btn ghost" href="#${prev.id}" style="text-decoration:none">→ ${esc(prev.s)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next.id}" style="text-decoration:none">${esc(next.s)} ←</a>`:'<a class="btn" href="#rosetta" style="text-decoration:none">למילון בין הכלים ←</a>'}</div>`);
+    const fb=$('[data-finish]',main);if(fb)fb.addEventListener('click',()=>{award('u-'+v,30);render(v,true)})}
+  homeLevels();mountWidgets(main);
+  if(!first)window.scrollTo(0,0);
+}
+function route(first){let h=(location.hash||'#home').slice(1);if(!/^(home|rosetta|core-[0-4]|t-(claude|chatgpt|copilot|perplexity)|arena|summit)$/.test(h))h='home';render(h,first)}
+
+function start(data){
+  const base=FRESH();
+  if(data&&typeof data.xp==='number')S=Object.assign(base,data);
+  else{const l=load();if(l&&typeof l.xp==='number')S=Object.assign(base,l)}
+  if(!Array.isArray(S.log))S.log=[];
+  window.claude?.hot?.snapshot?.(()=>S);
+  updateXP();route(true);window.addEventListener('hashchange',()=>route(false));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body></html>
