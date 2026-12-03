@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="Practical AI: מדריכים אינטראקטיביים לעבודה עם כלי AI, מאת שי אמר" width="100%"></p>
+
 <div dir="rtl">
 
 # Practical AI
@@ -16,7 +18,7 @@
 
 | מדריך | מה יש בו | לקריאה | עודכן לאחרונה |
 |---|---|---|---|
-| **שיטה אחת, ארבעה כלים** | ליבה משותפת בחמש תחנות, מסלול לכל כלי, זירה שבה אותה משימה נבחנת בארבעת הכלים, ופסגת "הטופ 1%" עם יומן שימוש ופרויקט מסכם | [עברית](https://YOUR-USERNAME.github.io/practical-ai/guides/one-method-four-tools/) · [English](https://YOUR-USERNAME.github.io/practical-ai/guides/one-method-four-tools/index.en.html) | נובמבר 2026 |
+| **שיטה אחת, ארבעה כלים** | ליבה משותפת בחמש תחנות, מסלול לכל כלי, זירה שבה אותה משימה נבחנת בארבעת הכלים, ופסגת "הטופ 1%" עם יומן שימוש ופרויקט מסכם | [עברית](https://shai-amar.github.io/practical-ai/guides/one-method-four-tools/) · [English](https://shai-amar.github.io/practical-ai/guides/one-method-four-tools/index.en.html) | נובמבר 2026 |
 
 מדריכים נוספים בדרך.
 
@@ -32,7 +34,7 @@
 אין שלב בנייה. משכפלים את המאגר ופותחים מדריך בדפדפן:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/practical-ai.git
+git clone https://github.com/shai-amar/practical-ai.git
 cd practical-ai
 open guides/one-method-four-tools/index.html
 ```
@@ -47,6 +49,8 @@ practical-ai/
 ├── README.he.md                    # עברית
 ├── LICENSE                         # CC BY 4.0
 ├── .gitignore
+├── assets/
+│   └── banner.png                  # באנר ל-README
 └── guides/
     └── one-method-four-tools/
         ├── index.html              # עברית
@@ -57,7 +61,7 @@ practical-ai/
 
 ## שומרים על עדכניות
 
-כלי AI משתנים כל כמה שבועות, ולכן בכל מדריך מופיע התאריך שבו עודכן לאחרונה. אם מצאתם משהו שהתיישן או שגוי, [פתחו issue](https://github.com/YOUR-USERNAME/practical-ai/issues). כתבו את שם המדריך, מה התיישן, וקישור למקור הרשמי. תיקונים יתקבלו בשמחה.
+כלי AI משתנים כל כמה שבועות, ולכן בכל מדריך מופיע התאריך שבו עודכן לאחרונה. אם מצאתם משהו שהתיישן או שגוי, [פתחו issue](https://github.com/shai-amar/practical-ai/issues). כתבו את שם המדריך, מה התיישן, וקישור למקור הרשמי. תיקונים יתקבלו בשמחה.
 
 ## רישיון
 
@@ -76,7 +80,7 @@ practical-ai/
 
 לדוגמה:
 
-> "שיטה אחת, ארבעה כלים" מאת שי אמר, מתוך [github.com/YOUR-USERNAME/practical-ai](https://github.com/YOUR-USERNAME/practical-ai), ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.he). עובד ותורגם על ידי [השם שלכם].
+> "שיטה אחת, ארבעה כלים" מאת שי אמר, מתוך [github.com/shai-amar/practical-ai](https://github.com/shai-amar/practical-ai), ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.he). עובד ותורגם על ידי שי אמר.
 
 ## הבהרה
 

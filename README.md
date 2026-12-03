@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="Practical AI: interactive guides to working with AI tools, by Shai Amar" width="100%"></p>
+
 # Practical AI
 
 **Hands-on, interactive guides to working with AI tools, in English and Hebrew.**
@@ -45,6 +47,8 @@ practical-ai/
 ├── README.he.md                    # Hebrew
 ├── LICENSE                         # CC BY 4.0
 ├── .gitignore
+├── assets/
+│   └── banner.png                  # README banner
 └── guides/
     └── one-method-four-tools/
         ├── index.html              # Hebrew
@@ -74,7 +78,7 @@ Please include:
 
 For example:
 
-> "One Method, Four Tools" by Shai Amar, from [github.com/shai-amar/practical-ai](https://github.com/shai-amar/practical-ai), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Translated and adapted by [your name].
+> "One Method, Four Tools" by Shai Amar, from [github.com/shai-amar/practical-ai](https://github.com/shai-amar/practical-ai), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Translated and adapted by Shai Amar.
 
 ## Disclaimer
 
