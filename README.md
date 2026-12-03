@@ -14,7 +14,7 @@ Most of what makes someone great with AI has nothing to do with the tool. These 
 
 | Guide | What's inside | Read it | Last updated |
 |---|---|---|---|
-| **One Method, Four Tools** | A shared core in 5 stops, a track for each tool, an arena where the same task meets all four tools, and a "top 1%" summit with a usage journal and a capstone project | [English](https://YOUR-USERNAME.github.io/practical-ai/guides/one-method-four-tools/index.en.html) · [Hebrew](https://YOUR-USERNAME.github.io/practical-ai/guides/one-method-four-tools/) | November 2026 |
+| **One Method, Four Tools** | A shared core in 5 stops, a track for each tool, an arena where the same task meets all four tools, and a "top 1%" summit with a usage journal and a capstone project | [English](https://shai-amar.github.io/practical-ai/guides/one-method-four-tools/index.en.html) · [Hebrew](https://shai-amar.github.io/practical-ai/guides/one-method-four-tools/) | November 2026 |
 
 More guides are on the way.
 
@@ -30,7 +30,7 @@ More guides are on the way.
 There's no build step. Clone the repo and open a guide in your browser:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/practical-ai.git
+git clone https://github.com/shai-amar/practical-ai.git
 cd practical-ai
 open guides/one-method-four-tools/index.en.html
 ```
@@ -55,7 +55,7 @@ Each guide lives in its own folder, with one HTML file per language.
 
 ## Keeping it current
 
-AI tools change every few weeks, so every guide shows the date it was last updated. If you find something that's outdated or wrong, please [open an issue](https://github.com/YOUR-USERNAME/practical-ai/issues). Include the guide's name, what's outdated, and a link to the official source. Corrections are very welcome.
+AI tools change every few weeks, so every guide shows the date it was last updated. If you find something that's outdated or wrong, please [open an issue](https://github.com/shai-amar/practical-ai/issues). Include the guide's name, what's outdated, and a link to the official source. Corrections are very welcome.
 
 ## License
 
@@ -74,7 +74,7 @@ Please include:
 
 For example:
 
-> "One Method, Four Tools" by Shai Amar, from [github.com/YOUR-USERNAME/practical-ai](https://github.com/YOUR-USERNAME/practical-ai), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Translated and adapted by [your name].
+> "One Method, Four Tools" by Shai Amar, from [github.com/shai-amar/practical-ai](https://github.com/shai-amar/practical-ai), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Translated and adapted by [your name].
 
 ## Disclaimer
 
